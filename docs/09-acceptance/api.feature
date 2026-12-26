@@ -583,9 +583,12 @@ Feature: REST API
       | POST /brands                      |
       | POST /categories                  |
       | PUT /brands/{id of an own brand}  |
+      | PUT /categories/{id of an own category} |
+      | PUT /products/{an unknown id}     |
+      | PATCH /products/{an unknown id}   |
 
   @API-22 @P1 @api @negative
-  Scenario Outline: A customer cannot create a catalog record
+  Scenario Outline: A customer cannot create or change a catalog record
     Given a customer token
     When "<request>" is sent with a unique name and slug
     Then the answer has status 403
@@ -595,6 +598,23 @@ Feature: REST API
       | request          |
       | POST /brands     |
       | POST /categories |
+      | PUT /brands/{id of an own brand} |
+      | PUT /categories/{id of an own category} |
+      | PUT /products/{an unknown id} |
+      | PATCH /products/{an unknown id} |
+
+  @API-22 @P1 @api @negative
+  Scenario Outline: An order or a message of a customer cannot be changed without a token
+    Given no token and <record> of the project account
+    When "<request>" is sent
+    Then the answer has status 401
+    And the record is unchanged
+
+    Examples:
+      | record    | request                   |
+      | an order  | PUT /invoices/{id}/status |
+      | a message | PUT /messages/{id}/status |
+      | a message | POST /messages/{id}/reply |
 
   @API-22 @P1 @api
   Scenario: An admin creates a catalog record

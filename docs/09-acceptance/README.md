@@ -2,7 +2,7 @@
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-26 |
 | Based on | `docs/01-srs.md` v1.4 |
 | Status | Drafted by the AI from the acceptance criteria of the SRS. **To be read and confirmed by me** |
@@ -12,6 +12,7 @@
 | Version | Date | Change | Source |
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First version: 10 feature files | Task B2, `docs/prompts/12-acceptance.md` |
+| 1.1 | 2026-12-26 | 2 scenarios added (the default price range on the home page; an order or a message cannot be changed without a token) and 15 Examples rows (search terms in upper case and in no name; category and product writes with no token; changes with a customer token); 1 scenario renamed to "A customer cannot create or change a catalog record" | Review round PLAN-R1, findings 4, 5 and 9; task B3 |
 
 ## 1. Files
 
@@ -21,15 +22,15 @@
 | ----- | ----- | ----- | ----- |
 | `account.feature` | My account (FR-ACC) | 17 | 26 |
 | `admin.feature` | Administration (FR-ADM) | 21 | 26 |
-| `api.feature` | REST API (API-01 to API-22) | 67 | 128 |
+| `api.feature` | REST API (API-01 to API-22) | 68 | 138 |
 | `auth.feature` | Registration and login (FR-AUTH) | 27 | 47 |
 | `cart.feature` | Cart (FR-CART) | 11 | 12 |
-| `catalog.feature` | Product catalog (FR-CAT) | 22 | 30 |
+| `catalog.feature` | Product catalog (FR-CAT) | 23 | 35 |
 | `checkout.feature` | Checkout (FR-CHK) | 17 | 28 |
 | `contact.feature` | Contact (FR-CON) | 8 | 9 |
 | `non-functional.feature` | Non-functional requirements (NFR-01 to NFR-15) | 18 | 36 |
 | `product.feature` | Product details (FR-PROD) | 8 | 14 |
-| **Total** | | **216** | **356** |
+| **Total** | | **218** | **371** |
 
 ## 2. How to read a scenario
 
@@ -50,13 +51,13 @@ Rules followed: one behaviour per scenario and exactly 1 `When` step; `Given` se
 `node docs/evidence/tools/feature-check.js` checks every scenario: an SRS ID that exists, the priority of the SRS, a level tag, the step order Given, When, Then, exactly 1 `When`, every Examples column used, every `@D` tag a possible defect, and that each P1 and P2 requirement has a scenario. Output of 2026-12-26:
 
 ```
-Feature files: 10; scenarios: 216 (56 outlines); cases with the Examples rows counted: 356
+Feature files: 10; scenarios: 218 (57 outlines); cases with the Examples rows counted: 371
 P1: 42 of 42 requirements have a scenario
 P2: 50 of 50 requirements have a scenario
 P3: 16 of 16 requirements have a scenario
 NFR: 15 of 15 requirements have a scenario
 Requirements with no scenario: none
-Scenarios tagged @negative: 84; @boundary: 22; @manual: 19
+Scenarios tagged @negative: 85; @boundary: 22; @manual: 19
 Possible defects with a tagged scenario: 34 of 34; without: none
 All checks passed.
 ```
@@ -85,14 +86,14 @@ All checks passed.
 | FR-AUTH-18 | P3 | 1 | 1 | no | no |
 | FR-CAT-01 | P1 | 1 | 1 | no | no |
 | FR-CAT-02 | P1 | 2 | 3 | no | yes |
-| FR-CAT-03 | P1 | 2 | 6 | no | no |
+| FR-CAT-03 | P1 | 2 | 10 | no | no |
 | FR-CAT-04 | P2 | 1 | 1 | yes | no |
 | FR-CAT-05 | P2 | 1 | 1 | no | no |
 | FR-CAT-06 | P2 | 1 | 2 | no | no |
 | FR-CAT-07 | P2 | 1 | 2 | no | no |
 | FR-CAT-08 | P1 | 3 | 3 | no | no |
 | FR-CAT-09 | P2 | 2 | 2 | no | no |
-| FR-CAT-10 | P2 | 2 | 2 | no | yes |
+| FR-CAT-10 | P2 | 3 | 3 | no | yes |
 | FR-CAT-11 | P3 | 1 | 1 | no | no |
 | FR-CAT-12 | P2 | 1 | 1 | no | no |
 | FR-CAT-13 | P3 | 1 | 1 | no | no |
@@ -172,7 +173,7 @@ All checks passed.
 | API-19 | P2 | 3 | 10 | yes | no |
 | API-20 | P2 | 2 | 4 | yes | no |
 | API-21 | P3 | 1 | 1 | no | no |
-| API-22 | P1 | 6 | 14 | yes | yes |
+| API-22 | P1 | 7 | 24 | yes | yes |
 | NFR-01 | NFR | 1 | 1 | no | no |
 | NFR-02 | NFR | 1 | 1 | no | no |
 | NFR-03 | NFR | 3 | 3 | yes | no |
@@ -191,7 +192,7 @@ All checks passed.
 
 ## 5. What has no negative or boundary scenario, and why
 
-84 scenarios are negative and 22 sit on a boundary. 40 P1 and P2 requirements have a positive scenario only. A negative scenario was not invented for them (`CLAUDE.md`, section 4): their criteria in the SRS state positive behaviour only, and for most of them the refusal is a requirement of its own.
+85 scenarios are negative and 22 sit on a boundary. 40 P1 and P2 requirements have a positive scenario only. A negative scenario was not invented for them (`CLAUDE.md`, section 4): their criteria in the SRS state positive behaviour only, and for most of them the refusal is a requirement of its own.
 
 | Requirements with a positive scenario only | Where the guard is |
 | ----- | ----- |

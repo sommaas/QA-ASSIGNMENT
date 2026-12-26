@@ -56,12 +56,16 @@ Feature: Product catalog
       | a whole word of a name                 |
       | the start of a word of a name          |
       | a whole word of a name in upper case   |
+      | the start of a word of a name in upper case |
+      | letters that are in no name            |
 
     @D18
     Examples: positions where the normal version misses products
       | position                     |
       | the end of a word of a name  |
       | the inside of a word of a name |
+      | the end of a word of a name in upper case |
+      | the inside of a word of a name in upper case |
 
   @FR-CAT-04 @P2 @ui @negative
   Scenario: A search with no match says so
@@ -143,6 +147,13 @@ Feature: Product catalog
     Given two prices min and max read through "GET /products" with min lower than max
     When the list is requested with "between=price,min,max"
     Then every returned product over all pages has min ≤ price ≤ max
+
+  @FR-CAT-10 @P2 @ui
+  Scenario: The home page starts with the price range 1 to 100
+    Given a guest
+    When the guest opens the home page and reads the cards of all pages
+    Then every card shows a price from 1 to 100
+    And the number of cards equals the number of products that "GET /products?between=price,1,100" returns
 
   @FR-CAT-11 @P3 @ui @manual
   Scenario: A user shows only eco-friendly products
