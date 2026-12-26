@@ -37,7 +37,7 @@ Messages are quoted exactly as shown. `[data-test]` values are the attributes fo
   - "hammer" → caption "Searched for: hammer", "6 products found for 'hammer'"
   - no match → "0 products found for 'zzzznotfound'" and "There are no products found." (`no-results`)
   - reset → the full list returns (9 on the page)
-- Filters: category checkboxes (3 parents: Hand Tools, Power Tools, Other; 17 sub-categories), brand checkboxes (ForgeFlex Tools, MightyCraft Hardware), "Show only eco-friendly products" (`eco-friendly-filter`)
+- Filters: category checkboxes (3 parents: Hand Tools with 7 sub-categories, Power Tools with 4, Other with 5; 16 sub-categories and 19 categories in total), brand checkboxes (ForgeFlex Tools, MightyCraft Hardware), "Show only eco-friendly products" (`eco-friendly-filter`)
   - Category "Hammer" → 7 products; plus brand "ForgeFlex Tools" → 6 products (filters combine with AND)
   - Eco-friendly → 10 products
 - Pagination: «, page numbers, » (`pagination-prev`, `pagination-next`). 5 pages with the default price range
