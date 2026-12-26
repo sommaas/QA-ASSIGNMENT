@@ -1,0 +1,105 @@
+# Task B7: runs the Playwright suite on every push and keeps the HTML report as an artifact.
+# Credentials come from GitHub Secrets. No trace, video or screenshot is made on CI (playwright.config.js, ADR 0001).
+name: tests
+
+on:
+  push:
+  workflow_dispatch:
+
+# One run at a time: the suite creates data in a public demo that other people use.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: true
+      # Public URLs, the same values as in .env.example
+      BASE_URL: https://practicesoftwaretesting.com
+      API_URL: https://api.practicesoftwaretesting.com
+      BUGGY_BASE_URL: https://with-bugs.practicesoftwaretesting.com
+      BUGGY_API_URL: https://api-with-bugs.practicesoftwaretesting.com
+      # Credentials: Settings > Secrets and variables > Actions
+      USER_EMAIL: ${{ secrets.USER_EMAIL }}
+      USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+      USER_FIRST_NAME: ${{ secrets.USER_FIRST_NAME }}
+      USER_LAST_NAME: ${{ secrets.USER_LAST_NAME }}
+      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+    steps:
+      - name: Check that the required secrets are set
+        run: |
+          missing=0
+          for name in USER_EMAIL USER_PASSWORD USER_FIRST_NAME USER_LAST_NAME ADMIN_EMAIL ADMIN_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::GitHub Secret $name is empty or not set (Settings > Secrets and variables > Actions)"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Names and "found" / "not found" only: a value is never printed.
+      - name: Scan the tracked files for a leaked secret
+        run: |
+          hit=0
+          if git ls-files | grep -q -E '(^|/)\.env$'; then
+            echo "tracked .env file: found"
+            hit=1
+          else
+            echo "tracked .env file: not found"
+          fi
+          for name in USER_PASSWORD ADMIN_PASSWORD; do
+            VALUE="${!name}"
+            if git grep -q -F -- "$VALUE"; then
+              echo "value of $name in a tracked file: found"
+              hit=1
+            else
+              echo "value of $name in a tracked file: not found"
+            fi
+          done
+          exit "$hit"
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          # 24 as in the test plan (section 6) and on the development machine.
+          # Not 20: @axe-core/playwright 4.14.1 in package-lock.json needs Node 22.12 or later.
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the three browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Run the tests
+        run: npx playwright test
+
+      - name: Upload the HTML report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14
+
+      - name: Upload the JSON report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-json
+          path: test-results/results.json
+          if-no-files-found: ignore
+          retention-days: 14
