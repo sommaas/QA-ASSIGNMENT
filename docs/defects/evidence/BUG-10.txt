@@ -1,0 +1,41 @@
+Evidence for BUG-10
+Login answers expires_in = 15600000 seconds; the token is valid for 15600000 seconds, not 300
+SRS ID: API-01
+Date: 2026-12-26 (between 21:42 and 21:46, clock of the test machine)
+Tool: Playwright request context (Node script), header "Accept: application/json".
+Tokens, email addresses and passwords are masked. The token was decoded in memory only to read the claims "iat" and "exp".
+
+PRECONDITION REQUEST
+  A throwaway customer was registered on each API (POST /users/register -> 201).
+  The normal API customer was deleted again after the check (DELETE /users/{id} with the admin token -> 204).
+
+REQUEST (the same on both APIs)
+  POST /users/login
+  Headers: Accept: application/json, Content-Type: application/json
+  Body: {"email":"<email of the throwaway customer>","password":"<password of the throwaway customer>"}
+
+ANSWER OF THE BUGGY API  https://api-with-bugs.practicesoftwaretesting.com
+  Run 1 (customer id 9, 2 logins)
+    Status: 200
+    Body: {"access_token":"<token>","token_type":"bearer","expires_in":15600000}   (both logins)
+  Run 2 (customer id 17)
+    Status: 200
+    Body: {"access_token":"<token>","token_type":"bearer","expires_in":15600000}
+    Token claims: exp - iat = 15600000 seconds
+  Run 3 (customer id 21)
+    Status: 200
+    Body: {"access_token":"<token>","token_type":"bearer","expires_in":15600000}
+    Token claims: exp - iat = 15600000 seconds
+  GET /users/refresh with the token of run 2 -> 200 {"access_token":"<token>","token_type":"bearer","expires_in":15600000}
+
+  15600000 seconds = 260000 minutes = about 180.6 days.
+
+ANSWER OF THE NORMAL API  https://api.practicesoftwaretesting.com
+  Run 1
+    Status: 200
+    Body: {"access_token":"<token>","token_type":"bearer","expires_in":300}
+    Token claims: exp - iat = 300 seconds
+
+NOT CHECKED
+  The token was not kept for more than 300 seconds, so the answer of GET /users/me after 310 seconds was not observed.
+  The lifetime is taken from "expires_in" and from the token claims "iat" and "exp".

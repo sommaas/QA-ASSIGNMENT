@@ -1,0 +1,49 @@
+Evidence for BUG-11
+Registration accepts a password with no uppercase letter, no digit or no symbol
+SRS ID: FR-AUTH-03
+Date: 2026-12-26 (between 21:42 and 21:47, clock of the test machine)
+Tool: Playwright request context (Node script), header "Accept: application/json".
+Email addresses and password values are masked. Each password was made of a fixed 4-character start and 8 random
+lowercase letters, used once and not stored. Each email was unique (qa<time><random>@example.com).
+
+NOTE ON THE BODY
+  The two APIs use different address fields. The buggy API requires "address" (text), "city" and "country".
+  The normal API requires only first_name, last_name, email and password, and refuses a text "address".
+  So each API got the smallest body it accepts with a valid password, and only the password was changed.
+  The buggy API body was also sent unchanged to the normal API once (last block).
+
+REQUEST TO THE BUGGY API
+  POST /users/register
+  Body: {"first_name":"Qa","last_name":"Tester<6 random letters>","address":"Street 1","city":"City","state":"State",
+         "country":"NL","postcode":"1234AA","phone":"0987654321","dob":"1996-12-26",
+         "email":"<unique email>","password":"<see table>"}
+
+ANSWER OF THE BUGGY API  https://api-with-bugs.practicesoftwaretesting.com
+  Password (12 characters)                                  Run 1          Run 2
+  "qa9!" + 8 lowercase letters   (no uppercase letter)      201, id 10     201, id 23
+  "Qa!!" + 8 lowercase letters   (no digit)                 201, id 11     201, id 24
+  "Qa99" + 8 lowercase letters   (no symbol)                201, id 12     201, id 25
+  "QA9!" + 8 uppercase letters   (no lowercase letter)      201, id 13     not repeated
+  Body of each 201 (keys): first_name, last_name, address, city, state, country, postcode, phone, dob, email,
+                           password, role, id      ("role":"user")
+  Controls in run 1:
+  "Aa1!xyz" (7 characters)   -> 422, body has the key "password" (message not recorded)
+  valid 18-character password -> 201
+
+REQUEST TO THE NORMAL API
+  POST /users/register
+  Body: {"first_name":"Qa","last_name":"Tester<6 characters>","dob":"1996-12-26",
+         "email":"<unique email>","password":"<see table>"}
+
+ANSWER OF THE NORMAL API  https://api.practicesoftwaretesting.com
+  Password (12 characters)                                  Answer
+  "qa9!" + 8 lowercase letters   (no uppercase letter)      422 {"password":["The password field must contain at least one uppercase and one lowercase letter."]}
+  "Qa!!" + 8 lowercase letters   (no digit)                 422 {"password":["The password field must contain at least one number."]}
+  "Qa99" + 8 lowercase letters   (no symbol)                422 {"password":["The password field must contain at least one symbol."]}
+  Control: the same body with a valid 18-character password -> 201 (user deleted afterwards, 204)
+  The three 422 answers were seen in 2 runs. No user was created by them.
+
+THE BUGGY API BODY SENT UNCHANGED TO THE NORMAL API (password with no uppercase letter)
+  Status: 422
+  Body: {"address":["The address field must be an array."],
+         "password":["The password field must contain at least one uppercase and one lowercase letter."]}

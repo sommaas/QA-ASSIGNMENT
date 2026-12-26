@@ -1,0 +1,49 @@
+Evidence for BUG-01
+GET /invoices without a token returns the invoices of all customers
+SRS ID: API-04
+Date: 2026-12-26 (between 21:39 and 21:46, clock of the test machine)
+Tool: Playwright request context (Node script), header "Accept: application/json", no "Authorization" header, no cookies.
+Tokens and email addresses are masked.
+
+REQUEST (the same on both APIs)
+  GET /invoices
+  Headers: Accept: application/json
+  No Authorization header.
+
+ANSWER OF THE BUGGY API  https://api-with-bugs.practicesoftwaretesting.com
+  Run 1 (21:39)
+    Status: 200
+    Body (start): {"current_page":1,"data":[{"id":7,"user_id":2,"invoice_date":"2026-12-25 15:01:10",
+                   "invoice_number":"INV-2022000002","billing_address":"Test street 123","billing_city":"Utrecht",
+                   "billing_state":"Utrecht","billing_country":"The Netherlands","billing_postcode":"1122AB",
+                   "total":22.66,"payment_method":"Cash on Delivery", ...
+  Run 2 (21:45)
+    Status: 200
+    total: 10 invoices
+    user_id values in the list: 2 and 3 (two seeded customers of the demo)
+    Keys of each invoice: id, user_id, invoice_date, invoice_number, billing_address, billing_city, billing_state,
+                          billing_country, billing_postcode, total, payment_method, payment_account_name,
+                          payment_account_number, status, status_message, invoicelines
+    First invoice: id 7, user_id 2, invoice_number "INV-2022000002", total 22.66, payment_method "Cash on Delivery"
+  The same answer (200, 10 invoices) was also seen in 2 more runs in the same session (4 runs in total).
+  Later in the session, after a throwaway customer placed 1 order, the list held 11 invoices (user_id 21, 2 and 3).
+
+ANSWER OF THE NORMAL API  https://api.practicesoftwaretesting.com
+  Run 1 (21:39)
+    Status: 401
+    Body: {"message":"Unauthorized"}
+  Run 2 (21:45)
+    Status: 401
+    Body: {"message":"Unauthorized"}
+
+CONTROL ON THE BUGGY API (other protected endpoints without a token, same session)
+  GET /users/me      -> 401 {"message":"Unauthorized"}
+  GET /favorites     -> 401 {"message":"Unauthorized"}
+  GET /messages      -> 401 {"message":"Unauthorized"}
+  GET /invoices/7    -> 401 {"message":"Unauthorized"}
+  Only the list GET /invoices is open.
+
+RELATED OBSERVATION (same cause, requirement API-14)
+  GET /invoices with the token of a new throwaway customer who has 0 orders:
+    Buggy API:  200, total 10, user_id values 2 and 3
+    Normal API: 200, total 0

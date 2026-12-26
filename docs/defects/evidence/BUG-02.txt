@@ -1,0 +1,43 @@
+Evidence for BUG-02
+GET /users with a customer token returns the list of all users
+SRS ID: API-05
+Date: 2026-12-26 (between 21:42 and 21:46, clock of the test machine)
+Tool: Playwright request context (Node script), header "Accept: application/json".
+Tokens, email addresses and the values of the "password" field are masked. No password value was printed or stored.
+
+PRECONDITION REQUESTS
+  A throwaway customer was registered on each API and logged in.
+  Buggy API:  POST /users/register -> 201, "role":"user", "id":21 (run 2); "id":9 (run 1)
+              POST /users/login    -> 200, access_token <token>
+  Normal API: POST /users/register -> 201 (deleted again after the check, DELETE /users/{id} with the admin token -> 204)
+              POST /users/login    -> 200, access_token <token>
+
+REQUEST (the same on both APIs)
+  GET /users
+  Headers: Accept: application/json
+           Authorization: Bearer <token of the throwaway customer, role "user">
+
+ANSWER OF THE BUGGY API  https://api-with-bugs.practicesoftwaretesting.com
+  Run 1 (customer id 9)
+    Status: 200
+    Body (start): {"current_page":1,"data":[{"id":2,"first_name":"Jane","last_name":"Doe","address":"Test street 98",
+                   "city":"Vienna","state":null,"country":"Austria","postcode":null,"phone":null,"dob":"1980-02-02",
+                   "email":"<email>", ...
+  Run 2 (customer id 21)
+    Status: 200
+    total: 15 users, 15 users on the page
+    Keys of each user: id, first_name, last_name, address, city, state, country, postcode, phone, dob, email,
+                       password, role, enabled, failed_login_attempts
+    The "password" field of every user holds a string of 64 characters (value not recorded).
+    The "email" field of every user holds the full email address (masked here).
+
+ANSWER OF THE NORMAL API  https://api.practicesoftwaretesting.com
+  Run 1
+    Status: 403
+    Body: {"message":"Forbidden"}
+
+RELATED OBSERVATIONS ON THE BUGGY API WITH THE SAME CUSTOMER TOKEN (same session)
+  GET /reports/total-sales-of-years   -> 200 [{"year":2026,"total":85.6}]      (normal API: 403 {"message":"Forbidden"})
+  GET /users/1                        -> 200 with the record of the admin ("role":"admin", "password" key present)
+  GET /users/{id of a second throwaway customer} -> 200 with that record
+                                         (normal API, same kind of request: 404 {"error":"You are not authorized to view this user."})
