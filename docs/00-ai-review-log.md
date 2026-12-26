@@ -34,7 +34,7 @@ Target from the brief: at least 40 findings in total, at least 8 rejected with a
 | Raw reviewer output | `docs/reviews/SRS-R1-raw.md` (with the reviewer's evidence and suggested fix per finding) |
 | Findings | 29 (3 Critical, 19 Major, 6 Minor, 1 Info) |
 | Decisions | 18 accepted, 10 changed, 1 rejected |
-| Decision status | Drafted by the AI after checking each finding against the evidence. **To be read and confirmed by me before submission.** |
+| Decision status | Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27. |
 
 | # | Location | Finding (reviewer, unchanged) | Severity | Decision | Reason | Applied in |
 | - | ----- | ----- | ----- | ----- | ----- | ----- |
@@ -80,7 +80,7 @@ Target from the brief: at least 40 findings in total, at least 8 rejected with a
 | Raw reviewer output | `docs/reviews/DESIGN-R1-raw.md` (with the reviewer's evidence and suggested fix per finding) |
 | Findings | 45 (2 Critical, 27 Major, 15 Minor, 1 Info) |
 | Decisions | 35 accepted, 10 changed, 0 rejected |
-| Decision status | Drafted by the AI after checking each finding against the evidence. **To be read and confirmed by me before submission.** |
+| Decision status | Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27, except finding 42: what it asked for was not carried out after I cut the scope to the minimum of the brief, and I have not yet decided whether to reject it. |
 
 | # | Location | Finding (reviewer, unchanged) | Severity | Decision | Reason | Applied in |
 | - | ----- | ----- | ----- | ----- | ----- | ----- |
@@ -142,7 +142,7 @@ Target from the brief: at least 40 findings in total, at least 8 rejected with a
 | Raw reviewer output | `docs/reviews/STRATEGY-R1-raw.md` (with the reviewer's evidence and suggested fix per finding) |
 | Findings | 33 (1 Critical, 23 Major, 8 Minor, 1 Info) |
 | Decisions | 27 accepted, 6 changed, 0 rejected |
-| Decision status | Drafted by the AI after checking each finding against the evidence. **To be read and confirmed by me before submission.** |
+| Decision status | Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27, except findings 10, 21, 33: what they asked for was not carried out after I cut the scope to the minimum of the brief, and I have not yet decided whether to reject them. |
 
 | # | Location | Finding (reviewer, unchanged) | Severity | Decision | Reason | Applied in |
 | - | ----- | ----- | ----- | ----- | ----- | ----- |
@@ -192,7 +192,7 @@ Target from the brief: at least 40 findings in total, at least 8 rejected with a
 | Raw reviewer output | `docs/reviews/PLAN-R1-raw.md` (with the reviewer's evidence and suggested fix per finding) |
 | Findings | 33 (1 Critical, 19 Major, 13 Minor, 0 Info) |
 | Decisions | 23 accepted, 10 changed, 0 rejected |
-| Decision status | Drafted by the AI after checking each finding against the evidence. **To be read and confirmed by me before submission.** |
+| Decision status | Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27, except findings 7, 14, 19, 22: what they asked for was not carried out after I cut the scope to the minimum of the brief, and I have not yet decided whether to reject them. |
 
 | # | Location | Finding (reviewer, unchanged) | Severity | Decision | Reason | Applied in |
 | - | ----- | ----- | ----- | ----- | ----- | ----- |
@@ -242,7 +242,7 @@ Target from the brief: at least 40 findings in total, at least 8 rejected with a
 | Raw reviewer output | `docs/reviews/TC-R1-raw.md` (with the reviewer's evidence and suggested fix per finding) |
 | Findings | 15 (3 Critical, 7 Major, 5 Minor, 0 Info) |
 | Decisions | 10 accepted, 5 changed, 0 rejected |
-| Decision status | Drafted by the AI after checking each finding against the evidence. **To be read and confirmed by me before submission.** |
+| Decision status | Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27. |
 
 | # | Location | Finding (reviewer, unchanged) | Severity | Decision | Reason | Applied in |
 | - | ----- | ----- | ----- | ----- | ----- | ----- |

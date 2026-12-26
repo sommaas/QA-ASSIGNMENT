@@ -3,6 +3,8 @@
   "artefact": "docs/10-test-cases.csv (352 → 358 test cases); docs/10-test-design.md v1.0 → v1.1",
   "date": "2026-12-26",
   "reviewer": "`qa-reviewer` agent (`.claude/agents/qa-reviewer.md`), fresh context, read-only; it was given the prompt saved in `docs/prompts/14-tc-review.md`",
+  "status": "Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27.",
+
   "decisions": {
     "1": [
       "Accepted",

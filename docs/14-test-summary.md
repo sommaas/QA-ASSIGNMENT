@@ -1,8 +1,8 @@
-# Toolshop — Test summary report v1.3
+# Toolshop — Test summary report v1.4
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.3 |
+| Version | 1.4 |
 | Date | 2026-12-26 |
 | Task | B11 of the brief: results, coverage, open defects, risks, go or no-go, reflection |
 | Version under test | Normal version: https://practicesoftwaretesting.com (v2.5) and https://api.practicesoftwaretesting.com. Buggy version (defect hunting only): https://with-bugs.practicesoftwaretesting.com |
@@ -17,6 +17,7 @@
 | 1.1 | 2026-12-26 | Open point 8 closed: the Git identity of the commits is mine | My instruction |
 | 1.2 | 2026-12-26 | The first runs on GitHub Actions: the API tests are green on CI, the UI tests cannot run there (sections 2, 3.3, 4, 6, 9) | `docs/11-execution-report.md` v1.1, section 10 |
 | 1.3 | 2026-12-27 | The 16 defects of the buggy version have GitHub Issues #1 to #16 (sections 1, 4, 5.2, 9) | `docs/12-defect-summary.md` v1.1 |
+| 1.4 | 2026-12-27 | I confirmed 147 of the 155 review decisions as drafted; 8 are open (sections 6 and 9) | `docs/00-ai-review-log.md`, "Decision status" of each round |
 
 ## 1. Summary
 
@@ -158,7 +159,7 @@ All 16 are open. Each has a report in `docs/defects/BUG-nn.md` and evidence in `
 | 2 | 30 of the 36 possible defects were seen in task A7 and are not re-checked by an automated test | The app may have changed since; a possible defect may be fixed or worse | 63 known-defect cases are written; 7 are automated |
 | 3 | The demo is shared and reset every hour; it did not answer for about 2 minutes in run 1 | A red run that is not a defect of the app, or a run that crosses the reset | 1 run at a time (also on CI); the setup project registers the project account again after a reset |
 | 4 | The UI tests do not run on CI (Cloudflare bot check on GitHub-hosted runners) | A change that breaks a UI test is seen only when someone runs the suite locally; CI is green with the API tests alone | The API tests run on every push; `npm test` locally before a push; a runner on a local machine would close the gap |
-| 5 | Every review decision is a draft of the AI: 155 findings, 113 accepted, 41 changed, 1 rejected | The brief asks for my decisions and for at least 8 rejected findings with a reason | I read `docs/00-ai-review-log.md` and change the decisions I do not agree with |
+| 5 | The review decisions were drafted by the AI and confirmed by me as drafted (147 of 155); the log has 1 rejected finding | The brief asks for at least 8 rejected findings with a reason | 8 findings whose request was not carried out after the scope cut are open: I decide whether to reject them |
 | 6 | 3 full runs in 1 hour left 12 users and 24 orders that cannot be deleted | More than the plan's limit of 6 such users per hour; data in a shared demo | Everything is removed by the hourly reset; runs are spaced |
 | 7 | Only 2 of 10 pages and forms were scanned for accessibility | NFR-08 and NFR-09 are mostly unknown | 10 cases are written (1 per page) |
 
@@ -216,7 +217,7 @@ What the tested part shows: registration, login, the catalog, the product page, 
 
 | # | Point | Owner |
 | - | ----- | ----- |
-| 1 | Read and confirm (or change) the 155 review decisions; the brief asks for at least 8 rejected findings with a reason and the log has 1 | Me |
+| 1 | 147 of the 155 review decisions confirmed as drafted on 2026-12-27. Open: DESIGN-R1 finding 42, STRATEGY-R1 findings 10, 21 and 33, PLAN-R1 findings 7, 14, 19 and 22 (reject or keep); the log has 1 rejected finding and the brief asks for at least 8 | Me |
 | 2 | Decide the class and severity of the 36 possible defects and of the 16 defects; confirm or change section 7 | Me |
 | 3 | Decide S-1, O-1, O-2, O-3 and the status "Proposed" of the 2 ADRs | Me |
 | 4 | Done on 2026-12-26: repository `sommaas/QA-ASSIGNMENT`, 6 secrets set, the workflow is green with the API tests | Closed |

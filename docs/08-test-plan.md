@@ -5,7 +5,7 @@
 | Version | 1.2 — scope of the automation cut to the minimum of the brief (section 5.5) |
 | Date | 2026-12-26 |
 | Based on | `docs/01-srs.md` v1.4, `docs/07-qa-strategy.md` v2.1, `docs/05-adr/0001-framework.md` v1.2, `docs/05-adr/0002-test-data-and-auth.md` v1.3, `docs/10-test-cases.csv`, the brief (tasks B1 to B11) |
-| Status | Draft. Reviewed by the AI reviewer; the 33 decisions of PLAN-R1 were drafted by the AI and are not yet confirmed by me, so this version rests on drafted decisions (entry criterion E8) |
+| Status | Reviewed by the AI reviewer; the 33 decisions of PLAN-R1 were drafted by the AI and confirmed by me as drafted on 2026-12-27, except findings 7, 14, 19 and 22 (decision open, see `docs/00-ai-review-log.md`) |
 
 ## Change history
 

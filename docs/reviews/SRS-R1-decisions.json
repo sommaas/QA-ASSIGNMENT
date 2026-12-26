@@ -2,6 +2,8 @@
   "round": "SRS-R1",
   "artefact": "docs/01-srs.md v1.0 → v1.1",
   "date": "2026-12-26",
+  "status": "Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27.",
+
   "decisions": {
     "1": ["Accepted", "Checked in the spec: the description of POST /users/forgot-password reads \"it actually sets the password to welcome02\". Running it on the project account would have replaced its password with a public value. Constraint added to 2.3, FR-AUTH-13 rewritten, difference D15, Q5 widened.", "SRS 2.3, FR-AUTH-13, D15, Q5"],
     "2": ["Accepted", "The two rows could not both pass. NFR-07 stays as the requirement because not revealing registered emails is the common security rule; the message seen for an unknown email is kept in FR-AUTH-13 only as an observation (D5).", "FR-AUTH-13, NFR-07"],

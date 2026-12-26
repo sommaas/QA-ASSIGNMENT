@@ -14,7 +14,7 @@
 | Design | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-interfaces.md`, `docs/05-adr/0001-framework.md`, `docs/05-adr/0002-test-data-and-auth.md`, all v1.0 |
 | Reviewer | An AI reviewer in a fresh context that follows `.claude/agents/qa-reviewer.md`; read-only; it did not write the design |
 | Raw output | `docs/reviews/DESIGN-R1-raw.md`: the compliance table, the list of design parts with no requirement, and 45 findings |
-| Decisions | `docs/00-ai-review-log.md`, round DESIGN-R1: 35 accepted, 10 changed, 0 rejected. Drafted by the AI after checking each finding against the evidence; **to be read and confirmed by me** |
+| Decisions | `docs/00-ai-review-log.md`, round DESIGN-R1: 35 accepted, 10 changed, 0 rejected. Drafted by the AI after checking each finding against the evidence; confirmed by me as drafted on 2026-12-27, except finding 42 (decision open, see the log) |
 | Checks run for this review | `docs/evidence/design-checks-output.txt` (3 engines, the cart seam with 1 and 2 keys, deleting a user who has an order) and `docs/evidence/reset-observed.txt` (the database reset at 12:00:19 UTC) |
 
 | Status | Meaning |

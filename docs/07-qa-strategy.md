@@ -5,7 +5,7 @@
 | Version | 2.1 — v2.0 (after review round STRATEGY-R1) with the changes of review round PLAN-R1 |
 | Date | 2026-12-26 |
 | Based on | `docs/01-srs.md` v1.4, `docs/evidence/a7-verification.md`, `docs/05-adr/0001-framework.md` v1.1, `docs/05-adr/0002-test-data-and-auth.md` v1.2, `docs/06-compliance-review.md` |
-| Status | The decisions on the 33 findings were drafted by the AI and are in `docs/00-ai-review-log.md`. **To be read and confirmed by me.** Decision S-1 (section 5) is open |
+| Status | The decisions on the 33 findings were drafted by the AI and are in `docs/00-ai-review-log.md`. Confirmed by me as drafted on 2026-12-27, except findings 10, 21 and 33 (decision open, see the log). Decision S-1 (section 5) is open |
 
 ## Change history
 

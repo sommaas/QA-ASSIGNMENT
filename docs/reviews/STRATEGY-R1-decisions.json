@@ -3,6 +3,8 @@
   "artefact": "docs/07-qa-strategy.md v1.0 → v2.0; docs/05-adr/0002 v1.1 → v1.2; docs/01-srs.md v1.3 → v1.4",
   "date": "2026-12-26",
   "reviewer": "A general-purpose agent in a fresh context that was told to read and follow `.claude/agents/qa-reviewer.md` (the `qa-reviewer` agent type was not loaded in that session); read-only",
+  "status": "Drafted by the AI after checking each finding against the evidence. Confirmed by me as drafted on 2026-12-27, except findings 10, 21, 33: what they asked for was not carried out after I cut the scope to the minimum of the brief, and I have not yet decided whether to reject them.",
+
   "decisions": {
     "1": ["Accepted", "Checked SRS section 5: the NFR table has no priority column, so X1 and X2 of v1.0 counted none of the 15 NFRs, and NFR-02 had no check at all. v2 puts all 15 in scope with what is run, at which level and whether it is automated, and X4 asks for 15 of 15 measures run and recorded.", "07 sections 2.1, 4 (timing and transport rows), 8.3 X4"],
     "2": ["Accepted", "A7 section 3, rows 1 and 2, say exactly this: a product made with no token would show in the shared catalog, and deleting a brand or category in use needs a shared record. A test author following 3.3 of v1.0 would have sent both. Both cases and the exclusions of SRS 1.2 are now out of scope with the reason, and 3.3 and X1 except them.", "07 sections 2.2, 3.3 (last line), 8.3 X1"],
