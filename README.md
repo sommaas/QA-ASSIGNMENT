@@ -120,7 +120,7 @@ State of 2026-12-26. Details: `docs/14-test-summary.md`.
 
 ## Notes on the shared demo
 
-- The demo database is reset about every hour. Data may disappear between two runs.
+- The demo database is reset shortly after every full hour, and for some minutes after it the API can answer 500 or not at all. Start a full run after minute 12 of the hour; the CI workflow waits by itself. Data may disappear between two runs.
 - The tests only touch data they created. They never change the shared demo accounts.
 - Orders and contact messages cannot be deleted, so the test plan limits how many the runs create per hour (`docs/08-test-plan.md`, section 6.1).
 - Never run the forgot-password flow on a real account: it replaces the password of that account with a publicly known value (`docs/01-srs.md`, FR-AUTH-13).

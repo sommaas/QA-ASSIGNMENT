@@ -1,8 +1,8 @@
-# Toolshop — Test execution report v1.1
+# Toolshop — Test execution report v1.2
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-26 |
 | Task | B8 of the brief: the full suite 3 times, result per SRS ID, every flaky test explained |
 | Version under test | Normal version: https://practicesoftwaretesting.com (v2.5, built 2026-12-22, as shown in the page footer) and https://api.practicesoftwaretesting.com |
@@ -17,6 +17,7 @@
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | 3 recorded full runs | Task B8, `docs/prompts/18-execution-report.md` |
 | 1.1 | 2026-12-26 | Section 10: the first runs on GitHub Actions and what changed because of them. Open points 1 and 4 | `docs/prompts/17-ci.md`, corrections |
+| 1.2 | 2026-12-27 | Section 10.1: a CI run failed in the minutes after the hourly reset of the demo; the workflow now waits for the reset to be over | Run 51987224805 |
 
 ## 1. Summary
 
@@ -246,3 +247,25 @@ Workflow: `.github/workflows/tests.yml`, repository `sommaas/QA-ASSIGNMENT`, run
 | A full local run now has 163 executions on 6 projects, 1 more than the 162 of the 3 recorded runs | The added `account` setup test |
 
 **A test-data error found on the way** (local API runs at 17:42 and 17:44 UTC, before the push): TC-CHK-031 failed in both; the error of the second run was a total 22.28 lower than expected (the error text of the first run was not kept). The helper `productsForOrder` (added in task B6 to pick products at random) had picked "Thor Hammer" (price 11.14) with quantity 2; the cart API refused that line with 400 and the helper `createCart` did not look at the answer, so the cart held 1 line in place of 2. Correction: `productsForOrder` leaves that product out, and `createCart` stops with the status and the body when a line is refused. The assertion of the test was not changed. After the correction: 2 local API runs and CI run 3 with 0 unexpected failures. The same pick could have hit the journey TC-CHK-027 (it adds 2 items of a product picked at random) in the 3 recorded runs; it did not.
+
+### 10.1 A CI run in the minutes after the reset (added in v1.2)
+
+| # | Commit | Start (UTC) | Result | What the errors were |
+| - | ----- | ----- | ----- | ----- |
+| 4 | `90d7012` | 2026-12-26 17:51 | Passed: 50 of 50 as expected | — |
+| 5 | `077eed3` | 2026-12-26 18:03 | Passed | — |
+| 6 | `2556fb3` | 2026-12-26 18:06 | **Failed**: 48 passed, 1 failed (TC-ADM-042, both attempts), 1 flaky (TC-ACC-032 passed on the retry); 2.3 minutes | `POST /users/login` of the admin answered 500; `GET /invoices/{id}` answered 500 where 404 was expected; 2 requests got no answer within the test timeout of 60 seconds |
+
+Commit `2556fb3` changed documents only; the code was the same as in runs 4 and 5.
+
+| Fact | Evidence |
+| ----- | ----- |
+| The demo database is reset shortly after every full hour | `docs/evidence/tools/reset-check.js`; the project account answers 401 after each full hour until it is registered again |
+| Both times the demo answered with errors or not at all, it was in minutes 6 to 9 after a full hour: local run 1 at 16:07 to 16:09 UTC (section 3) and CI run 6 at 18:06 to 18:09 UTC | `run-1.json`; the annotations of run 51987224805 |
+| Runs that ended before minute 5 or started after minute 12 had 0 unexpected failures | Local runs 2 and 3; CI runs 3, 4 and 5 |
+
+**Explanation**: the unanswered and 500 answers belong to the reset of the shared demo, not to the tests. This also weakens the explanation of section 3 that 2 Playwright processes at once were the cause: run 6 was 1 process with 2 workers. What the demo does during those minutes is not known `[verify]`.
+
+**Measure**: the workflow has 2 new steps before the tests. A run that would start in minutes 58 to 11 of an hour waits until minute 12, and then `GET /products` must answer 200 within 2 minutes or the run stops with that reason. This is entry criterion E9 and E3 of the strategy carried out on CI. No test and no assertion was changed, and the retry count stays 1. Local full runs are started after minute 12 of the hour.
+
+**Flaky test by the definition of X7**: TC-ACC-032 passed only on the retry in run 6. Cause: the same minutes of the reset. Not quarantined; the wait step is the correction.

@@ -93,6 +93,35 @@ jobs:
         run: npm ci
 
       # No browser is installed: the projects "account" and "api" send HTTP requests only.
+      # The demo database is reset shortly after every full hour. In the minutes after it the API answered
+      # 500 or not at all (runs of 2026-12-26 at 16:07 and 18:06 UTC). A run that would start in minutes
+      # 58 to 11 waits until minute 12, so that it neither crosses the reset nor runs right after it
+      # (entry criterion E9 of docs/07-qa-strategy.md). No test and no assertion is changed by this.
+      - name: Wait until the hourly reset of the demo is over
+        run: |
+          minute=$((10#$(date -u +%M)))
+          if [ "$minute" -ge 58 ]; then
+            wait=$(( (72 - minute) * 60 ))
+          elif [ "$minute" -lt 12 ]; then
+            wait=$(( (12 - minute) * 60 ))
+          else
+            wait=0
+          fi
+          echo "minute $minute of the hour: waiting $wait seconds"
+          sleep "$wait"
+
+      # Entry criterion E3: the API answers. Tried for at most 2 minutes, then the run stops with the reason.
+      - name: Check that the API answers
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$API_URL/products" || true)
+            echo "attempt $attempt: GET /products answered $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::GET /products did not answer 200 within 2 minutes: the demo is not ready"
+          exit 1
+
       - name: Run the API tests
         run: npx playwright test --project=api
 
