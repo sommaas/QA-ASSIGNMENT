@@ -1,0 +1,25 @@
+{
+  "name": "toolshop-qa-project",
+  "version": "1.0.0",
+  "description": "AI-driven QA project for the Toolshop demo app (practicesoftwaretesting.com): SRS, design, strategy, test plan and Playwright automation.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:p1": "playwright test --grep @P1",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "qa",
+    "playwright",
+    "toolshop"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "dotenv": "^16.4.5"
+  }
+}

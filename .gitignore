@@ -1,0 +1,25 @@
+# Secrets: never commit (project rule 3)
+.env
+.env.*
+!.env.example
+
+# Saved login sessions contain tokens
+.auth/
+playwright/.auth/
+
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local run artefacts
+*.log
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings (machine specific)
+.claude/settings.local.json
