@@ -76,8 +76,8 @@ The suite is written for the normal version. The buggy version is an older build
 
 ## How the tests are built
 
-- 5 Playwright projects: `setup`, `api`, `chromium`, `firefox`, `webkit`. Firefox and WebKit run the `@P1` UI tests only.
-- Login once: the `setup` project logs in through the form and saves the browser state. UI tests reuse it.
+- 6 Playwright projects: `account`, `setup`, `api`, `chromium`, `firefox`, `webkit`. Firefox and WebKit run the `@P1` UI tests only.
+- The `account` project makes sure through the API that the project account exists (the demo is reset every hour). Login once: the `setup` project logs in through the form and saves the browser state. UI tests reuse it.
 - Each test creates the data it needs through the API, with a unique name (time plus random), and removes it afterwards.
 - Tests are independent. No test depends on another test or on run order.
 - Locators use the `data-test` attribute first, then role and accessible name, then label.
@@ -87,10 +87,10 @@ The suite is written for the normal version. The buggy version is an older build
 
 ## CI
 
-- The workflow `.github/workflows/tests.yml` runs the tests on every push (Node 24, Chromium, Firefox and WebKit, 2 workers, 1 retry).
-- It has not run yet: the repository had no GitHub remote when the project was written. The 3 recorded runs of `docs/11-execution-report.md` are local.
-- It uploads the HTML report as an artifact.
-- It needs these GitHub Secrets: `USER_EMAIL`, `USER_PASSWORD`, `USER_FIRST_NAME`, `USER_LAST_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+- The workflow `.github/workflows/tests.yml` runs on every push (Node 24, 2 workers, 1 retry) and uploads the HTML report and the JSON results as artifacts.
+- It runs the **API tests** (project `api`, 49 tests, plus the `account` setup). It does not run the UI tests: on a GitHub-hosted runner the UI answers every page with the Cloudflare page "Performing security verification", so no page of the app loads there. The API is not affected.
+- The UI tests (40 tests on Chromium, the `@P1` tests also on Firefox and WebKit) run on a local machine with `npm test`; the 3 recorded full runs are in `docs/11-execution-report.md`.
+- The workflow needs these GitHub Secrets: `USER_EMAIL`, `USER_PASSWORD`, `USER_FIRST_NAME`, `USER_LAST_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
 
 ## How AI was used
 
@@ -109,7 +109,7 @@ State of 2026-12-26. Details: `docs/14-test-summary.md`.
 | Requirements | 123 (42 P1, 50 P2, 16 P3, 15 non-functional) |
 | Acceptance scenarios | 218 |
 | Test cases | 358, each with a requirement ID and a named test design technique |
-| Automated tests | 89 (49 API, 40 UI); 162 executions per full run on 5 projects |
+| Automated tests | 89 (49 API, 40 UI); 163 executions per full run on 6 projects (162 on 5 projects in the 3 recorded runs) |
 | P1 requirements with an executed automated test | 42 of 42 (100 percent) |
 | Requirements with an executed automated test | 57 of 123 |
 | Full runs | 3 local runs. Runs 2 and 3: 0 unexpected failures. Run 1: 7 unexpected failures on WebKit while the demo did not answer for about 2 minutes (`docs/11-execution-report.md`, section 3) |

@@ -57,7 +57,9 @@ class ApiClient {
    * Seen live on 2026-12-26: when every run ordered the first product of the list, it went out of stock within the hour.
    */
   async productsForOrder(n = 1) {
-    const page1 = (await (await this.get('/products', { params: { between: 'price,1,100' } })).json()).data.filter((p) => p.in_stock);
+    // "Thor Hammer" is left out: the cart API allows 1 of it per cart
+    // (POST /carts/{id} with quantity 2 → 400 "You can only have one Thor Hammer in the cart.", seen on 2026-12-26).
+    const page1 = (await (await this.get('/products', { params: { between: 'price,1,100' } })).json()).data.filter((p) => p.in_stock && p.name !== 'Thor Hammer');
     const picked = [];
     while (picked.length < n && page1.length) picked.push(page1.splice(Math.floor(Math.random() * page1.length), 1)[0]);
     return picked;
@@ -71,7 +73,11 @@ class ApiClient {
   /** Creates a cart with the given lines [{ product, quantity }] and returns its id. */
   async createCart(lines) {
     const { id } = await (await this.post('/carts')).json();
-    for (const line of lines) await this.post(`/carts/${id}`, { data: { product_id: line.product.id, quantity: line.quantity } });
+    for (const line of lines) {
+      const res = await this.post(`/carts/${id}`, { data: { product_id: line.product.id, quantity: line.quantity } });
+      // A refused line would give a cart that is not the one the test asked for: stop here with the reason.
+      if (res.status() !== 200) throw new Error(`createCart: ${line.quantity} x "${line.product.name}" was refused with ${res.status()} ${await res.text()}`);
+    }
     return id;
   }
 

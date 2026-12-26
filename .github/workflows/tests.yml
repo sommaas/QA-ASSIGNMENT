@@ -1,4 +1,7 @@
-# Task B7: runs the Playwright suite on every push and keeps the HTML report as an artifact.
+# Task B7: runs the API tests of the Playwright suite on every push and keeps the HTML report as an artifact.
+# The UI tests are not run here: on a GitHub-hosted runner the UI answers every page with the Cloudflare page
+# "Performing security verification" (first run on 2026-12-26), so no page of the app loads. The API is not
+# affected. The UI tests run on a local machine (docs/11-execution-report.md).
 # Credentials come from GitHub Secrets. No trace, video or screenshot is made on CI (playwright.config.js, ADR 0001).
 name: tests
 
@@ -89,11 +92,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install the three browser engines
-        run: npx playwright install --with-deps chromium firefox webkit
-
-      - name: Run the tests
-        run: npx playwright test
+      # No browser is installed: the projects "account" and "api" send HTTP requests only.
+      - name: Run the API tests
+        run: npx playwright test --project=api
 
       - name: Upload the HTML report
         if: always()

@@ -24,8 +24,10 @@ module.exports = defineConfig({
     screenshot: ci ? 'off' : 'only-on-failure',
   },
   projects: [
-    { name: 'setup', testMatch: /auth\.setup\.js/ },
-    { name: 'api', testMatch: /tests[\\/]api[\\/].*\.api\.spec\.js/, dependencies: ['setup'] },
+    // "account" is API only; "setup" needs the UI. The API tests depend on "account" alone (CI runs them without a browser).
+    { name: 'account', testMatch: /account\.setup\.js/ },
+    { name: 'setup', testMatch: /auth\.setup\.js/, dependencies: ['account'] },
+    { name: 'api', testMatch: /tests[\\/]api[\\/].*\.api\.spec\.js/, dependencies: ['account'] },
     { name: 'chromium', testMatch: /tests[\\/]ui[\\/].*\.ui\.spec\.js/, dependencies: ['setup'], use: { ...devices['Desktop Chrome'], viewport } },
     { name: 'firefox', testMatch: /tests[\\/]ui[\\/].*\.ui\.spec\.js/, dependencies: ['setup'], grep: /@P1/, grepInvert: /@chromium-only/, use: { ...devices['Desktop Firefox'], viewport } },
     { name: 'webkit', testMatch: /tests[\\/]ui[\\/].*\.ui\.spec\.js/, dependencies: ['setup'], grep: /@P1/, grepInvert: /@chromium-only/, use: { ...devices['Desktop Safari'], viewport } },
