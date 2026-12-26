@@ -1,8 +1,8 @@
-# Toolshop — Test summary report v1.1
+# Toolshop — Test summary report v1.2
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-26 |
 | Task | B11 of the brief: results, coverage, open defects, risks, go or no-go, reflection |
 | Version under test | Normal version: https://practicesoftwaretesting.com (v2.5) and https://api.practicesoftwaretesting.com. Buggy version (defect hunting only): https://with-bugs.practicesoftwaretesting.com |
@@ -15,6 +15,7 @@
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First version | Task B11, `docs/prompts/21-test-summary.md` |
 | 1.1 | 2026-12-26 | Open point 8 closed: the Git identity of the commits is mine | My instruction |
+| 1.2 | 2026-12-26 | The first runs on GitHub Actions: the API tests are green on CI, the UI tests cannot run there (sections 2, 3.3, 4, 6, 9) | `docs/11-execution-report.md` v1.1, section 10 |
 
 ## 1. Summary
 
@@ -31,7 +32,7 @@
 
 ## 2. Results
 
-Source: `docs/11-execution-report.md`. The 3 recorded runs are local (Windows 11, Node 24.16.0, Playwright 1.66.1, 3 workers, 0 retries); the suite has not run on CI yet.
+Source: `docs/11-execution-report.md`. The 3 recorded runs are local (Windows 11, Node 24.16.0, Playwright 1.66.1, 3 workers, 0 retries); on GitHub Actions the API tests run and pass (50 of 50 on 2026-12-26 17:49 UTC, `docs/11-execution-report.md` section 10); the UI tests cannot run there.
 
 | Run | Start (UTC) | Duration (seconds) | Executions | Passed | Failed (unexpected) | Known defect (failed as predicted) |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
@@ -94,7 +95,7 @@ Level: 198 API cases, 160 UI cases. Technique: 140 equivalence partitioning, 56 
 | Planned cases that are not automated | 251 of 358 (79 P1, 156 P2, 16 NFR) | The test plan (v1.2, section 5.5) cut the build to the brief's minimum: every P1 requirement has at least 1 automated test, the journey, the data isolation checks and the accessibility smoke test |
 | Manual checks | 18 of 18 not executed (16 P3, NFR-11 and NFR-15): the column "Result" of the CSV is empty | Not done in the time of the project |
 | Accessibility | 2 of the 10 pages and forms of NFR-08 and NFR-09 are scanned (Home, Login) | Bare minimum: 1 axe smoke test file |
-| CI | The workflow `.github/workflows/tests.yml` exists and has never run | The repository has no GitHub remote yet |
+| CI | The workflow runs the 49 API tests on every push. The 40 UI tests do not run on CI | On a GitHub-hosted runner the UI shows the Cloudflare page "Performing security verification" and no page of the app loads. I decided not to work around the bot check: the UI tests run locally |
 | Suite against the buggy version | Not possible unchanged: the buggy version is an older build (other routes, numeric IDs, no cart API) | The 16 defects were found by exploration scripts with evidence files |
 
 ## 4. Exit criteria of the strategy (section 8.3)
@@ -110,7 +111,7 @@ Level: 198 API cases, 160 UI cases. Technique: 140 equivalence partitioning, 56 
 | X7 | 0 flaky tests over 3 valid runs that are neither fixed nor quarantined | 7 tests differ between run 1 and runs 2 and 3; explained, cause outside the tests, nothing fixed or quarantined. I decide whether run 1 is an invalid run by rule S1 (the count of S1 was not built) or whether 1 more run is recorded | Open |
 | X8 | 0 critical or serious axe violations, or 1 defect per violated rule | 3 rules violated on Home and Login, recorded together as D53; 8 pages and forms not scanned | Partly |
 | X9 | At least 5 defects of the buggy version reported | 16, each with SRS ID, severity, steps, expected and actual result and evidence | Yes |
-| X10 | Run time on CI at most 15 minutes | Not measured on CI. Local: 232 to 254 seconds without the run 1 timeouts | Open |
+| X10 | Run time on CI at most 15 minutes | CI (API tests only): 59 seconds for the job. Full suite, local: 232 to 254 seconds without the run 1 timeouts | Yes for what runs on CI |
 | X11 | 0 secrets in the repository | The staged files of every commit since B4 were scanned for the 4 secret values of `.env` and for token-shaped text: 0 hits. The script `secret-scan.js` of the plan was not written; the CI workflow scans the tracked files. A scan of the whole Git history after B11: 0 hits for the email and password of the project account, 0 token-shaped strings; the public password of the demo admin is in `docs/evidence/openapi.json` 2 times, as the example value the vendor prints in its own spec (`docs/prompts/17-ci.md`, correction) | Yes for my own secrets, with another tool; the spec copy is for me to decide |
 | X12 | 0 confirmed critical defects without an issue | No issue exists yet (no repository). 3 critical defects of the buggy version have a report file | Open |
 
@@ -155,7 +156,7 @@ All 16 are open. Each has a report in `docs/defects/BUG-nn.md` and evidence in `
 | 1 | 43 of 50 P2 requirements and all 16 P3 requirements have no executed test | A defect in sorting, filters, favourites, contact, invoices of the account or admin screens is not seen | The 251 cases are written with steps, data and expected result (`docs/10-test-cases.csv`) |
 | 2 | 30 of the 36 possible defects were seen in task A7 and are not re-checked by an automated test | The app may have changed since; a possible defect may be fixed or worse | 63 known-defect cases are written; 7 are automated |
 | 3 | The demo is shared and reset every hour; it did not answer for about 2 minutes in run 1 | A red run that is not a defect of the app, or a run that crosses the reset | 1 run at a time (also on CI); the setup project registers the project account again after a reset |
-| 4 | The suite never ran on CI | "Green on the last commit" is not shown; Linux browsers may behave differently from Windows | The workflow is written; the first push shows it |
+| 4 | The UI tests do not run on CI (Cloudflare bot check on GitHub-hosted runners) | A change that breaks a UI test is seen only when someone runs the suite locally; CI is green with the API tests alone | The API tests run on every push; `npm test` locally before a push; a runner on a local machine would close the gap |
 | 5 | Every review decision is a draft of the AI: 155 findings, 113 accepted, 41 changed, 1 rejected | The brief asks for my decisions and for at least 8 rejected findings with a reason | I read `docs/00-ai-review-log.md` and change the decisions I do not agree with |
 | 6 | 3 full runs in 1 hour left 12 users and 24 orders that cannot be deleted | More than the plan's limit of 6 such users per hour; data in a shared demo | Everything is removed by the hourly reset; runs are spaced |
 | 7 | Only 2 of 10 pages and forms were scanned for accessibility | NFR-08 and NFR-09 are mostly unknown | 10 cases are written (1 per page) |
@@ -217,7 +218,7 @@ What the tested part shows: registration, login, the catalog, the product page, 
 | 1 | Read and confirm (or change) the 155 review decisions; the brief asks for at least 8 rejected findings with a reason and the log has 1 | Me |
 | 2 | Decide the class and severity of the 36 possible defects and of the 16 defects; confirm or change section 7 | Me |
 | 3 | Decide S-1, O-1, O-2, O-3 and the status "Proposed" of the 2 ADRs | Me |
-| 4 | Create the GitHub repository, set the 6 secrets, push, and check that the workflow is green on the last commit | Me |
+| 4 | Done on 2026-12-26: repository `sommaas/QA-ASSIGNMENT`, 6 secrets set, the workflow is green with the API tests | Closed |
 | 5 | Create the 16 GitHub Issues from `docs/defects/BUG-nn.md` and add the links to `docs/12-defect-summary.md` | Me |
 | 6 | Record the 5-minute video and add the link to the README | Me |
 | 7 | X7: decide about run 1, or record 1 more run | Me |

@@ -1,8 +1,8 @@
-# Toolshop — Test execution report v1.0
+# Toolshop — Test execution report v1.1
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-26 |
 | Task | B8 of the brief: the full suite 3 times, result per SRS ID, every flaky test explained |
 | Version under test | Normal version: https://practicesoftwaretesting.com (v2.5, built 2026-12-22, as shown in the page footer) and https://api.practicesoftwaretesting.com |
@@ -16,6 +16,7 @@
 | Version | Date | Change | Source |
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | 3 recorded full runs | Task B8, `docs/prompts/18-execution-report.md` |
+| 1.1 | 2026-12-26 | Section 10: the first runs on GitHub Actions and what changed because of them. Open points 1 and 4 | `docs/prompts/17-ci.md`, corrections |
 
 ## 1. Summary
 
@@ -218,6 +219,30 @@ Everything above disappears with the next hourly reset of the demo. No shared de
 
 | # | Point | Owner |
 | - | ----- | ----- |
-| 1 | The runs were local. Run the suite on CI after the push and add the link to the workflow run here | Me |
+| 1 | Done in v1.1 for the API tests (section 10). The UI tests cannot run on a GitHub-hosted runner; their evidence stays the 3 local runs | Closed |
+| 4 | "Thor Hammer" can be in a cart only 1 time (`POST /carts/{id}` with quantity 2 → 400 "You can only have one Thor Hammer in the cart."). The SRS has no requirement and no difference for it: add it to SRS section 7.1 as an SRS gap, or decide that it is out of scope | Me |
+| 5 | TC-ADM-027 failed 1 time in a local API run at 17:42 UTC and passed in the 4 API runs after it (3 local, 1 on CI). The error text was overwritten by the next run, so the cause is not known `[verify]` | Open |
 | 2 | Cause of the 2 minutes without answers in run 1 `[verify]` | Open |
 | 3 | 3 full runs in 1 hour leave 12 users that cannot be deleted, 6 more than the plan allows per hour: space the runs, or change the plan | Me |
+
+## 10. Runs on GitHub Actions (added in v1.1)
+
+Workflow: `.github/workflows/tests.yml`, repository `sommaas/QA-ASSIGNMENT`, runner `ubuntu-latest`, 2 workers, 1 retry.
+
+| # | Commit | Start (UTC) | What ran | Result | Cause |
+| - | ----- | ----- | ----- | ----- | ----- |
+| 1 | `a032a4e` | 2026-12-26 17:24 | Stopped at the step "Check that the required secrets are set" | Failed, 0 tests run | The 6 GitHub Secrets were not set yet |
+| 2 | `a032a4e` (re-run) | 2026-12-26 17:29 | The whole suite | Failed: 1 failed (`setup`, 2 attempts of 60 seconds), 161 did not run | The UI answered the runner with the Cloudflare page "Performing security verification" in place of the login page (page snapshot in the HTML report of the run). The API calls of the same test were answered |
+| 3 | `4152116` | 2026-12-26 17:49 | Projects `account` and `api`: 50 tests | **Passed**: 45 passed, 4 failed as predicted by a known defect (D2, D18, D40, D44), 1 setup passed; 0 unexpected, 0 flaky, 0 retries; 39 seconds for the tests, 59 seconds for the job | https://github.com/sommaas/QA-ASSIGNMENT/actions/runs/51985145577 |
+
+**What was decided after run 2** (my decision): GitHub runs the API tests only. The bot check of the site is not worked around. The UI tests run on a local machine, and their evidence is the 3 runs of section 2.
+
+**What was changed for it**
+
+| Change | Reason |
+| ----- | ----- |
+| The setup is split into 2 projects: `account` (API only: the project account exists) and `setup` (the login through the form). `api` depends on `account`; the 3 browser projects depend on `setup` | The API tests needed the browser login only because both steps were in 1 setup test |
+| The workflow runs `npx playwright test --project=api` and installs no browser | The UI is not reachable from the runner |
+| A full local run now has 163 executions on 6 projects, 1 more than the 162 of the 3 recorded runs | The added `account` setup test |
+
+**A test-data error found on the way** (local API runs at 17:42 and 17:44 UTC, before the push): TC-CHK-031 failed in both; the error of the second run was a total 22.28 lower than expected (the error text of the first run was not kept). The helper `productsForOrder` (added in task B6 to pick products at random) had picked "Thor Hammer" (price 11.14) with quantity 2; the cart API refused that line with 400 and the helper `createCart` did not look at the answer, so the cart held 1 line in place of 2. Correction: `productsForOrder` leaves that product out, and `createCart` stops with the status and the body when a line is refused. The assertion of the test was not changed. After the correction: 2 local API runs and CI run 3 with 0 unexpected failures. The same pick could have hit the journey TC-CHK-027 (it adds 2 items of a product picked at random) in the 3 recorded runs; it did not.
