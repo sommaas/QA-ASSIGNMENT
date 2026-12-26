@@ -52,6 +52,17 @@ class ApiClient {
   }
 
   /** A product that is in stock and inside the price range the home page shows by default (1 to 100). */
+  /**
+   * n different products in stock for a test that places an order, picked at random from page 1.
+   * Seen live on 2026-12-26: when every run ordered the first product of the list, it went out of stock within the hour.
+   */
+  async productsForOrder(n = 1) {
+    const page1 = (await (await this.get('/products', { params: { between: 'price,1,100' } })).json()).data.filter((p) => p.in_stock);
+    const picked = [];
+    while (picked.length < n && page1.length) picked.push(page1.splice(Math.floor(Math.random() * page1.length), 1)[0]);
+    return picked;
+  }
+
   async productInStock(skip = 0) {
     const page1 = (await (await this.get('/products', { params: { between: 'price,1,100' } })).json()).data;
     return page1.filter((p) => p.in_stock)[skip];

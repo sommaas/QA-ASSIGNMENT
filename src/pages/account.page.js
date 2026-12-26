@@ -6,6 +6,7 @@ class AccountPage {
     this.tiles = { favorites: t('nav-favorites'), profile: t('nav-profile'), invoices: t('nav-invoices'), messages: t('nav-messages') };
     this.currentPassword = t('current-password'); this.newPassword = t('new-password'); this.newPasswordConfirm = t('new-password-confirm');
     this.changePasswordSubmit = t('change-password-submit');
+    this.firstName = t('first-name');
     this.invoiceRows = page.getByRole('row');
     this.invoiceHeaders = page.getByRole('columnheader');
   }

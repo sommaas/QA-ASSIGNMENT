@@ -29,10 +29,17 @@ class CheckoutPage {
 
   /** Types country, postal code and house number; the app looks the street, city and state up. */
   async fillBilling(address) {
-    await this.country.selectOption(address.country);
-    await this.postalCode.fill(address.postcode);
-    await this.houseNumber.fill(address.house_number);
-    await this.houseNumber.blur();
+    // Seen live: when the profile of the customer arrives after the typing, the app empties the 3 typed fields.
+    // The typing is then done once more; the lookup answer is the signal that the app has handled the input.
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const lookup = this.page.waitForResponse((r) => r.url().includes('/postcode-lookup') && r.status() === 200);
+      await this.country.selectOption(address.country);
+      await this.postalCode.fill(address.postcode);
+      await this.houseNumber.fill(address.house_number);
+      await this.houseNumber.blur();
+      await lookup;
+      if (await this.postalCode.inputValue() === address.postcode && await this.houseNumber.inputValue() === address.house_number) return;
+    }
   }
   /** From the cart (step 1) to step 3 as a signed-in customer. */
   async toAddress() { await this.proceed1.click(); await this.proceed2.click(); }

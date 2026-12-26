@@ -189,7 +189,7 @@ Feature: Registration and login
     When an admin sets the customer's "failed_login_attempts" to 0
     Then a login with the correct password returns 200
 
-  @FR-AUTH-12 @P1 @ui
+  @FR-AUTH-12 @P1 @ui @D52
   Scenario: A signed-in user signs out
     Given a signed-in customer on the home page
     When the customer chooses "Sign out" in the user menu

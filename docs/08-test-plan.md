@@ -1,8 +1,8 @@
-# Toolshop — Test plan v1.1
+# Toolshop — Test plan v1.2
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.1 — after review round PLAN-R1 (33 findings) |
+| Version | 1.2 — scope of the automation cut to the minimum of the brief (section 5.5) |
 | Date | 2026-12-26 |
 | Based on | `docs/01-srs.md` v1.4, `docs/07-qa-strategy.md` v2.1, `docs/05-adr/0001-framework.md` v1.2, `docs/05-adr/0002-test-data-and-auth.md` v1.3, `docs/10-test-cases.csv`, the brief (tasks B1 to B11) |
 | Status | Draft. Reviewed by the AI reviewer; the 33 decisions of PLAN-R1 were drafted by the AI and are not yet confirmed by me, so this version rests on drafted decisions (entry criterion E8) |
@@ -13,6 +13,7 @@
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First draft by the AI | Task B1, `docs/prompts/11-test-plan.md` |
 | 1.1 | 2026-12-26 | Review round PLAN-R1 applied: 33 findings (23 accepted, 10 changed, 0 rejected). The inventory is counted from the test cases by a script and split into 2 build waves; IDs only where a criterion is asserted; data budget per hour for all runs; shared records named as open decision O-3; start rule of a run tied to its measured time; where the recorded runs are made and the fallback; rules for CI evidence; buggy-version run; manual checks scheduled; estimates next to the hours of the brief; scored project risks; steps for a new possible defect | `docs/00-ai-review-log.md`, round PLAN-R1 |
+| 1.2 | 2026-12-26 | My decision during B6: build the minimum of the brief (at least 40 UI and 30 API tests), not the 334 automated cases of sections 5.1 to 5.3. New section 5.5 states what was built and what was left out. Sections 5.1 to 5.3, 7 and 11 keep the numbers of v1.1 as the full inventory; the case counts changed with review TC-R1 (358 cases) and 2 new possible defects (D52, D53) | Task B6; my instruction of 2026-12-26 ("do the bare minimum") |
 
 ## 1. Purpose and references
 
@@ -147,6 +148,20 @@ Not covered by an automated case and not a manual check: moving the price slider
 ### 5.4 When this plan gets a new version
 
 A total of section 5.3 changes by more than 10 percent, or any number of the data table in section 6.1 changes. Review round TC-R1 (task B4) is expected to change single cases; the script output in the execution report is then the valid count.
+
+### 5.5 What was built (v1.2)
+
+| Item | Planned in v1.1 | Built | Note |
+| ----- | ----- | ----- | ----- |
+| Test cases designed | 352 | 358 | After review TC-R1: 8 added, 2 withdrawn |
+| Automated tests | 334 (192 API, 142 UI) | 89 (49 API, 40 UI) | Minimum of the brief: 30 API, 40 UI. Every one of the 42 P1 requirements has at least 1 automated test; the other 251 cases stay designed and are marked "No" in the column "Automated" |
+| Playwright projects | 7 (with `slow` and `timing`) | 5 (`setup`, `api`, `chromium`, `firefox`, `webkit`) | The 3 `slow` and 2 `timing` cases are not automated |
+| P1 UI tests on 3 engines | 53 per engine | 34 per engine | Tests that leave an order are tagged `@chromium-only`, except the journey |
+| Orders left by 1 full run | 25 planned per hour | 8 (3 API, 3 Chromium, 1 Firefox, 1 WebKit) | Inside the budget of section 6.1 |
+| CI configuration | 10 secrets | 6 secrets and 4 public URLs as plain values | The URLs are not secret |
+| Scan of the report before upload (`secret-scan.js`) | Planned | Not built | The workflow scans the tracked files only; no trace, video or screenshot is made on CI |
+
+The requirements that have test cases but no automated test are listed in `docs/13-traceability.md` with the status "Not automated".
 
 ## 6. Environments
 

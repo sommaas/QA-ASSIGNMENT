@@ -77,7 +77,7 @@ Feature: Non-functional requirements
     When a login is sent with a wrong password for each of the two emails
     Then both answers have the same status and the same body
 
-  @NFR-08 @ui @a11y
+  @NFR-08 @ui @a11y @D53
   Scenario Outline: A key page has no critical or serious accessibility violation
     Given a user on the <page> page
     When axe-core checks the page against WCAG 2.1 A and AA
