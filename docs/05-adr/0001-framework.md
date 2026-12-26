@@ -2,17 +2,18 @@
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-26 |
-| Status | Accepted. Drafted by the AI; to be confirmed by me before submission |
+| Status | Proposed. Drafted by the AI; it becomes "Accepted" on the day I confirm it. Open point 2 (the statements about Cypress and Selenium) must be read first |
 | Decides | Which tool runs the UI tests, the API tests and the accessibility checks |
-| SRS IDs that drive it | NFR-10 (three browser engines), NFR-08 and NFR-09 (axe checks), API-01 to API-22 (API tests), API-09 (`QUERY` method), FR-AUTH-17 and API-06 (300-second token) |
+| SRS IDs that drive it | NFR-10 (three browser engines), NFR-08 and NFR-09 (axe checks), API-01 to API-22 (API tests), API-09 (`QUERY` method), FR-AUTH-17 and API-06 (300-second token), NFR-01 and NFR-02 (timing checks without parallel load) |
 
 ## Change history
 
 | Version | Date | Change | Source |
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First version | Task A8, `docs/prompts/08-adr.md` |
+| 1.1 | 2026-12-26 | Status "Proposed"; two context facts that had no source are marked as a plan; the engine check counts the 9 product cards and its script is saved; trace kept on failure; rules for the timing checks and for the token-lifetime tests | Review round DESIGN-R1, findings 31, 38 to 42 (`docs/00-ai-review-log.md`) |
 
 ## 1. Context
 
@@ -26,8 +27,8 @@
 | 40 UI tests and 30 API tests are needed, with test data made and removed through the API | Brief tasks B5, B6 |
 | An accessibility smoke test with axe is needed | Brief task B6; SRS NFR-08 |
 | CI runs on GitHub Actions and publishes an HTML report | Brief task B7 |
-| One person, one language (JavaScript), 2 weeks | `CLAUDE.md` section 2 |
-| The development machine is Windows 11; CI is Linux | Task A1 |
+| One person, one language (JavaScript) | My decisions for this project (individual submission; `CLAUDE.md` section 2 for the language). The brief leaves the deadline to the instructor |
+| The development machine is Windows 11. CI is GitHub Actions (`CLAUDE.md` section 2); a Linux runner is the plan for task B7, not yet a fact | Task A1; plan |
 
 ## 2. Options
 
@@ -43,7 +44,7 @@
 
 | Criterion | Why it matters here | A Playwright Test | B Cypress | C Selenium WebDriver |
 | ----- | ----- | ----- | ----- | ----- |
-| Chromium, Firefox and WebKit on Windows and on Linux CI | NFR-10, task B6 | All three engines install with one command; checked: each one loaded the home page and found the product cards by `data-test` on this Windows machine (`docs/evidence/a8-engines-output.txt`). Linux CI is not checked until task B7 `[verify]` | Chromium family and Firefox; WebKit support is marked experimental `[doc]` | Drives real browsers; Safari only on macOS, so no WebKit engine on a Windows machine or a Linux runner `[doc]` |
+| Chromium, Firefox and WebKit on Windows and on Linux CI | NFR-10, task B6 | All three engines install with one command; checked: each one loaded the home page and showed the 9 product cards, counted by `data-test`, on this Windows machine (`docs/evidence/design-checks-output.txt` E1, script `docs/evidence/tools/design-checks.js`; the earlier `a8-engines-output.txt` counted all 27 elements whose `data-test` starts with "product-"). Linux CI is not checked until task B7 `[verify]` | Chromium family and Firefox; WebKit support is marked experimental `[doc]` | Drives real browsers; Safari only on macOS, so no WebKit engine on a Windows machine or a Linux runner `[doc]` |
 | API tests in the same runner | 30 API tests, data setup through the API | Built-in request client; checked in A7 (run 3) | `cy.request` `[doc]` | Not included; a second library is needed |
 | HTTP method `QUERY` | API-09: the UI's own list call | Checked: `request.fetch(url, { method: 'QUERY', data })` → 200 (A7 V67) | Not checked `[verify]` | Depends on the HTTP library chosen `[verify]` |
 | Start a test already signed in | Token in `localStorage`, 300-second lifetime | Storage state and init scripts; checked: token and cart ID placed in storage (A7 V66) | `cy.session` and `localStorage` commands `[doc]` | Possible by running script in the page after a first navigation `[doc]` |
@@ -51,7 +52,7 @@
 | Parallel runs on one machine | 70 tests against a shared demo that answered single calls in 520 to 2 240 ms | Worker processes built in | Parallel runs need several machines or a paid service `[doc]` | Depends on the runner chosen |
 | Report and failure evidence | Tasks B7, B8 | HTML report, trace, screenshot and video built in | Screenshots and video built in; HTML report by plug-in `[doc]` | By extra reporter packages |
 | Accessibility checks | NFR-08, NFR-09 | `@axe-core/playwright`, maintained by the makers of axe | Community plug-in `[doc]` | `@axe-core/webdriverjs`, maintained by the makers of axe `[doc]` |
-| Parts to install and keep working | One person, 2 weeks | 1 package and 1 axe package | 1 package and 1 plug-in | Runner, assertion library, HTTP library, drivers, reporter, axe package |
+| Parts to install and keep working | One person | 1 package and 1 axe package | 1 package and 1 plug-in | Runner, assertion library, HTTP library, drivers, reporter, axe package |
 | Already used in this project | Scripts of tasks A2 and A7 | Yes: the exploration and verification scripts in `docs/evidence/tools/` | No | No |
 
 ## 4. Decision
@@ -63,7 +64,7 @@ Reasons, in order of weight:
 1. It is the only option of the three where all required engines ran on the Windows machine (checked) and are supported on a Linux CI runner without an experimental switch or a Mac (NFR-10; the CI part is confirmed in task B7).
 2. UI tests, API tests and data setup share one runner, one configuration and one report. The `QUERY` method, which the app itself uses, was shown to work (V67).
 3. The two storage seams that the test design depends on (token and cart ID) were shown to work with it (V66).
-4. It is already installed and used; no second tool has to be learned in a 2-week project.
+4. It is already installed and used; no second tool has to be learned by the one person who does this project.
 
 ## 5. Consequences
 
@@ -73,21 +74,24 @@ Reasons, in order of weight:
 | 2 | UI and API tests depend on one tool; a breaking change in it stops both | The version is pinned in `package-lock.json`; CI installs with `npm ci` |
 | 3 | The built-in retry can hide a flaky test | Retries are 0 on the development machine and 1 on CI; a test that passes only on retry is listed as flaky in the execution report (task B8) |
 | 4 | Parallel workers load a shared demo that other people use | At most 4 workers; no load or stress test (SRS 2.3) |
-| 5 | A test that takes longer than the token lives fails for a reason that is not a defect | Test timeout 60 seconds; see ADR 0002 for how tokens are handled |
+| 5 | A test that takes longer than the token lives fails for a reason that is not a defect | Test timeout 60 seconds; see ADR 0002 for how tokens are handled. The few tests whose subject is the token lifetime are a group of their own (section 6) |
+| 6 | Other workers of the same run are parallel load for a timing check | The timing checks run alone (section 6) |
 
 ## 6. Configuration that follows from this decision
 
 | Setting | Value | Reason |
 | ----- | ----- | ----- |
 | `testIdAttribute` | `data-test` | The app's own attribute; first choice of locator (CLAUDE.md section 7) |
-| Projects | `setup`, `api`, `chromium`, `firefox`, `webkit` | `firefox` and `webkit` run the tests tagged `@P1`; `chromium` runs all UI tests |
+| Projects | `setup`, `api`, `chromium`, `firefox`, `webkit`, `slow`, `timing` | `firefox` and `webkit` run the tests tagged `@P1`; `chromium` runs all UI tests; `slow` and `timing` are described below |
 | `baseURL` and API URL | From `.env` | No URL in the code (CLAUDE.md section 2) |
 | Viewport | 1366 × 900 pixels | SRS section 2.2 and NFR-10 |
 | Test timeout | 60 seconds | Well inside the 300-second token lifetime |
 | Assertion timeout | 10 seconds | Single API calls took up to 2 240 ms from this network (`feature-inventory.md`) |
 | Retries | 0 locally, 1 on CI | Consequence 3 |
 | Workers | 4 at most | Consequence 4 |
-| Trace, screenshot, video | Trace on first retry; screenshot on failure; video kept on failure | Evidence for defect reports without large artifacts |
+| Trace, screenshot, video | Trace kept on failure (`retain-on-failure`); screenshot on failure; video kept on failure | A failed test has its trace locally, where there is no retry, and on CI the trace of the failing attempt is kept (`docs/02-architecture.md`, T12) |
+| Token-lifetime tests (API-06, NFR-05, FR-AUTH-17) | Tag `@slow`, project `slow`, test timeout 420 seconds, Chromium only for the UI case. They wait by asking `GET /users/me` every 10 seconds until it answers 401 (`expect.poll`): a wait for a condition, not a fixed wait | Their criteria need 310 to 320 real seconds, more than the 60-second timeout of every other test. At most 3 tests; they run beside the other workers |
+| Timing checks (NFR-01, NFR-02) | Project `timing`, 1 worker, started after the other projects have finished | NFR-01 is measured with requests sent one after another and no parallel load |
 | Reporters | `list` and `html`; `github` added on CI | Task B7 |
 
 ## 7. Open points

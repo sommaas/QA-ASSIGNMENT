@@ -1,4 +1,4 @@
-# Toolshop — Software Requirements Specification v1.2
+# Toolshop — Software Requirements Specification v1.3
 
 ## Change history
 
@@ -7,6 +7,7 @@
 | 1.0 | 2026-12-26 | First draft written by the AI, one area per prompt, from the feature inventory and the OpenAPI spec | Task A2, `docs/prompts/02-srs-area.md` |
 | 1.1 | 2026-12-26 | Review round SRS-R1 applied: 29 findings, 18 accepted, 10 changed, 1 rejected. New: FR-AUTH-16..18, FR-CAT-15, FR-CAT-16, FR-CON-06, FR-ADM-09, FR-ADM-10, API-21, API-22, NFR-15, priority rule (3.0), section 7 (differences). Rewritten: FR-AUTH-03, FR-AUTH-13, FR-CAT-03, FR-CART-05, FR-ACC-07, API-03, API-12..20, NFR-01, NFR-04, NFR-06, NFR-07. Priority lowered to P2: FR-CAT-07, FR-ACC-02, FR-ACC-03. Open questions Q27 to Q47 added | Task A3, `docs/00-ai-review-log.md` (SRS-R1) |
 | 1.2 | 2026-12-26 | Verification in the live app (task A7): 70 items checked. All 16 `<TBD-A7>` values filled in. 62 requirements rewritten with what was seen; a `[verify]` tag stays only where a check was not possible. 31 new differences (D21 to D51); every difference now has a class (possible defect or SRS gap). FR-AUTH-13 raised from P3 to P1: it decides who can take over an account (priority rule b). Requirement text changed to the observed behaviour (SRS gaps): FR-AUTH-01, FR-CAT-08, FR-CART-05, FR-CART-08, FR-CHK-04, FR-ACC-09, API-21, NFR-15. Open questions reduced from 47 to 14 (Q48 to Q50 are new) | Task A7, `docs/evidence/a7-verification.md` |
+| 1.3 | 2026-12-26 | Three corrections from review round DESIGN-R1, no requirement added or removed. (1) NFR-12: the 500 on `GET /users/refresh` with no token is not "outside the journey"; the app makes that call on every page load of a guest, so NFR-12 fails on the normal version until D24 is fixed. (2) Section 2.2 and Q26: a reset of the demo database was seen at 12:00:19 UTC, 1 hour after the one at 11:00:17. (3) New open question Q51 on order status transitions | Round DESIGN-R1, finding 16, and `docs/evidence/reset-observed.txt` |
 
 ## 1. Introduction
 
@@ -68,7 +69,7 @@ This document states what the Toolshop web application must do and how well, so 
 
 - Single-page application (Angular 20) served over HTTPS, talking to a JSON REST API with JWT bearer tokens.
 - Supported browsers for this project: current Chromium, Firefox and WebKit on desktop, viewport 1366 × 900.
-- The environment is a shared public demo. Its database is reset on a schedule that is not published (no reset was seen between 11:00 and 11:58 UTC on 2026-12-26), and other people use it at the same time: a product made by another user appeared in the catalog during this project (D51).
+- The environment is a shared public demo. Its database is reset on a schedule that is not published. Two resets were seen on 2026-12-26, at 11:00:17 and 12:00:19 UTC, so the reset appears to run every hour shortly after the full hour `[verify: 2 observations]`; after the second one the project account, its invoices and another user's product were gone (`docs/evidence/reset-observed.txt`). Other people use the demo at the same time: a product made by another user appeared in the catalog during this project (D51), and all users together placed 20 orders in the 42 minutes after a reset.
 
 ### 2.3 Constraints
 
@@ -265,7 +266,7 @@ Base URL `https://api.practicesoftwaretesting.com`. Bodies are JSON. Protected e
 | NFR-09 | Accessibility (forms) | Every form field has a label | 100% of visible inputs on Login, Register, Contact and Checkout have an accessible name (axe rule `label` passes) |
 | NFR-10 | Compatibility | The main journey works in three browser engines | All P1 UI tests pass on current Chromium, Firefox and WebKit at 1366 × 900 |
 | NFR-11 | Localisation | The UI is offered in 7 languages | The language menu lists DE, EL, EN, ES, FR, NL, TR; choosing DE shows "Kontakt" and "Einloggen" in the header without a reload |
-| NFR-12 | Reliability | The main journey causes no server errors | 0 responses with status ≥ 500 during the P1 end-to-end journey (browse → cart → checkout → invoice) when it is completed within 300 seconds. (500 answers seen outside the journey: refresh with no token, D24; order by credit card with empty details, D36) |
+| NFR-12 | Reliability | The main journey causes no server errors | 0 responses with status ≥ 500 during the P1 end-to-end journey (browse → cart → checkout → invoice) when it is completed within 300 seconds. **Live:** every page load of a guest calls `GET /users/refresh` with no token and gets 500 (possible defect D24; 9 of 9 guest pages in the A7 browser run), and the journey starts with guest pages, so this measure is not met on the normal version. A second 500 was seen outside the journey: an order by credit card with empty details (D36) |
 | NFR-13 | Data integrity | Money is shown and calculated to the cent | Every price and total has exactly 2 decimals; with no discount, cart total and invoice total equal the sum of quantity × unit price with a difference of 0.00 |
 | NFR-14 | Usability (feedback) | Every user action that changes data gives feedback | Add to cart, update quantity, remove line, update profile and place order each show their message from section 3 within 3 seconds `[verify: the target is an assumption]`; an action that fails shows an error message. **Live:** no message when an order fails after the session expired (D50) and when a 251-character contact message is sent (D46) |
 | NFR-15 | Usability (navigation) | An unknown address does not leave the user on a broken page | Opening a URL that matches no route ends on the home page `/` with the product list. (No "not found" page exists, D9) |
@@ -299,7 +300,7 @@ The record of each check, with its evidence, is `docs/evidence/a7-verification.m
 | Q20 | Do product, category and user create and edit work in the admin UI, and can an admin reply to a message? | FR-ADM-04, FR-ADM-07, FR-ADM-09, FR-ADM-10 | Only brands and order status were tried in the UI |
 | Q24 | Is a brand or category that still has products refused with 409 on delete? | FR-ADM-03, API-20 | Not executed: a wrong answer would delete shared demo data |
 | Q25 | Are the time targets right: 2 000 ms (NFR-01), 5 seconds (NFR-02), 3 seconds (NFR-14)? | NFR-01, NFR-02, NFR-14 | No stakeholder |
-| Q26 | On what schedule is the demo database reset? | Section 2.2 | Not visible from outside; no reset between 11:00 and 11:58 UTC |
+| Q26 | On what schedule is the demo database reset? | Section 2.2 | Partly answered: resets seen at 11:00:17 and 12:00:19 UTC on 2026-12-26 (`reset-observed.txt`). Whether it is every hour on every day needs more observations (execution report, task B8) |
 | Q34 | Is an empty file with an extension other than `.txt` refused, and with which message? | FR-CON-06 | Only non-empty files of another type were tried |
 | Q36 | Is it intended that anyone who knows a cart ID can read, change and delete the cart without a token? | API-11, NFR-06 | A design question; kept as a risk |
 | Q41 | When do `additional_discount_percentage`, `discount_percentage`, the eco discount and the location offer change a total? | FR-CART-03, API-13, NFR-13 | No cart or product with a discount was found |
@@ -309,6 +310,7 @@ The record of each check, with its evidence, is `docs/evidence/a7-verification.m
 | Q48 | How long after an order is the PDF ready, and what moves an order to AWAITING_SHIPMENT? | FR-ACC-09, FR-ADM-05 | Seen: between 1 and 6 minutes; the trigger is not visible from outside |
 | Q49 | What is the search rule? | FR-CAT-03, API-09 | "ham" and "mer" find "Sledgehammer", "hammer" and "edge" do not; no rule explains all four |
 | Q50 | Is the rule "city and state must come from the postcode lookup" intended for real customers? | FR-CHK-04, API-13 | A real address is refused; the lookup invents its answers |
+| Q51 | Is any change from one order status to another forbidden? | FR-ADM-05, API-22 | ON_HOLD, COMPLETED and SHIPPED were set freely (V52, V60); no rule is documented, so no test assumes a forbidden transition |
 
 ## 7. Differences
 

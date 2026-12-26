@@ -1,0 +1,19 @@
+# Resets of the shared demo database seen in this project
+
+Earlier readings of the admin record's created_at (docs/evidence/a7-verification.md, V69):
+  2026-12-26 11:00:17 UTC, read between 11:00 and 11:58 UTC: no reset in that time.
+Reading at about 12:33 UTC, before the lines below were written (one-off commands, output not kept as a file):
+  admin record created_at 2026-12-26 12:00:19; project account login -> 401; project account registered again -> 201, login -> 200;
+  products 50 (51 before the reset: the product another user had added is gone);
+  invoice numbers were given out again: no invoice number was in use twice at that time, and the numbers INV-2026000009 to INV-2026000022,
+  which this project had received before the reset, were being given to new orders.
+
+--- reset check at 2026-12-26T12:34:34.277Z (https://api.practicesoftwaretesting.com)
+admin record created_at: 2026-12-26 12:00:19 UTC (the time of the last reset)
+project account login -> 200
+invoices of the project account: 0
+products: 50
+invoices of all users: 218; users: 128; highest invoice number on page 1: INV-2026000022
+
+Reading a few minutes later (one-off command): 220 invoices of all users, 20 of them dated after 2026-12-26 12:00:19 with the numbers
+  INV-2026000005 to INV-2026000024; 136 users (125 at 12:33, 128 at 12:34): other people create users and orders all the time.

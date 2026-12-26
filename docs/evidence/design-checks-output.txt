@@ -1,0 +1,24 @@
+# Design checks for review round DESIGN-R1
+UI: https://practicesoftwaretesting.com
+API: https://api.practicesoftwaretesting.com
+Date: 2026-12-26T12:32:46.241Z
+Playwright 1.66.1, Node v24.16.0, win32
+
+=== E1 / NFR-10 — the three engines load the home page (viewport 1366 x 900)
+  chromium 161.0.8219.4: title "Practice Software Testing - Toolshop - v5.0"; product cards (data-test = product-<26-character ID>): 9; elements with data-test "product-name": 9; first card visible 4489 ms after navigation started (1 run, not a measurement of NFR-02)
+  firefox 162.0.1: title "Practice Software Testing - Toolshop - v5.0"; product cards (data-test = product-<26-character ID>): 9; elements with data-test "product-name": 9; first card visible 1841 ms after navigation started (1 run, not a measurement of NFR-02)
+  webkit 27.2: title "Practice Software Testing - Toolshop - v5.0"; product cards (data-test = product-<26-character ID>): 9; elements with data-test "product-name": 9; first card visible 1396 ms after navigation started (1 run, not a measurement of NFR-02)
+
+=== E2 / seam S4, FR-CART-01 — which sessionStorage keys does an injected cart need?
+  cart made through the API with 1 line, quantity 3 -> 200
+  injected cart_id only: home page badge "(no badge element)"; /checkout shows line quantity 3, badge "3"; sessionStorage afterwards {"cart_id":"26 characters","cart_quantity":"3"}
+  injected cart_id and cart_quantity: home page badge "3"; /checkout shows line quantity 3, badge "3"; sessionStorage afterwards {"cart_id":"26 characters","cart_quantity":"3"}
+  cleanup: delete the cart -> 204
+
+=== E3 / API-20 — admin deletes a throwaway user who placed an order
+  register a throwaway customer -> 201
+  the throwaway customer places 1 order -> 201 INV-2026000022
+  admin deletes that customer: DELETE /users/<id> -> 409 {"success":false,"message":"Seems like this customer is used elsewhere."}
+  the invoice afterwards, read by the admin: 200, user_id still that customer's ID
+
+# End of run
