@@ -30,7 +30,7 @@
 | `contact.feature` | Contact (FR-CON) | 8 | 9 |
 | `non-functional.feature` | Non-functional requirements (NFR-01 to NFR-15) | 18 | 36 |
 | `product.feature` | Product details (FR-PROD) | 8 | 14 |
-| **Total** | | **218** | **371** |
+| **Total** | | **218** | **370** |
 
 ## 2. How to read a scenario
 
@@ -51,7 +51,7 @@ Rules followed: one behaviour per scenario and exactly 1 `When` step; `Given` se
 `node docs/evidence/tools/feature-check.js` checks every scenario: an SRS ID that exists, the priority of the SRS, a level tag, the step order Given, When, Then, exactly 1 `When`, every Examples column used, every `@D` tag a possible defect, and that each P1 and P2 requirement has a scenario. Output of 2026-12-26:
 
 ```
-Feature files: 10; scenarios: 218 (57 outlines); cases with the Examples rows counted: 371
+Feature files: 10; scenarios: 218 (56 outlines); cases with the Examples rows counted: 370
 P1: 42 of 42 requirements have a scenario
 P2: 50 of 50 requirements have a scenario
 P3: 16 of 16 requirements have a scenario

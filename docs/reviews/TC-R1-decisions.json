@@ -1,0 +1,83 @@
+{
+  "round": "TC-R1",
+  "artefact": "docs/10-test-cases.csv (352 → 358 test cases); docs/10-test-design.md v1.0 → v1.1",
+  "date": "2026-12-26",
+  "reviewer": "`qa-reviewer` agent (`.claude/agents/qa-reviewer.md`), fresh context, read-only; it was given the prompt saved in `docs/prompts/14-tc-review.md`",
+  "decisions": {
+    "1": [
+      "Accepted",
+      "The evidence supports it: `verify-api-output-2.txt` shows 400 NOT_INITIATED for the owner and for B right after an order, so both cases could pass or fail without touching the owner check. The precondition is now an invoice whose PDF status is \"COMPLETED\" and the control is the owner's own download.",
+      "`docs/10-test-cases.csv` TC-ACC-034, TC-ACC-035; test design 4.2 rule 3"
+    ],
+    "2": [
+      "Accepted",
+      "The old token cannot show a role that was stored after it was issued. Steps 3 (new login, `GET /users` → 403) and 4 (admin reads the role) added; step 1 has the seen answer and a `[verify]`.",
+      "`docs/10-test-cases.csv` TC-ACC-024"
+    ],
+    "3": [
+      "Accepted",
+      "Plan 6.1 rule 4 already says that a count of the project account's invoices proves nothing. The 10 cases that send a street now look for the street with the marker of the test; TC-CHK-034 sends no street and uses a throwaway owner instead, as the reviewer offered.",
+      "`docs/10-test-cases.csv` TC-CHK-033 to TC-CHK-038, TC-CHK-041 to TC-CHK-044, TC-AUTH-075"
+    ],
+    "4": [
+      "Changed",
+      "The victim is now a throwaway customer A (the automated test already failed once with the project account as victim, for another reason). Not split into 4 cases: the 4 requests need the same 2 customers, and the case states that each of the 5 results is reported on its own (soft assertions in the automated test), so a failed step 1 does not hide the other 3.",
+      "`docs/10-test-cases.csv` TC-ACC-036; test design 4.2 rule 4; `tests/api/account.api.spec.js`"
+    ],
+    "5": [
+      "Accepted",
+      "The spec has `patch` on `/brands/{brandId}` and `/categories/{categoryId}` and API-22 names `PATCH`. 4 cases added with new IDs; the live answers are marked \"not known `[verify]`\".",
+      "`docs/10-test-cases.csv` TC-ADM-053 to TC-ADM-056; test design 4.1 rules 2 and 5"
+    ],
+    "6": [
+      "Accepted",
+      "A wrong city and a wrong state in 1 request cannot tell which of the 2 is checked. TC-CHK-040 keeps the wrong city (the quoted message belongs to it); TC-CHK-061 is the wrong state alone with `[verify]`. The 3 refused requests now check that no invoice has the street of the test.",
+      "`docs/10-test-cases.csv` TC-CHK-032, TC-CHK-039, TC-CHK-040, TC-CHK-061"
+    ],
+    "7": [
+      "Accepted",
+      "The rule decided for PLAN-R1 finding 8 was not applied to the journey. Expected results added for steps 2, 3 and 5 from the criteria of FR-CAT-03, FR-PROD-01, FR-CART-01 and FR-CHK-02 wording; FR-CHK-09 added; the precondition names a product of the home list that the search returns.",
+      "`docs/10-test-cases.csv` TC-CHK-027"
+    ],
+    "8": [
+      "Accepted",
+      "All 7 expected results could be met by a wrong app. Each now has a rule that can fail; where the app shows no text yet the pattern carries `[verify]`. The 4 strings for TC-ACC-023 are the ones of V48.",
+      "`docs/10-test-cases.csv` TC-AUTH-025, TC-ADM-017, TC-ACC-009, TC-ACC-023, TC-AUTH-075, TC-CON-004, TC-PROD-016"
+    ],
+    "9": [
+      "Changed",
+      "Applied: TC-AUTH-061 and TC-CHK-053 are relabelled as EP (no limit is known for either), and installments 2 and 12 have cases. Not applied: (a) cases for the month before and after the current month, because the answer for the current month is in no evidence and the SRS says only \"after today\", so the expected result would be invented; (b) the split of TC-CON-008, because a message cannot be deleted and the plan allows 10 messages per hour.",
+      "`docs/10-test-cases.csv` TC-AUTH-061, TC-CHK-053, TC-CHK-062, TC-CHK-063; test design section 3"
+    ],
+    "10": [
+      "Accepted",
+      "The API accepts what the form refuses (D3), so an API case says nothing about the form's limit. 1 UI case with 250 characters added; FR-CON-03 removed from the 2 API cases; the API outline of `contact.feature` replaced by the UI scenario (the API limits stay in `api.feature`).",
+      "`docs/10-test-cases.csv` TC-CON-024, TC-CON-007, TC-CON-008; `docs/09-acceptance/contact.feature`, `README.md`"
+    ],
+    "11": [
+      "Accepted",
+      "The texts and bodies are on file (FR-CART-05, FR-ACC-03, API-18, `verify-api-output.txt`). Added to the 10 expected results; TC-AUTH-005 got the login step.",
+      "`docs/10-test-cases.csv` TC-CART-006, TC-CART-007, TC-ACC-017, TC-CHK-052, TC-CHK-053, TC-CHK-032, TC-ACC-033, TC-AUTH-005, TC-AUTH-050, TC-CART-026"
+    ],
+    "12": [
+      "Accepted",
+      "CLAUDE.md section 4: what was not seen live carries `[verify]`. The 6 expected results are marked, with the rule that a first failure is an open question before it is a defect.",
+      "`docs/10-test-cases.csv` TC-AUTH-004, TC-ACC-016, TC-ACC-018, TC-ACC-020, TC-CON-007, TC-CON-008"
+    ],
+    "13": [
+      "Changed",
+      "Applied: TC-CON-016 and TC-ACC-039 are withdrawn (same request as TC-AUTH-041 and as step 3 of TC-ACC-032; the IDs are not used again; their scenarios and API-17 moved to the cases that stay); TC-AUTH-032 has its own test data. Not applied: TC-AUTH-071 and TC-AUTH-073 stay. The installed axe-core does tag the rule `label` with wcag2a, as the reviewer supposed, but NFR-09 is a requirement of its own and needs a result of its own: a full scan that fails on another rule (for example colour contrast) would not say whether the fields have labels.",
+      "`docs/10-test-cases.csv` TC-CON-016, TC-ACC-039 removed; TC-AUTH-041, TC-ACC-032, TC-AUTH-032; test design 4.2 rule 1"
+    ],
+    "14": [
+      "Changed",
+      "The risk is real: 401, 404 and 429 would read as \"refused\". The set \"422 or 409\" is not used as a requirement, because the SRS says only \"4xx\" and no evidence gives the status of a fixed app (CLAUDE.md section 4). The 5 expected results now exclude 401, 404 and 429 and name 422 as expected with `[verify]`; the positive control is TC-CHK-031.",
+      "`docs/10-test-cases.csv` TC-CHK-041 to TC-CHK-044, TC-CHK-046"
+    ],
+    "15": [
+      "Changed",
+      "Applied: (b) the model and TC-AUTH-048 have 423 for a wrong password on a locked account; (c) TC-AUTH-050 starts with 423 and ends with the counter at 0; (d) rule 5 of table 4.2 says \"403 or 404\" and TC-CHK-001 and TC-CHK-003 are EP. Not applied: (a) a case for c0 → c1 → c0, because TC-AUTH-049 passes c1 and takes the same reset event from c2, the state next to the limit; the test design says so.",
+      "`docs/10-test-cases.csv` TC-AUTH-048, TC-AUTH-050, TC-CHK-001, TC-CHK-003; `docs/10-test-design.md` v1.1 sections 4.2, 4.6, 5.1"
+    ]
+  }
+}

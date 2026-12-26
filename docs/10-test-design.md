@@ -2,9 +2,9 @@
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-26 |
-| Belongs to | `docs/10-test-cases.csv` (352 test cases) |
+| Belongs to | `docs/10-test-cases.csv` (358 test cases) |
 | Based on | `docs/01-srs.md` v1.4, `docs/07-qa-strategy.md` v2.1 (section 4.1), `docs/09-acceptance/` |
 | Status | Draft by the AI. Not yet reviewed (round TC-R1), not yet confirmed by me |
 
@@ -13,6 +13,7 @@
 | Version | Date | Change | Source |
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First version | Task B3, `docs/prompts/13-test-cases.md` |
+| 1.1 | 2026-12-26 | After review TC-R1 (15 findings): 8 cases added (TC-ADM-053 to TC-ADM-056, TC-CHK-061 to TC-CHK-063, TC-CON-024); TC-CON-016 and TC-ACC-039 withdrawn as duplicates (the IDs are not used again); tables 4.1, 4.2 and 4.6, the boundary rows and the lock-out model corrected | Task B4, `docs/reviews/TC-R1-raw.md`, `docs/00-ai-review-log.md` |
 
 ## 1. How to read the CSV
 
@@ -31,7 +32,7 @@
 | Shown to fail | Filled in task B6: how the test was shown to fail with a wrong expected value |
 | Result | Filled in task B8 |
 
-1 test case is 1 automated test with its own title. Counts on 2026-12-26 (`node docs/evidence/tools/trace-check.js`): 352 cases; P1 154, P2 162, P3 16, NFR 20; Positive 140, Negative 161, Boundary 51; EP 135, BVA 55, DT 79, ST 18, Scenario 65; API 193, UI 159; 334 to automate, 18 manual; 59 known-defect cases covering 34 of 34 possible defects.
+1 test case is 1 automated test with its own title. Counts on 2026-12-26 (`node docs/evidence/tools/trace-check.js`): 358 cases; P1 157, P2 165, P3 16, NFR 20; Positive 139, Negative 167, Boundary 52; EP 140, BVA 56, DT 79, ST 18, Scenario 65; API 198, UI 160; 340 to automate, 18 manual; 60 known-defect cases covering 34 of 34 possible defects.
 
 ## 2. Equivalence partitioning
 
@@ -67,8 +68,7 @@ For a limit the cases take the last value on each side. Where the app is known t
 | Price range, both limits inclusive | FR-CAT-10 | min = max = a real price | TC-CAT-035 |
 | Pages of the product list | API-08, FR-CAT-02 | Page 2; the last page; the page after the last | TC-CAT-022, TC-CAT-023, TC-CAT-003, TC-CAT-004 |
 | Token age, 300 seconds | API-06 | 290 seconds (200) and 310 seconds (401) | TC-AUTH-047 |
-| Monthly installments | API-19 | 0, 1 (below the lowest listed value), 13 (above the highest) | TC-CHK-056, TC-CHK-057, TC-CHK-059 (D38) |
-| Expiry date of a card | API-19 | A month in the past | TC-CHK-053 |
+| Monthly installments | API-19 | 0, 1, 2 (below the lowest listed value 3), 12 (the highest listed value), 13 (above it) | TC-CHK-056, TC-CHK-057, TC-CHK-062, TC-CHK-063, TC-CHK-059 (D38) |
 | Items in an order | API-13 | A cart with 0 items | TC-CHK-043 (D35) |
 
 Not covered, because the SRS has no limit to test against: the lengths of the gift card number and code beyond the accepted format, and the registration field lengths other than the first name (SRS Q45).
@@ -84,10 +84,10 @@ Conditions: the caller and the action. Result: the status the SRS requires, and 
 | Rule | Caller | Action | Required | Seen live | Cases |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | 1 | No token | Create a brand, a category | 401 | 201 (D44) | TC-ADM-029, TC-ADM-030 |
-| 2 | No token | Change a brand, a category | 401 | 200 (D44) | TC-ADM-031, TC-ADM-032 |
+| 2 | No token | Change a brand, a category: `PUT`, `PATCH` | 401 | `PUT` 200 (D44); `PATCH` not sent in task A7 | TC-ADM-031, TC-ADM-032, TC-ADM-053, TC-ADM-054 |
 | 3 | No token | Change a product (unknown ID): `PUT`, `PATCH` | 401 | 404 or 422 (D44) | TC-ADM-033, TC-ADM-034 |
 | 4 | Customer | Create a brand, a category | 403 | Not sent in task A7 | TC-ADM-036, TC-ADM-037 |
-| 5 | Customer | Change a brand, a category, a product (unknown ID) | 403 | Not sent in task A7 | TC-ADM-038 to TC-ADM-041 |
+| 5 | Customer | Change a brand, a category, a product (unknown ID) | 403 | Not sent in task A7 | TC-ADM-038 to TC-ADM-041, TC-ADM-055, TC-ADM-056 |
 | 6 | Admin | Create a brand | 2xx | 2xx | TC-ADM-042 |
 | 7 | No token, customer, admin | Delete an own brand | 401, 403, 204 | As required (V61) | TC-ADM-025 to TC-ADM-027 |
 | 8 | No token | Change the status of an order, of a message; reply to a message | 401 | 401 for the order (V52) | TC-ADM-044, TC-CON-020, TC-CON-021 |
@@ -100,11 +100,11 @@ Creating a product is not sent with any caller but the admin's own test data: a 
 
 | Rule | Caller | Request | Required | Seen live | Cases |
 | ----- | ----- | ----- | ----- | ----- | ----- |
-| 1 | Customer B | Invoice of the owner by ID; own list | 404; 0 invoices of the owner | As required (V50) | TC-ACC-032, TC-ACC-039 |
+| 1 | Customer B | Invoice of the owner by ID; own list | 404; 0 invoices of the owner | As required (V50) | TC-ACC-032 |
 | 2 | No token | Invoice by ID | 401 | — | TC-ACC-033 |
-| 3 | Customer B | PDF and PDF status of the owner's invoice | 403 or 404, no file | 200 with the file (D41) | TC-ACC-034, TC-ACC-035 |
-| 4 | Customer B | `GET`, `PUT`, `PATCH`, `DELETE` on the owner's user record | 404, 403, 403, 403; record unchanged | As required (V49) | TC-ACC-036 |
-| 5 | Customer B | Favourite of the owner: read, delete | 404; the favourite still exists | Read 200 (D42) | TC-ACC-037, TC-ACC-038 |
+| 3 | Customer B | PDF and PDF status of the owner's invoice whose PDF is "COMPLETED" | 403 or 404, no file | 200 with the file (D41) | TC-ACC-034, TC-ACC-035 |
+| 4 | Customer B | `GET`, `PUT`, `PATCH`, `DELETE` on the user record of customer A (a throwaway victim) | 404, 403, 403, 403; record unchanged | As required (V49) | TC-ACC-036 |
+| 5 | Customer B | Favourite of the owner: read, delete | 403 or 404; the favourite still exists | Read 200 (D42) | TC-ACC-037, TC-ACC-038 |
 | 6 | Customer B, no token | Messages: own list, the owner's message | 0 messages; 401; no message data | As required (V54) | TC-CON-015 to TC-CON-017 |
 
 ### 4.3 Requests without a valid token (API-04)
@@ -140,6 +140,8 @@ Left out against strategy 4.1 ("1 rule per method with each invalid field"): the
 | 1 | No | The login form is shown at step 2 | TC-CHK-001 |
 | 2 | Yes | The text for a signed-in customer is shown and "Proceed to checkout" leads to step 3 | TC-CHK-003 |
 
+With 1 condition this table is 2 equivalence partitions; the 2 cases carry the technique EP in the CSV (TC-R1 finding 15).
+
 ## 5. State transitions
 
 ### 5.1 Failed-login counter (FR-AUTH-11)
@@ -152,15 +154,17 @@ stateDiagram-v2
     c2 --> locked: wrong password (3rd)
     c1 --> c0: correct password
     c2 --> c0: correct password
-    locked --> locked: correct password (423)
+    locked --> locked: correct or wrong password (423)
     locked --> c0: admin sets failed_login_attempts to 0
 ```
 
 | Path | Cases |
 | ----- | ----- |
-| c0 → c1 → c2 → locked; locked stays locked on the correct password | TC-AUTH-048 |
+| c0 → c1 → c2 → locked; locked stays locked on the correct and on a wrong password | TC-AUTH-048 |
 | c0 → c1 → c2 → c0 by a correct password; the admin reads the counter as 0 | TC-AUTH-049 |
-| locked → c0 by an admin | TC-AUTH-050 |
+| locked (423 shown first) → c0 by an admin; the counter is read as 0 | TC-AUTH-050 |
+
+The path c0 → c1 → c0 has no case of its own: TC-AUTH-049 passes c1 and takes the same reset event from c2, the state next to the limit.
 
 Every path runs on a throwaway customer of the test (open decision O-2).
 

@@ -41,16 +41,12 @@ Feature: Contact
     Then the form shows a message that names the limit of 250 characters
     And no "POST /messages" request is sent
 
-  @FR-CON-03 @P2 @api @boundary
-  Scenario Outline: A message at a limit of the length is accepted
-    Given a signed-in customer
-    When "POST /messages" is sent with a subject and a message of <length> characters
-    Then the answer has status 200
-
-    Examples:
-      | length |
-      | 50     |
-      | 250    |
+  # TC-R1 finding 10: the limit of the form is tried on the form; the API limits are in api.feature
+  @FR-CON-03 @P2 @ui @boundary
+  Scenario: A message of 250 characters is accepted by the form
+    Given a guest on the Contact page
+    When the guest sends the form with valid data and a message of 250 characters
+    Then the text "Thanks for your message! We will contact you shortly." is shown
 
   @FR-CON-04 @P3 @ui @manual
   Scenario: A signed-in customer does not re-enter name and email
