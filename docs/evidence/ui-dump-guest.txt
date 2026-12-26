@@ -1,0 +1,213 @@
+
+## home-guest
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [language-select] "EN"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [pagination-next] "»"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-contact] "Contact" -> /contact
+link: [nav-sign-in] "Sign in" -> /auth/login
+link: [course-promo-link] "Explore courses" -> https://onlinecourses.testsmith.io/?utm_source=pst&utm_medium=homepage&utm_campaign=app_promo
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+link: [product-<id>] "Long Nose Pliers A B C D E Out of stock $14.24" -> /product/<id>
+link: [product-<id>] "Slip Joint Pliers A B C D E $9.17" -> /product/<id>
+link: [product-<id>] "Claw Hammer with Shock Reduction Grip A B C D E $13.41" -> /product/<id>
+link: [product-<id>] "Hammer A B C D E $12.58" -> /product/<id>
+link: [product-<id>] "Claw Hammer A B C D E $11.48" -> /product/<id>
+link: [product-<id>] "Thor Hammer A B C D E $11.14" -> /product/<id>
+link: [footer-learn-courses] "Learn Test Automation Hands-on courses for Playwright, Robot" -> https://onlinecourses.testsmith.io
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: notification-bar="View the Documentation for this application." ; course-promo="Enjoyed testing this app? Level up with hands-on software testing cour" ; filters ;  ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+
+## category-hand-tools
+url: https://practicesoftwaretesting.com/category/hand-tools
+title: Hand Tools - Practice Software Testing - Toolshop - v5.0
+headings: H2: Category: Hand Tools | H4: Sort | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip | H5: Hammer | H5: Claw Hammer
+field: [sort] <select> label="Sort products" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [pagination-next] "»"
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+link: [product-<id>] "Long Nose Pliers A B C D E Out of stock $14.24" -> /product/<id>
+link: [product-<id>] "Slip Joint Pliers A B C D E $9.17" -> /product/<id>
+link: [product-<id>] "Claw Hammer with Shock Reduction Grip A B C D E $13.41" -> /product/<id>
+link: [product-<id>] "Hammer A B C D E $12.58" -> /product/<id>
+link: [product-<id>] "Claw Hammer A B C D E $11.48" -> /product/<id>
+link: [product-<id>] "Thor Hammer A B C D E $11.14" -> /product/<id>
+other data-test: page-title="Category: Hand Tools" ; filters ;  ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14"
+
+## rentals
+url: https://practicesoftwaretesting.com/rentals
+title: Rentals Overview - Practice Software Testing - Toolshop - v5.0
+headings: H1: Rentals | H5: Excavator | H5: Bulldozer | H5: Crane
+other data-test: page-title="Rentals" ; product-<id>="Excavator Heavy-duty tracked excavator available for hourly rental, de" ; product-<id>="Bulldozer Robust tracked bulldozer available for hourly rental, built " ; product-<id>="Crane Mobile hydraulic crane available for hourly rental, purpose-engi"
+
+## contact
+url: https://practicesoftwaretesting.com/contact
+title: Contact Us - Practice Software Testing - Toolshop - v5.0
+headings: H3: Contact
+field: [first-name] <input type=text> label="First name"
+field: [last-name] <input type=text> label="Last name"
+field: [email] <input type=email> label="Email address"
+field: [subject] <select> label="Subject" options=["Select a subject *","Customer service","Webmaster","Return","Payments","Warranty","Status of my order"]
+field: [message] <textarea> label="Message *"
+field: [attachment] <input type=file> label="Attachment"
+field: [contact-submit] <input type=submit> label="" value="Send"
+button: [contact-submit] "Send"
+
+## login
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+other data-test: login-form="Email address * Password *"
+
+## register
+url: https://practicesoftwaretesting.com/auth/register
+title: Register - Practice Software Testing - Toolshop - v5.0
+headings: H3: Customer registration
+field: [first-name] <input type=text> label="First name" required
+field: [last-name] <input type=text> label="Last name" required
+field: [dob] <input type=text> label="Date of Birth *" required
+field: [country] <select> label="Country" required options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" required
+field: [house_number] <input type=text> label="House number" required
+field: [street] <input type=text> label="Street" required
+field: [city] <input type=text> label="City" required
+field: [state] <input type=text> label="State" required
+field: [phone] <input type=text> label="Phone" required
+field: [email] <input type=text> label="Email address" required
+field: [password] <input type=password> label="Password"
+button: [] "null"
+button: [register-submit] "Register"
+other data-test: register-form="First name Last name Date of Birth * Country Your country * Albania Ål" ; postcode-lookup-hint="Choose your country and enter the postal code and house number. Street"
+
+## forgot-password
+url: https://practicesoftwaretesting.com/auth/forgot-password
+title: Forgot Password - Practice Software Testing - Toolshop - v5.0
+headings: H1: Forgot Password
+field: [email] <input type=email> label="Email address *" required
+field: [forgot-password-submit] <input type=submit> label="" value="Set New Password"
+button: [forgot-password-submit] "Set New Password"
+other data-test: forgot-password-form="Email address *"
+
+## checkout-empty-cart
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+
+## account-as-guest-redirect
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+other data-test: login-form="Email address * Password *"
+
+## admin-as-guest-redirect
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+other data-test: login-form="Email address * Password *"
+
+## privacy
+url: https://practicesoftwaretesting.com/privacy
+title: Privacy Policy - Practice Software Testing - Toolshop - v5.0
+headings: H1: Privacy Policy for Toolshop
+
+## unknown-route
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+
+## API calls made by the UI during this stage (distinct)
+GET /brands -> 200
+GET /users/me -> 401
+GET /categories/tree -> 200
+GET /product-specs/names -> 200
+QUERY /products -> 200
+QUERY /categories/tree -> 200
+GET /users/refresh -> 500
+
+## Browser console errors (83, distinct shown)
+Failed to load resource: the server responded with a status of 401 ()
+ERROR {message: Unauthorized}
+ERROR TypeError: Cannot read properties of null (reading 'cart_items')
+Failed to load resource: the server responded with a status of 500 ()
+ERROR v: NG04002: 'this-page-does-not-exist'

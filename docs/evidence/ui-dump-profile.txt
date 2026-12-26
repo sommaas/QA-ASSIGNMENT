@@ -1,0 +1,120 @@
+
+## account-home
+url: https://practicesoftwaretesting.com/account
+title: Overview - Practice Software Testing - Toolshop - v5.0
+headings: H1: My account
+link: [nav-favorites] "Favorites" -> /account/favorites
+link: [nav-profile] "Profile" -> /account/profile
+link: [nav-invoices] "Invoices" -> /account/invoices
+link: [nav-messages] "Messages" -> /account/messages
+other data-test: page-title="My account"
+
+## account-profile
+url: https://practicesoftwaretesting.com/account/profile
+title: Profile - Practice Software Testing - Toolshop - v5.0
+headings: H1: Profile | H2: Password | H2: Set up Two-Factor Authentication
+field: [first-name] <input type=text> label="First name" value="Soma"
+field: [last-name] <input type=text> label="Last name" value="Das"
+field: [email] <input type=text> label="Email address" value="<USER_EMAIL>"
+field: [phone] <input type=text> label="Phone" value="01700000000"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+field: [country] <input type=text> label="Country" value="BD"
+field: [current-password] <input type=password> label="Current Password"
+field: [new-password] <input type=password> label="New Password"
+field: [new-password-confirm] <input type=password> label="Confirm New Password"
+field: [totp-code] <input type=text> label="TOTP code"
+button: [update-profile-submit] "Update Profile"
+button: [] "null" (x2)
+button: [change-password-submit] "Change Password"
+button: [verify-totp] "Verify TOTP"
+other data-test: page-title="Profile" ; totp-secret="<redacted>"
+
+## profile-change-password-empty
+url: https://practicesoftwaretesting.com/account/profile
+title: Profile - Practice Software Testing - Toolshop - v5.0
+headings: H1: Profile | H2: Password | H2: Set up Two-Factor Authentication
+field: [first-name] <input type=text> label="First name" value="Soma"
+field: [last-name] <input type=text> label="Last name" value="Das"
+field: [email] <input type=text> label="Email address" value="<USER_EMAIL>"
+field: [phone] <input type=text> label="Phone" value="01700000000"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+field: [country] <input type=text> label="Country" value="BD"
+field: [current-password] <input type=password> label="Current Password"
+field: [new-password] <input type=password> label="New Password"
+field: [new-password-confirm] <input type=password> label="Confirm New Password"
+field: [totp-code] <input type=text> label="TOTP code"
+button: [update-profile-submit] "Update Profile"
+button: [] "null" (x2)
+button: [change-password-submit] "Change Password"
+button: [verify-totp] "Verify TOTP"
+message: [null] "Your current password does not matches with the password."
+other data-test: page-title="Profile" ; totp-secret="<redacted>"
+
+## profile-change-password-mismatch
+url: https://practicesoftwaretesting.com/account/profile
+title: Profile - Practice Software Testing - Toolshop - v5.0
+headings: H1: Profile | H2: Password | H2: Set up Two-Factor Authentication
+field: [first-name] <input type=text> label="First name" value="Soma"
+field: [last-name] <input type=text> label="Last name" value="Das"
+field: [email] <input type=text> label="Email address" value="<USER_EMAIL>"
+field: [phone] <input type=text> label="Phone" value="01700000000"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+field: [country] <input type=text> label="Country" value="BD"
+field: [current-password] <input type=password> label="Current Password"
+field: [new-password] <input type=password> label="New Password"
+field: [new-password-confirm] <input type=password> label="Confirm New Password"
+field: [totp-code] <input type=text> label="TOTP code"
+button: [update-profile-submit] "Update Profile"
+button: [] "null" (x2)
+button: [change-password-submit] "Change Password"
+button: [verify-totp] "Verify TOTP"
+message: [null] "Your current password does not matches with the password."
+other data-test: page-title="Profile" ; totp-secret="<redacted>"
+
+## profile-updated
+url: https://practicesoftwaretesting.com/account/profile
+title: Profile - Practice Software Testing - Toolshop - v5.0
+headings: H1: Profile | H2: Password | H2: Set up Two-Factor Authentication
+field: [first-name] <input type=text> label="First name" value="Soma"
+field: [last-name] <input type=text> label="Last name" value="Das"
+field: [email] <input type=text> label="Email address" value="<USER_EMAIL>"
+field: [phone] <input type=text> label="Phone" value="01700000000"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+field: [country] <input type=text> label="Country" value="BD"
+field: [current-password] <input type=password> label="Current Password"
+field: [new-password] <input type=password> label="New Password"
+field: [new-password-confirm] <input type=password> label="Confirm New Password"
+field: [totp-code] <input type=text> label="TOTP code"
+button: [update-profile-submit] "Update Profile"
+button: [] "null" (x2)
+button: [change-password-submit] "Change Password"
+button: [verify-totp] "Verify TOTP"
+message: [null] "Your profile is successfully updated!"
+other data-test: page-title="Profile" ; totp-secret="<redacted>"
+
+## API calls made by the UI during this stage (distinct)
+GET /users/me -> 401
+POST /users/login -> 200
+GET /users/me -> 200
+POST /totp/setup -> 200
+POST /users/change-password -> 400
+PUT /users/<id> -> 200
+
+## Browser console errors (7, distinct shown)
+Failed to load resource: the server responded with a status of 401 ()
+ERROR {message: Unauthorized}
+[angularx-qrcode] Error generating QR Code: [angularx-qrcode] Field `qrdata` is empty, set 'allowEmptyString="true"' to overwrite this behaviour.
+Failed to load resource: the server responded with a status of 400 ()
+ERROR TypeError: Cannot read properties of undefined (reading 'value')

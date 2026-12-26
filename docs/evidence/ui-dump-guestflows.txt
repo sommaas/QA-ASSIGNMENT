@@ -1,0 +1,518 @@
+
+## product-detail
+url: https://practicesoftwaretesting.com/product/<id>
+title: Combination Pliers - Practice Software Testing - Toolshop - v5.0
+headings: H1: Combination Pliers | H3: Specifications | H2: Related products | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers
+field: [quantity] <input type=number> label="Quantity" value="1" min=1 max=99
+button: [decrease-quantity] "Decrease quantity"
+button: [increase-quantity] "Increase quantity"
+button: [add-to-cart] "Add to cart"
+button: [add-to-favorites] "Add to favourites"
+button: [add-to-compare] "Compare"
+table: columns=[] rows=5 first="Handle Material Bi-component"
+other data-test: product-name="Combination Pliers" ; unit-price="14.15" ; co2-rating-badge ; product-description="Versatile combination pliers designed for gripping, bending, and cutti" ; specs-title="Specifications" ; product-specs="Handle Material Bi-component Length 200mm Material Chrome Vanadium Ste" ; spec-row="Handle Material Bi-component" ; spec-name="Handle Material" ; spec-value="Bi-component" ; spec-value-text="Bi-component" ; spec-row="Length 200mm" ; spec-name="Length" ; spec-value="200mm" ; spec-value-text="200" ; spec-unit="mm" ; spec-row="Material Chrome Vanadium Steel" ; spec-name="Material" ; spec-value="Chrome Vanadium Steel" ; spec-value-text="Chrome Vanadium Steel" ; spec-row="Warranty 2years" ; spec-name="Warranty" ; spec-value="2years" ; spec-value-text="2" ; spec-unit="years" ; spec-row="Weight 340g" ; spec-name="Weight" ; spec-value="340g" ; spec-value-text="340" ; spec-unit="g"
+quantity after + + - : 2
+
+## product-added-to-cart-toast
+url: https://practicesoftwaretesting.com/product/<id>
+title: Combination Pliers - Practice Software Testing - Toolshop - v5.0
+headings: H1: Combination Pliers | H3: Specifications | H2: Related products | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers
+field: [quantity] <input type=number> label="Quantity" value="2" min=1 max=99
+button: [decrease-quantity] "Decrease quantity"
+button: [increase-quantity] "Increase quantity"
+button: [add-to-cart] "Add to cart"
+button: [add-to-favorites] "Add to favourites"
+button: [add-to-compare] "Compare"
+message: [null] "Product added to shopping cart."
+table: columns=[] rows=5 first="Handle Material Bi-component"
+other data-test: product-name="Combination Pliers" ; unit-price="14.15" ; co2-rating-badge ; product-description="Versatile combination pliers designed for gripping, bending, and cutti" ; specs-title="Specifications" ; product-specs="Handle Material Bi-component Length 200mm Material Chrome Vanadium Ste" ; spec-row="Handle Material Bi-component" ; spec-name="Handle Material" ; spec-value="Bi-component" ; spec-value-text="Bi-component" ; spec-row="Length 200mm" ; spec-name="Length" ; spec-value="200mm" ; spec-value-text="200" ; spec-unit="mm" ; spec-row="Material Chrome Vanadium Steel" ; spec-name="Material" ; spec-value="Chrome Vanadium Steel" ; spec-value-text="Chrome Vanadium Steel" ; spec-row="Warranty 2years" ; spec-name="Warranty" ; spec-value="2years" ; spec-value-text="2" ; spec-unit="years" ; spec-row="Weight 340g" ; spec-name="Weight" ; spec-value="340g" ; spec-value-text="340" ; spec-unit="g"
+
+## product-favorite-as-guest
+url: https://practicesoftwaretesting.com/product/<id>
+title: Combination Pliers - Practice Software Testing - Toolshop - v5.0
+headings: H1: Combination Pliers | H3: Specifications | H2: Related products | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers
+field: [quantity] <input type=number> label="Quantity" value="2" min=1 max=99
+button: [decrease-quantity] "Decrease quantity"
+button: [increase-quantity] "Increase quantity"
+button: [add-to-cart] "Add to cart"
+button: [add-to-favorites] "Add to favourites"
+button: [add-to-compare] "Compare"
+message: [null] "Unauthorized, can not add product to your favorite list."
+message: [null] "Product added to shopping cart."
+table: columns=[] rows=5 first="Handle Material Bi-component"
+other data-test: product-name="Combination Pliers" ; unit-price="14.15" ; co2-rating-badge ; product-description="Versatile combination pliers designed for gripping, bending, and cutti" ; specs-title="Specifications" ; product-specs="Handle Material Bi-component Length 200mm Material Chrome Vanadium Ste" ; spec-row="Handle Material Bi-component" ; spec-name="Handle Material" ; spec-value="Bi-component" ; spec-value-text="Bi-component" ; spec-row="Length 200mm" ; spec-name="Length" ; spec-value="200mm" ; spec-value-text="200" ; spec-unit="mm" ; spec-row="Material Chrome Vanadium Steel" ; spec-name="Material" ; spec-value="Chrome Vanadium Steel" ; spec-value-text="Chrome Vanadium Steel" ; spec-row="Warranty 2years" ; spec-name="Warranty" ; spec-value="2years" ; spec-value-text="2" ; spec-unit="years" ; spec-row="Weight 340g" ; spec-name="Weight" ; spec-value="340g" ; spec-value-text="340" ; spec-unit="g"
+
+## product-out-of-stock
+url: https://practicesoftwaretesting.com/product/<id>
+title: Long Nose Pliers - Practice Software Testing - Toolshop - v5.0
+headings: H1: Long Nose Pliers | H3: Specifications | H2: Related products | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Slip Joint Pliers
+field: [quantity] <input type=number> label="Quantity" value="1" disabled min=1 max=99
+button: [decrease-quantity] "Decrease quantity" (disabled)
+button: [increase-quantity] "Increase quantity" (disabled)
+button: [add-to-cart] "Add to cart" (disabled)
+button: [add-to-favorites] "Add to favourites"
+button: [add-to-compare] "Compare"
+table: columns=[] rows=5 first="Handle Material Bi-component"
+other data-test: product-name="Long Nose Pliers" ; unit-price="14.24" ; co2-rating-badge ; product-description="Precision long nose pliers with narrow tapered jaws designed for reach" ; out-of-stock="Out of stock" ; specs-title="Specifications" ; product-specs="Handle Material Bi-component Length 170mm Material Chrome Vanadium Ste" ; spec-row="Handle Material Bi-component" ; spec-name="Handle Material" ; spec-value="Bi-component" ; spec-value-text="Bi-component" ; spec-row="Length 170mm" ; spec-name="Length" ; spec-value="170mm" ; spec-value-text="170" ; spec-unit="mm" ; spec-row="Material Chrome Vanadium Steel" ; spec-name="Material" ; spec-value="Chrome Vanadium Steel" ; spec-value-text="Chrome Vanadium Steel" ; spec-row="Warranty 2years" ; spec-name="Warranty" ; spec-value="2years" ; spec-value-text="2" ; spec-unit="years" ; spec-row="Weight 220g" ; spec-name="Weight" ; spec-value="220g" ; spec-value-text="220" ; spec-unit="g"
+
+## cart-step1-guest
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+field: [product-quantity] <input type=number> label="Quantity for Combination Pliers" value="2" min=1 max=99
+button: [continue-shopping] "Continue Shopping"
+button: [proceed-1] "Proceed to checkout"
+table: columns=["Item","Quantity","Price","Total",""] rows=1 first="Combination Pliers Quantity for Combination Pliers $14.15 $28.30"
+other data-test: product-title="Combination Pliers" ; product-price="$14.15" ; line-price="$28.30" ; cart-total="$28.30"
+
+## cart-quantity-updated
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+field: [product-quantity] <input type=number> label="Quantity for Combination Pliers" value="3" min=1 max=99
+button: [continue-shopping] "Continue Shopping"
+button: [proceed-1] "Proceed to checkout"
+message: [null] "Product quantity updated."
+table: columns=["Item","Quantity","Price","Total",""] rows=1 first="Combination Pliers Quantity for Combination Pliers $14.15 $42.45"
+other data-test: product-title="Combination Pliers" ; product-price="$14.15" ; line-price="$42.45" ; cart-total="$42.45"
+
+## checkout-step2-guest-sign-in
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *" required
+field: [login-submit] <input type=submit> label="" value="Login"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+message: [null] "Product quantity updated."
+
+## cart-after-remove
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+message: [null] "Product deleted."
+
+## search-hammer
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H3: Searched for: hammer | H5: Claw Hammer with Shock Reduction Grip | H5: Hammer | H5: Claw Hammer | H5: Thor Hammer | H5: Claw Hammer with Fiberglass Handle
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x6)
+link: [product-<id>] "Claw Hammer with Shock Reduction Grip A B C D E $13.41" -> /product/<id>
+link: [product-<id>] "Hammer A B C D E $12.58" -> /product/<id>
+link: [product-<id>] "Claw Hammer A B C D E $11.48" -> /product/<id>
+link: [product-<id>] "Thor Hammer A B C D E $11.14" -> /product/<id>
+link: [product-<id>] "Claw Hammer with Fiberglass Handle A B C D E $20.14" -> /product/<id>
+link: [product-<id>] "Court Hammer A B C D E $18.63" -> /product/<id>
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: filters ; search-caption="Searched for: hammer" ; search-term="hammer" ; search-result-count="6 products found for 'hammer'" ; search_completed ; product-name="Claw Hammer with Shock Reduction Grip" ; co2-rating-badge (x6) ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14" ; product-name="Claw Hammer with Fiberglass Handle" ; product-price="$20.14" ; product-name="Court Hammer" ; product-price="$18.63"
+search result names: Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Claw Hammer with Fiberglass Handle | Court Hammer
+
+## search-no-results
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H3: Searched for: zzzznotfound
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: filters ; search-caption="Searched for: zzzznotfound" ; search-term="zzzznotfound" ; search-result-count="0 products found for 'zzzznotfound'" ; search_completed="There are no products found." ; no-results="There are no products found."
+after reset, products on page: 9
+
+!! step "sort" failed: page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response"
+
+!! step "filter" failed: page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response"
+
+!! step "paging" failed: page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response"
+
+## login-empty-submit
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+message: [email-error] "Email is required"
+message: [password-error] "Password is required"
+other data-test: login-form ; email-error="Email is required" ; password-error="Password is required"
+
+## login-invalid-email-format
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" value="not-an-email" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+message: [email-error] "Email format is invalid"
+message: [password-error] "Password length is invalid"
+other data-test: login-form ; email-error="Email format is invalid" ; password-error="Password length is invalid"
+
+## login-wrong-credentials
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" value="nobody-qa-explore@example.com" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+message: [login-error] "Invalid email or password"
+message: [null] "Invalid email or password"
+other data-test: login-form="Email address * Password *" ; login-error="Invalid email or password"
+
+## register-empty-submit
+url: https://practicesoftwaretesting.com/auth/register
+title: Register - Practice Software Testing - Toolshop - v5.0
+headings: H3: Customer registration
+field: [first-name] <input type=text> label="First name" required
+field: [last-name] <input type=text> label="Last name" required
+field: [dob] <input type=text> label="Date of Birth *" required
+field: [country] <select> label="Country" required options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" required
+field: [house_number] <input type=text> label="House number" required
+field: [street] <input type=text> label="Street" required
+field: [city] <input type=text> label="City" required
+field: [state] <input type=text> label="State" required
+field: [phone] <input type=text> label="Phone" required
+field: [email] <input type=text> label="Email address" required
+field: [password] <input type=password> label="Password"
+button: [] "null"
+button: [register-submit] "Register"
+message: [first-name-error] "First name is required"
+message: [last-name-error] "Last name is required"
+message: [dob-error] "Please enter a valid date in YYYY-MM-DD format. Date of Birth is required"
+message: [country-error] "Country is required"
+message: [postal_code-error] "Postcode is required"
+message: [house_number-error] "House number is required"
+message: [street-error] "Street is required"
+message: [city-error] "City is required"
+message: [state-error] "State is required"
+message: [phone-error] "Phone is required."
+message: [email-error] "Email is required"
+message: [password-error] "Password is required Password must be minimal 6 characters long. Password can not include invalid characters."
+other data-test: register-form="First name First name is required Last name Last name is required Date" ; first-name-error="First name is required" ; last-name-error="Last name is required" ; dob-error="Please enter a valid date in YYYY-MM-DD format. Date of Birth is requi" ; country-error="Country is required" ; postcode-lookup-hint="Choose your country and enter the postal code and house number. Street" ; postal_code-error="Postcode is required" ; house_number-error="House number is required" ; street-error="Street is required" ; city-error="City is required" ; state-error="State is required" ; phone-error="Phone is required." ; email-error="Email is required" ; password-error="Password is required Password must be minimal 6 characters long. Passw"
+
+## register-weak-password
+url: https://practicesoftwaretesting.com/auth/register
+title: Register - Practice Software Testing - Toolshop - v5.0
+headings: H3: Customer registration
+field: [first-name] <input type=text> label="First name" required
+field: [last-name] <input type=text> label="Last name" required
+field: [dob] <input type=text> label="Date of Birth *" required
+field: [country] <select> label="Country" required options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" required
+field: [house_number] <input type=text> label="House number" required
+field: [street] <input type=text> label="Street" required
+field: [city] <input type=text> label="City" required
+field: [state] <input type=text> label="State" required
+field: [phone] <input type=text> label="Phone" required
+field: [email] <input type=text> label="Email address" required
+field: [password] <input type=password> label="Password"
+button: [] "null"
+button: [register-submit] "Register"
+message: [first-name-error] "First name is required"
+message: [last-name-error] "Last name is required"
+message: [dob-error] "Please enter a valid date in YYYY-MM-DD format. Date of Birth is required"
+message: [country-error] "Country is required"
+message: [postal_code-error] "Postcode is required"
+message: [house_number-error] "House number is required"
+message: [street-error] "Street is required"
+message: [city-error] "City is required"
+message: [state-error] "State is required"
+message: [phone-error] "Phone is required."
+message: [email-error] "Email is required"
+message: [password-error] "Password is required Password must be minimal 6 characters long. Password can not include invalid characters."
+other data-test: register-form="First name First name is required Last name Last name is required Date" ; first-name-error="First name is required" ; last-name-error="Last name is required" ; dob-error="Please enter a valid date in YYYY-MM-DD format. Date of Birth is requi" ; country-error="Country is required" ; postcode-lookup-hint="Choose your country and enter the postal code and house number. Street" ; postal_code-error="Postcode is required" ; house_number-error="House number is required" ; street-error="Street is required" ; city-error="City is required" ; state-error="State is required" ; phone-error="Phone is required." ; email-error="Email is required" ; password-error="Password is required Password must be minimal 6 characters long. Passw"
+
+## register-strong-password
+url: https://practicesoftwaretesting.com/auth/register
+title: Register - Practice Software Testing - Toolshop - v5.0
+headings: H3: Customer registration
+field: [first-name] <input type=text> label="First name" required
+field: [last-name] <input type=text> label="Last name" required
+field: [dob] <input type=text> label="Date of Birth *" required
+field: [country] <select> label="Country" required options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" required
+field: [house_number] <input type=text> label="House number" required
+field: [street] <input type=text> label="Street" required
+field: [city] <input type=text> label="City" required
+field: [state] <input type=text> label="State" required
+field: [phone] <input type=text> label="Phone" required
+field: [email] <input type=text> label="Email address" required
+field: [password] <input type=password> label="Password"
+button: [] "null"
+button: [register-submit] "Register"
+message: [first-name-error] "First name is required"
+message: [last-name-error] "Last name is required"
+message: [dob-error] "Please enter a valid date in YYYY-MM-DD format. Date of Birth is required"
+message: [country-error] "Country is required"
+message: [postal_code-error] "Postcode is required"
+message: [house_number-error] "House number is required"
+message: [street-error] "Street is required"
+message: [city-error] "City is required"
+message: [state-error] "State is required"
+message: [phone-error] "Phone is required."
+message: [email-error] "Email is required"
+message: [password-error] "Password is required Password must be minimal 6 characters long. Password can not include invalid characters."
+other data-test: register-form="First name First name is required Last name Last name is required Date" ; first-name-error="First name is required" ; last-name-error="Last name is required" ; dob-error="Please enter a valid date in YYYY-MM-DD format. Date of Birth is requi" ; country-error="Country is required" ; postcode-lookup-hint="Choose your country and enter the postal code and house number. Street" ; postal_code-error="Postcode is required" ; house_number-error="House number is required" ; street-error="Street is required" ; city-error="City is required" ; state-error="State is required" ; phone-error="Phone is required." ; email-error="Email is required" ; password-error="Password is required Password must be minimal 6 characters long. Passw"
+
+## forgot-password-empty
+url: https://practicesoftwaretesting.com/auth/forgot-password
+title: Forgot Password - Practice Software Testing - Toolshop - v5.0
+headings: H1: Forgot Password
+field: [email] <input type=email> label="Email address *" required
+field: [forgot-password-submit] <input type=submit> label="" value="Set New Password"
+button: [forgot-password-submit] "Set New Password"
+message: [email-error] "Email is required"
+other data-test: forgot-password-form="Email address * Email is required" ; email-error="Email is required"
+
+## forgot-password-unknown-email
+url: https://practicesoftwaretesting.com/auth/forgot-password
+title: Forgot Password - Practice Software Testing - Toolshop - v5.0
+headings: H1: Forgot Password
+field: [email] <input type=email> label="Email address *" value="nobody-qa-explore@example.com" required
+field: [forgot-password-submit] <input type=submit> label="" value="Set New Password"
+button: [forgot-password-submit] "Set New Password"
+message: [null] "The selected email is invalid."
+other data-test: forgot-password-form="Email address * The selected email is invalid."
+
+## contact-empty-submit
+url: https://practicesoftwaretesting.com/contact
+title: Contact Us - Practice Software Testing - Toolshop - v5.0
+headings: H3: Contact
+field: [first-name] <input type=text> label="First name"
+field: [last-name] <input type=text> label="Last name"
+field: [email] <input type=email> label="Email address"
+field: [subject] <select> label="Subject" options=["Select a subject *","Customer service","Webmaster","Return","Payments","Warranty","Status of my order"]
+field: [message] <textarea> label="Message *"
+field: [attachment] <input type=file> label="Attachment"
+field: [contact-submit] <input type=submit> label="" value="Send"
+button: [contact-submit] "Send"
+message: [first-name-error] "First name is required"
+message: [last-name-error] "Last name is required"
+message: [email-error] "Email is required"
+message: [subject-error] "Subject is required"
+message: [message-error] "Message is required"
+other data-test: first-name-error="First name is required" ; last-name-error="Last name is required" ; email-error="Email is required" ; subject-error="Subject is required" ; message-error="Message is required"
+
+## contact-message-too-short
+url: https://practicesoftwaretesting.com/contact
+title: Contact Us - Practice Software Testing - Toolshop - v5.0
+headings: H3: Contact
+field: [first-name] <input type=text> label="First name" value="Probe"
+field: [last-name] <input type=text> label="Last name" value="Tester"
+field: [email] <input type=email> label="Email address" value="probe@example.com"
+field: [subject] <select> label="Subject" value="webmaster" options=["Select a subject *","Customer service","Webmaster","Return","Payments","Warranty","Status of my order"]
+field: [message] <textarea> label="Message *" value="Too short"
+field: [attachment] <input type=file> label="Attachment"
+field: [contact-submit] <input type=submit> label="" value="Send"
+button: [contact-submit] "Send"
+message: [message-error] "Message must be minimal 50 characters"
+other data-test: message-error="Message must be minimal 50 characters"
+
+## nav-categories-open
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [language-select] "EN"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [pagination-next] "»"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-hand-tools] "Hand Tools" -> /category/hand-tools
+link: [nav-power-tools] "Power Tools" -> /category/power-tools
+link: [nav-other] "Other" -> /category/other
+link: [nav-special-tools] "Special Tools" -> /category/special-tools
+link: [nav-rentals] "Rentals" -> /rentals
+link: [nav-contact] "Contact" -> /contact
+link: [nav-sign-in] "Sign in" -> /auth/login
+link: [course-promo-link] "Explore courses" -> https://onlinecourses.testsmith.io/?utm_source=pst&utm_medium=homepage&utm_campaign=app_promo
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+link: [product-<id>] "Long Nose Pliers A B C D E Out of stock $14.24" -> /product/<id>
+link: [product-<id>] "Slip Joint Pliers A B C D E $9.17" -> /product/<id>
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: notification-bar="View the Documentation for this application." ; course-promo="Enjoyed testing this app? Level up with hands-on software testing cour" ; filters ;  ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+
+## language-menu-open
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [language-select] "EN"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [pagination-next] "»"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-contact] "Contact" -> /contact
+link: [nav-sign-in] "Sign in" -> /auth/login
+link: [lang-de] "DE" -> 
+link: [lang-el] "EL" -> 
+link: [lang-en] "EN" -> 
+link: [lang-es] "ES" -> 
+link: [lang-fr] "FR" -> 
+link: [lang-nl] "NL" -> 
+link: [lang-tr] "TR" -> 
+link: [course-promo-link] "Explore courses" -> https://onlinecourses.testsmith.io/?utm_source=pst&utm_medium=homepage&utm_campaign=app_promo
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: notification-bar="View the Documentation for this application." ; course-promo="Enjoyed testing this app? Level up with hands-on software testing cour" ; filters ;  ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+nav labels in DE: Start | Kategorien  | Hand Werkzeuge | Elektrische Werkzeuge | Andere | Spezial Werkzeuge | Mietgeräte | Kontakt | Einloggen
+
+## API calls made by the UI during this stage (distinct)
+GET /users/me -> 401
+QUERY /products -> 200
+GET /categories/tree -> 200
+GET /brands -> 200
+GET /product-specs/names -> 200
+GET /products/<id> -> 200
+GET /products/<id>/related -> 200
+POST /carts -> 201
+POST /carts/<id> -> 200
+POST /favorites -> 401
+GET /carts/<id> -> 200
+PUT /carts/<id>/product/quantity -> 200
+DELETE /carts/<id>/product/<id> -> 204
+QUERY /products/search -> 200
+POST /users/login -> 401
+POST /users/forgot-password -> 422
+
+## Browser console errors (92, distinct shown)
+Failed to load resource: the server responded with a status of 401 ()
+ERROR {message: Unauthorized}
+ERROR TypeError: Cannot read properties of null (reading 'cart_items')
+Failed to load resource: the server responded with a status of 422 ()

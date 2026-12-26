@@ -1,0 +1,346 @@
+
+## account-home
+url: https://practicesoftwaretesting.com/account
+title: Overview - Practice Software Testing - Toolshop - v5.0
+headings: H1: My account
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [nav-menu] "Soma Das"
+button: [language-select] "EN"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-contact] "Contact" -> /contact
+link: [nav-favorites] "Favorites" -> /account/favorites
+link: [nav-profile] "Profile" -> /account/profile
+link: [nav-invoices] "Invoices" -> /account/invoices
+link: [nav-messages] "Messages" -> /account/messages
+link: [footer-learn-courses] "Learn Test Automation Hands-on courses for Playwright, Robot" -> https://onlinecourses.testsmith.io
+link: [footer-learn-spector] "API Spector Open-source API testing, mocking and contract te" -> https://api-spector.dev
+link: [footer-learn-github] "GitHub Source code, issues and contributions" -> https://github.com/testsmith-io/practice-software-testing
+other data-test: notification-bar="View the Documentation for this application." ; page-title="My account" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+
+## account-nav-menu-open
+url: https://practicesoftwaretesting.com/account
+title: Overview - Practice Software Testing - Toolshop - v5.0
+headings: H1: My account
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [nav-menu] "Soma Das"
+button: [language-select] "EN"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-contact] "Contact" -> /contact
+link: [nav-my-account] "My account" -> /account
+link: [nav-my-favorites] "My favorites" -> /account/favorites
+link: [nav-my-profile] "My profile" -> /account/profile
+link: [nav-my-invoices] "My invoices" -> /account/invoices
+link: [nav-my-messages] "My messages" -> /account/messages
+link: [nav-sign-out] "Sign out" -> 
+link: [nav-favorites] "Favorites" -> /account/favorites
+link: [nav-profile] "Profile" -> /account/profile
+link: [nav-invoices] "Invoices" -> /account/invoices
+link: [nav-messages] "Messages" -> /account/messages
+link: [footer-learn-courses] "Learn Test Automation Hands-on courses for Playwright, Robot" -> https://onlinecourses.testsmith.io
+link: [footer-learn-spector] "API Spector Open-source API testing, mocking and contract te" -> https://api-spector.dev
+other data-test: notification-bar="View the Documentation for this application." ; page-title="My account" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+
+## account-profile
+url: https://practicesoftwaretesting.com/account/profile
+title: Profile - Practice Software Testing - Toolshop - v5.0
+headings: H1: Profile | H2: Password | H2: Set up Two-Factor Authentication
+field: [first-name] <input type=text> label="First name" value="Soma"
+field: [last-name] <input type=text> label="Last name" value="Das"
+field: [email] <input type=text> label="Email address" value="<USER_EMAIL>"
+field: [phone] <input type=text> label="Phone" value="01700000000"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+field: [country] <input type=text> label="Country" value="BD"
+field: [current-password] <input type=password> label="Current Password"
+field: [new-password] <input type=password> label="New Password"
+field: [new-password-confirm] <input type=password> label="Confirm New Password"
+field: [totp-code] <input type=text> label="TOTP code"
+button: [update-profile-submit] "Update Profile"
+button: [] "null" (x2)
+button: [change-password-submit] "Change Password"
+button: [verify-totp] "Verify TOTP"
+other data-test: page-title="Profile" ; totp-secret="<redacted>"
+
+## profile-change-password-empty
+url: https://practicesoftwaretesting.com/account/profile
+title: Profile - Practice Software Testing - Toolshop - v5.0
+headings: H1: Profile | H2: Password | H2: Set up Two-Factor Authentication
+field: [first-name] <input type=text> label="First name" value="Soma"
+field: [last-name] <input type=text> label="Last name" value="Das"
+field: [email] <input type=text> label="Email address" value="<USER_EMAIL>"
+field: [phone] <input type=text> label="Phone" value="01700000000"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+field: [country] <input type=text> label="Country" value="BD"
+field: [current-password] <input type=password> label="Current Password"
+field: [new-password] <input type=password> label="New Password"
+field: [new-password-confirm] <input type=password> label="Confirm New Password"
+field: [totp-code] <input type=text> label="TOTP code"
+button: [update-profile-submit] "Update Profile"
+button: [] "null" (x2)
+button: [change-password-submit] "Change Password"
+button: [verify-totp] "Verify TOTP"
+other data-test: page-title="Profile" ; totp-secret="<redacted>"
+
+## account-favorites-empty
+url: https://practicesoftwaretesting.com/account/favorites
+title: Favorites - Practice Software Testing - Toolshop - v5.0
+headings: H1: Favorites
+other data-test: page-title="Favorites"
+
+## account-invoices
+url: https://practicesoftwaretesting.com/account/invoices
+title: Invoices - Practice Software Testing - Toolshop - v5.0
+headings: H1: Invoices
+table: columns=["Invoice Number","Billing Address","Invoice Date","Total",""] rows=0 first="Invoice Number Billing Address Invoice Date Total"
+other data-test: page-title="Invoices"
+
+## account-messages
+url: https://practicesoftwaretesting.com/account/messages
+title: Messages - Practice Software Testing - Toolshop - v5.0
+headings: H1: Messages
+other data-test: page-title="Messages"
+
+## admin-as-customer-redirect
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+other data-test: login-form="Email address * Password *"
+
+## product-added-to-favorites
+url: https://practicesoftwaretesting.com/product/<id>
+title: Pliers - Practice Software Testing - Toolshop - v5.0
+headings: H1: Pliers | H3: Specifications | H2: Related products | H5: Combination Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers
+field: [quantity] <input type=number> label="Quantity" value="1" min=1 max=99
+button: [decrease-quantity] "Decrease quantity"
+button: [increase-quantity] "Increase quantity"
+button: [add-to-cart] "Add to cart"
+button: [add-to-favorites] "Add to favourites"
+button: [add-to-compare] "Compare"
+message: [null] "Product added to your favorites list."
+table: columns=[] rows=5 first="Handle Material Rubber"
+other data-test: product-name="Pliers" ; unit-price="12.01" ; co2-rating-badge ; product-description="Reliable general-purpose pliers crafted from drop-forged carbon steel " ; specs-title="Specifications" ; product-specs="Handle Material Rubber Length 180mm Material Carbon Steel Warranty 1ye" ; spec-row="Handle Material Rubber" ; spec-name="Handle Material" ; spec-value="Rubber" ; spec-value-text="Rubber" ; spec-row="Length 180mm" ; spec-name="Length" ; spec-value="180mm" ; spec-value-text="180" ; spec-unit="mm" ; spec-row="Material Carbon Steel" ; spec-name="Material" ; spec-value="Carbon Steel" ; spec-value-text="Carbon Steel" ; spec-row="Warranty 1years" ; spec-name="Warranty" ; spec-value="1years" ; spec-value-text="1" ; spec-unit="years" ; spec-row="Weight 280g" ; spec-name="Weight" ; spec-value="280g" ; spec-value-text="280" ; spec-unit="g"
+
+## account-favorites-one
+url: https://practicesoftwaretesting.com/account/favorites
+title: Favorites - Practice Software Testing - Toolshop - v5.0
+headings: H1: Favorites | H5: Pliers
+button: [delete] "null"
+other data-test: page-title="Favorites" ; favorite-<id>="Pliers Reliable general-purpose pliers crafted from drop-forged carbon" ; product-name="Pliers" ; product-description="Reliable general-purpose pliers crafted from drop-forged carbon steel "
+
+## account-favorites-after-delete
+url: https://practicesoftwaretesting.com/account/favorites
+title: Favorites - Practice Software Testing - Toolshop - v5.0
+headings: H1: Favorites
+other data-test: page-title="Favorites"
+
+## checkout-step1-cart
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+field: [product-quantity] <input type=number> label="Quantity for Combination Pliers" value="1" min=1 max=99
+button: [continue-shopping] "Continue Shopping"
+button: [proceed-1] "Proceed to checkout"
+message: [null] "Product added to shopping cart."
+table: columns=["Item","Quantity","Price","Total",""] rows=1 first="Combination Pliers Quantity for Combination Pliers $14.15 $14.15"
+other data-test: product-title="Combination Pliers" ; product-price="$14.15" ; line-price="$14.15" ; cart-total="$14.15"
+
+## checkout-step2-signed-in
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+button: [proceed-2] "Proceed to checkout"
+message: [null] "Product added to shopping cart."
+
+## checkout-step3-billing
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Billing Address
+field: [country] <select> label="Country" value="BD" options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [house_number] <input type=text> label="House number" value="12"
+field: [street] <input type=text> label="Street" value="Evangeline Lock"
+field: [city] <input type=text> label="City" value="South Claudineton"
+field: [state] <input type=text> label="State" value="New Hampshire"
+button: [proceed-3] "Proceed to checkout"
+message: [null] "Product added to shopping cart."
+other data-test: postcode-lookup-hint="Enter country, postal code and house number. We will fill in the rest "
+
+## checkout-step3-billing-state-empty
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Billing Address
+field: [country] <select> label="Country" value="BD" options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [house_number] <input type=text> label="House number" value="12"
+field: [street] <input type=text> label="Street" value="Evangeline Lock"
+field: [city] <input type=text> label="City" value="South Claudineton"
+field: [state] <input type=text> label="State"
+button: [proceed-3] "Proceed to checkout" (disabled)
+message: [null] "Product added to shopping cart."
+other data-test: postcode-lookup-hint="Enter country, postal code and house number. We will fill in the rest "
+
+## checkout-step4-payment
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+button: [finish] "Check payment" (disabled)
+message: [null] "Product added to shopping cart."
+
+## checkout-payment-bank-transfer
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="bank-transfer" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+field: [bank_name] <input> label="Bank Name"
+field: [account_name] <input> label="Account Name"
+field: [account_number] <input> label="Account Number"
+button: [finish] "Check payment" (disabled)
+message: [null] "Product added to shopping cart."
+
+## checkout-payment-credit-card
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="credit-card" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+field: [credit_card_number] <input> label="Credit Card Number"
+field: [expiration_date] <input> label="Expiration Date"
+field: [cvv] <input> label="CVV"
+field: [card_holder_name] <input> label="Card Holder Name"
+button: [finish] "Check payment"
+message: [null] "Product added to shopping cart."
+
+## checkout-payment-buy-now-pay-later
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="buy-now-pay-later" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+field: [monthly_installments] <select> label="Monthly Installments" options=["Choose your monthly installments","3 Monthly Installments","6 Monthly Installments","9 Monthly Installments","12 Monthly Installments"]
+button: [finish] "Check payment" (disabled)
+message: [null] "Product added to shopping cart."
+
+## checkout-payment-gift-card
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="gift-card" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+field: [gift_card_number] <input> label="Gift Card Number" maxlength=16
+field: [validation_code] <input> label="Validation Code" maxlength=4
+button: [finish] "Check payment" (disabled)
+message: [null] "Product added to shopping cart."
+
+## checkout-payment-cash-on-delivery
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="cash-on-delivery" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+button: [finish] "Check payment"
+
+## checkout-payment-success
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="cash-on-delivery" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+button: [finish] "Confirm"
+message: [null] "Payment was successful"
+message: [payment-success-message] "Payment was successful"
+other data-test: payment-success-message="Payment was successful"
+   (did not appear: #order-confirmation)
+
+## checkout-order-confirmation
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="cash-on-delivery" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+button: [finish] "Confirm"
+message: [null] "Payment was successful"
+message: [payment-success-message] "Payment was successful"
+other data-test: payment-success-message="Payment was successful"
+   (did not appear: tbody tr)
+
+## account-invoices-one
+url: https://practicesoftwaretesting.com/account/invoices
+title: Invoices - Practice Software Testing - Toolshop - v5.0
+headings: H1: Invoices
+table: columns=["Invoice Number","Billing Address","Invoice Date","Total",""] rows=0 first="Invoice Number Billing Address Invoice Date Total"
+other data-test: page-title="Invoices"
+
+!! step "invoices after order" failed: locator.click: Timeout 30000ms exceeded.
+
+## after-sign-out
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [language-select] "EN"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-contact] "Contact" -> /contact
+link: [nav-sign-in] "Sign in" -> /auth/login
+link: [nav-cart] "1" -> /checkout
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+link: [footer-learn-courses] "Learn Test Automation Hands-on courses for Playwright, Robot" -> https://onlinecourses.testsmith.io
+link: [footer-learn-spector] "API Spector Open-source API testing, mocking and contract te" -> https://api-spector.dev
+link: [footer-learn-github] "GitHub Source code, issues and contributions" -> https://github.com/testsmith-io/practice-software-testing
+other data-test: notification-bar="View the Documentation for this application." ; cart-quantity="1" ; login-form="Email address * Password *" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+
+## API calls made by the UI during this stage (distinct)
+GET /users/me -> 401
+POST /users/login -> 200
+GET /users/me -> 200
+POST /totp/setup -> 200
+GET /favorites -> 200
+GET /invoices?page=1 -> 200
+GET /messages?page=1 -> 200
+GET /brands -> 200
+GET /product-specs/names -> 200
+GET /categories/tree -> 200
+QUERY /products -> 200
+GET /products/<id> -> 200
+GET /products/<id>/related -> 200
+POST /favorites -> 201
+DELETE /favorites/<id> -> 204
+POST /carts -> 201
+POST /carts/<id> -> 200
+GET /carts/<id> -> 200
+GET /postcode-lookup?country=BD&postcode=1207&house_number=12 -> 200
+POST /payment/check -> 200
+POST /invoices -> 422
+GET /users/refresh -> 500
+
+## Browser console errors (61, distinct shown)
+Failed to load resource: the server responded with a status of 401 ()
+ERROR {message: Unauthorized}
+[angularx-qrcode] Error generating QR Code: [angularx-qrcode] Field `qrdata` is empty, set 'allowEmptyString="true"' to overwrite this behaviour.
+ERROR TypeError: Cannot read properties of null (reading 'cart_items')
+Failed to load resource: the server responded with a status of 422 ()
+Failed to load resource: the server responded with a status of 500 ()

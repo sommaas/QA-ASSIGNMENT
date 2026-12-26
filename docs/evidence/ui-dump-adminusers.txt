@@ -1,0 +1,70 @@
+
+## admin-users
+url: https://practicesoftwaretesting.com/admin/users
+title: Users List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Users
+field: [user-search-query] <input type=text> label="Search users"
+button: [user-search-submit] "Search"
+button: [user-search-reset] "Reset"
+button: [user-delete-<id>] "Delete" (x15)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [pagination-next] "»"
+link: [user-add] "Add User" -> /admin/users/add
+link: [user-edit-<id>] "Edit" -> /admin/users/edit/<id> (x15)
+table: columns=["Id","Name","Email",""] rows=15 first="<masked>"
+other data-test: page-title="Users" ; user-search-form="Add User Search Reset"
+
+## admin-user-add
+url: https://practicesoftwaretesting.com/admin/users/add
+title: Add User - Practice Software Testing - Toolshop - v5.0
+headings: H2: Add User
+field: [first-name] <input type=text> label="First Name"
+field: [last-name] <input type=text> label="Last Name"
+field: [dob] <input type=date> label="Date of birth"
+field: [street] <input type=text> label="Street"
+field: [postal_code] <input type=text> label="Postal code"
+field: [city] <input type=text> label="City"
+field: [state] <input type=text> label="State"
+field: [country] <select> label="Country" options=["Select your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [phone] <input type=text> label="Phone"
+field: [email] <input type=email> label="Email"
+field: [enabled] <input type=checkbox> label="Enabled" value="on"
+field: [failed_login_attempts] <input type=text> label="Failed login attempts"
+field: [password] <input type=text> label="Password"
+button: [user-submit] "Save"
+link: [back] "Back" -> /admin/users
+other data-test: page-title="Add User"
+
+## admin-order-detail
+url: https://practicesoftwaretesting.com/admin/orders/edit/<id>
+title: Edit Order - Practice Software Testing - Toolshop - v5.0
+headings: H3: General Information | H3: Billing Address | H3: Payment Information | H3: Products
+field: [invoice-number] <input type=text> label="Invoice number" value="INV-2026000009"
+field: [invoice-date] <input type=text> label="Invoice Number" value="2026-12-26 11:14:21"
+field: [invoice-total] <input type=text> label="Total" value="$ 14.15"
+field: [order-status] <select> label="Status" value="AWAITING_FULFILLMENT" options=["AWAITING_FULFILLMENT","ON_HOLD","AWAITING_SHIPMENT","SHIPPED","COMPLETED"]
+field: [street] <input type=text> label="Street" value="Evangeline Lock"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="South Claudineton"
+field: [state] <input type=text> label="State" value="New Hampshire"
+field: [country] <input type=text> label="Country" value="BD"
+field: [payment-method] <input type=text> label="Payment Method" value="Cash on Delivery"
+button: [update-status-submit] "Update status"
+link: [back] "Back" -> /admin/orders
+table: columns=["Quantity","Product","Price","Total"] rows=1 first="1 Combination Pliers $14.15 $14.15"
+
+## API calls made by the UI during this stage (distinct)
+GET /users/me -> 401
+POST /users/login -> 200
+GET /users/me -> 200
+GET /reports/total-sales-of-years?years=5 -> 200
+GET /invoices?page=1&in=status,AWAITING_FULFILLMENT -> 200
+GET /users?page=1 -> 200
+GET /invoices?page=1 -> 200
+GET /invoices/<id> -> 200
+
+## Browser console errors (3, distinct shown)
+Failed to load resource: the server responded with a status of 401 ()
+ERROR {message: Unauthorized}

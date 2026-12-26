@@ -1,0 +1,399 @@
+# Toolshop API probe
+Target: https://api.practicesoftwaretesting.com
+Date: 2026-12-26T11:02:32.738Z
+
+### Product list, page 1
+GET /products
+-> 200 (643 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth ope
+pagination keys: current_page, data, from, last_page, per_page, to, total
+current_page=1 per_page=9 total=50 last_page=6 from=1 to=9 items=9
+product keys: id, name, description, price, is_location_offer, is_rental, co2_rating, in_stock, is_eco_friendly, product_image, category, brand
+
+### Product list, page 2
+GET /products?page=2
+-> 200 (701 ms) content-type=application/json
+{"current_page":2,"data":[{"id":"01MAS04BQWT3JJD896JAFFQW19","name":"Sledgehammer","description":"Powerful sledgehammer designed for heavy demolition, driving stakes, breaking concrete, and splitting masonry with devastating efficiency. The 3.6kg forged steel head delivers tremendous impact force concentrated through a hardened striking face that resists chipping and mushrooming. A 900mm fiberglass handle provides excellent shock absorption, superior reach, and the flexibility needed to generate maximum swing velocity. Anti-vibration technology embedded in the handle dampens recoil forces, significantly reducing operator fatigue during extended demolition sessions. The overmolded grip zone p
+
+### Product list, page beyond the last
+GET /products?page=999
+-> 200 (730 ms) content-type=application/json
+{"current_page":999,"data":[],"from":null,"last_page":6,"per_page":9,"to":null,"total":50}
+
+### Sort by name ascending
+GET /products?sort=name,asc
+-> 200 (564 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BR2KJA5F3M91KD9RV0F","name":"Adjustable Wrench","description":"Chrome vanadium steel adjustable wrench with a smooth-action worm gear jaw mechanism that opens to a generous 30mm capacity for versatile bolt, nut, and fitting work. The precision-machined worm gear ensures the movable jaw stays firmly locked in position under heavy torque loads, eliminating the slipping and rounding common with lesser tools. Laser-etched metric and imperial scales on the jaw face allow for quick size identification without a separate caliper or ruler. The slim-profile head design fits into recessed areas and tight clearances where a standard box wrench cannot reach. A cor
+
+### Sort by price descending
+GET /products?sort=price,desc
+-> 200 (654 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BSK6XY3PSQC1WDHJNPE","name":"Workbench with Drawers","description":"Heavy-duty workbench combining a solid hardwood laminate top with an integrated steel frame that supports working loads up to 500kg for the toughest assembly, fabrication, and repair tasks. Four full-extension lockable drawers on ball-bearing slides provide convenient storage for hand tools, fasteners, measuring instruments, and project components within easy arms reach. The 1500x600mm work surface offers generous space for clamping, assembly, soldering, and detailed work, while the hardwood top resists dents, scratches, and chemical spills better than particleboard alternatives. A low
+
+### Price range 1 to 10
+GET /products?between=price,1,10
+-> 200 (567 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BSDX0X622MQM9EJAC00","name":"Washers","description":"Assorted pack of 150 zinc-plated steel flat washers in popular metric sizes ranging from M4 to M10, covering the most commonly needed sizes for workshop, garage, and job site fastener work. These washers distribute the clamping force of bolts and nuts over a larger surface area, preventing damage to soft materials like wood, plastic, and painted or powder-coated metal surfaces. The smooth, burr-free finish on both faces ensures a flat, stable seating surface that maximizes friction and prevents fastener loosening under vibration. Each washer is stamped from precision-rolled steel strip to consistent 
+
+### Search "pliers"
+GET /products/search?q=pliers
+-> 200 (595 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth ope
+
+### Search with no match
+GET /products/search?q=zzzznotfound
+-> 200 (627 ms) content-type=application/json
+{"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}
+
+### Search with empty query
+GET /products/search?q=
+-> 200 (585 ms) content-type=application/json
+{"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}
+
+### Category tree
+GET /categories/tree
+-> 200 (1923 ms) content-type=application/json
+[{"id":"01MAS04BPDQ55WZCR5Z9JDBY8K","name":"Hand Tools","slug":"hand-tools","parent_id":null,"sub_categories":[{"id":"01MAS04BPM0QDZ12A263D1Y9FP","name":"Hammer","slug":"hammer","parent_id":"01MAS04BPDQ55WZCR5Z9JDBY8K","sub_categories":[]},{"id":"01MAS04BPM0QDZ12A263D1Y9FQ","name":"Hand Saw","slug":"hand-saw","parent_id":"01MAS04BPDQ55WZCR5Z9JDBY8K","sub_categories":[]},{"id":"01MAS04BPM0QDZ12A263D1Y9FR","name":"Wrench","slug":"wrench","parent_id":"01MAS04BPDQ55WZCR5Z9JDBY8K","sub_categories":[]},{"id":"01MAS04BPM0QDZ12A263D1Y9FS","name":"Screwdriver","slug":"screwdriver","parent_id":"01MAS04BPDQ55WZCR5Z9JDBY8K","sub_categories":[]},{"id":"01MAS04BPM0QDZ12A263D1Y9FT","name":"Pliers","slug":"
+
+### Categories flat
+GET /categories
+-> 200 (624 ms) content-type=application/json
+[{"id":"01MAS04BPDQ55WZCR5Z9JDBY8K","name":"Hand Tools","slug":"hand-tools","parent_id":null},{"id":"01MAS04BPDQ55WZCR5Z9JDBY8M","name":"Power Tools","slug":"power-tools","parent_id":null},{"id":"01MAS04BPDQ55WZCR5Z9JDBY8N","name":"Other","slug":"other","parent_id":null},{"id":"01MAS04BPM0QDZ12A263D1Y9FP","name":"Hammer","slug":"hammer","parent_id":"01MAS04BPDQ55WZCR5Z9JDBY8K"},{"id":"01MAS04BPM0QDZ12A263D1Y9FQ","name":"Hand Saw","slug":"hand-saw","parent_id":"01MAS04BPDQ55WZCR5Z9JDBY8K"},{"id":"01MAS04BPM0QDZ12A263D1Y9FR","name":"Wrench","slug":"wrench","parent_id":"01MAS04BPDQ55WZCR5Z9JDBY8K"},{"id":"01MAS04BPM0QDZ12A263D1Y9FS","name":"Screwdriver","slug":"screwdriver","parent_id":"01MAS04
+
+### Brands
+GET /brands
+-> 200 (708 ms) content-type=application/json
+[{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+
+### Filter by category Hammer
+GET /products?by_category=01MAS04BPM0QDZ12A263D1Y9FP
+-> 200 (550 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BQPQNPG7R70KK8M7TNJ","name":"Claw Hammer with Shock Reduction Grip","description":"Ergonomic claw hammer featuring an advanced shock reduction grip system that absorbs up to 70% of impact vibrations, protecting your wrist, elbow, and shoulder during prolonged nailing sessions. The 450g carbon steel head is precision-balanced and heat-treated for maximum hardness, ensuring accurate nail driving with minimal effort on every swing. The curved claw design effortlessly removes nails without damaging surrounding wood surfaces, making it equally useful for construction and renovation work. A fiberglass-reinforced handle combines lightweight strength with exce
+
+### Filter by brand ForgeFlex Tools
+GET /products?by_brand=01MAS04BC7Z56PZ2E6A3PP4NQ0
+-> 200 (2238 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BQPQNPG7R70KK8M7TNJ","name":"Claw Hammer with Shock Reduction Grip","description":"Ergonomic claw hammer featuring an advanced shock reduction grip system that absorbs up to 70% of impact vibrations, protecting your wrist, elbow, and shoulder during prolonged nailing sessions. The 450g carbon steel head is precision-balanced and heat-treated for maximum hardness, ensuring accurate nail driving with minimal effort on every swing. The curved claw design effortlessly removes nails without damaging surrounding wood surfaces, making it equally useful for construction and renovation work. A fiberglass-reinforced handle combines lightweight strength with exce
+
+### Filter rentals
+GET /products?is_rental=true
+-> 200 (594 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01MAS04BT81Z80H5JRHH1Y7RTF","name":"Excavator","description":"Heavy-duty tracked excavator available for hourly rental, designed for professional foundation digging, trenching, utility installation, and general earthmoving operations on residential and commercial construction sites. The powerful hydraulic system delivers smooth, responsive boom, arm, and bucket controls for precise positioning and efficient material handling in both tight urban spaces and open excavation sites. An enclosed climate-controlled cab provides operator comfort during long shifts, with excellent forward, side, and rear visibility through large laminated safety-glass windows and an i
+
+### Product detail
+GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC
+-> 200 (710 ms) content-type=application/json
+{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth operation over thousands of c
+
+### Related products
+GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC/related
+-> 200 (690 ms) content-type=application/json
+[{"id":"01MAS04BQF0GSKTNMXN2FDR5Q5","name":"Pliers","description":"Reliable general-purpose pliers crafted from drop-forged carbon steel for long-lasting durability in demanding working conditions. The serrated jaws provide a firm grip on a variety of materials including wire, nails, small fasteners, and irregularly shaped objects. Comfortable rubber-coated handles absorb vibration and reduce hand fatigue during extended use, while the non-slip surface ensures confident handling. The precision pivot joint maintains alignment under load, delivering smooth, controlled jaw action with every squeeze. Heat-treated steel construction resists wear and deformation even under heavy use. A must-have f
+
+### Product detail, unknown id
+GET /products/does-not-exist
+-> 404 (571 ms) content-type=application/json
+{"message":"Requested item not found"}
+
+### Wrong method on a collection
+DELETE /products
+-> 405 (634 ms) content-type=application/json
+{"message":"Method is not allowed for the requested route"}
+
+### Login, unknown user
+POST /users/login
+body: {"email":"nobody-qa-probe@example.com","password":"Wrong#Pass1"}
+-> 401 (704 ms) content-type=application/json
+{"error":"Unauthorized"}
+
+### Login, empty body
+POST /users/login
+body: {}
+-> 401 (610 ms) content-type=application/json
+{"error":"Invalid login request"}
+
+### Login, malformed email
+POST /users/login
+body: {"email":"not-an-email","password":"x"}
+-> 401 (685 ms) content-type=application/json
+{"error":"Unauthorized"}
+
+### Login, valid customer
+POST /users/login
+body: {"email":"<USER_EMAIL>","password":"***"}
+-> 200 (1940 ms) content-type=application/json
+{"access_token":"<redacted>","token_type":"bearer","expires_in":300}
+
+### Current user without token
+GET /users/me
+-> 401 (640 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Current user with a garbage token
+GET /users/me
+-> 401 (519 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Current user
+GET /users/me
+-> 200 (741 ms) content-type=application/json
+{"id":"01mas06p0b72yc5e4fagcd2ejt","provider":null,"first_name":"Soma","last_name":"Das","phone":"01700000000","dob":"1998-05-14","email":"<USER_EMAIL>","totp_enabled":false,"created_at":"2026-12-26 11:01:33","address":{"street":"Test Street 1","house_number":"12","city":"Dhaka","state":"Dhaka","country":"BD","postal_code":"1207"}}
+
+### Refresh token
+GET /users/refresh
+-> 200 (550 ms) content-type=application/json
+{"access_token":"<redacted>","token_type":"bearer","expires_in":300}
+
+### Customer lists all users (admin only)
+GET /users
+-> 401 (689 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Customer reads sales report (admin only)
+GET /reports/total-sales-of-years
+-> 401 (726 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Register, empty body
+POST /users/register
+body: {}
+-> 422 (658 ms) content-type=application/json
+{"first_name":["The first name field is required."],"last_name":["The last name field is required."],"email":["The email field is required."],"password":["The password field is required."]}
+
+### Register, password 7 characters
+POST /users/register
+body: {"first_name":"Probe","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"qa-probe-invalid@example.com","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"Ab1!xyz"}
+-> 422 (834 ms) content-type=application/json
+{"password":["The password field must be at least 8 characters."]}
+
+### Register, password without symbol
+POST /users/register
+body: {"first_name":"Probe","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"qa-probe-invalid@example.com","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"Abcdefg123"}
+-> 422 (547 ms) content-type=application/json
+{"password":["The password field must contain at least one symbol."]}
+
+### Register, password without uppercase
+POST /users/register
+body: {"first_name":"Probe","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"qa-probe-invalid@example.com","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"abcdefg1!"}
+-> 422 (695 ms) content-type=application/json
+{"password":["The password field must contain at least one uppercase and one lowercase letter."]}
+
+### Register, well-known password
+POST /users/register
+body: {"first_name":"Probe","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"qa-probe-invalid@example.com","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"Welcome01!"}
+-> 422 (859 ms) content-type=application/json
+{"password":["The given password has appeared in a data leak. Please choose a different password."]}
+
+### Register, age 17
+POST /users/register
+body: {"first_name":"Probe","last_name":"User","dob":"2009-01-01","phone":"0123456789","email":"qa-probe-invalid@example.com","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"Zq7!vK2#pLm9"}
+-> 422 (1344 ms) content-type=application/json
+{"dob":["Customer must be 18 years old."]}
+
+### Register, malformed email
+POST /users/register
+body: {"first_name":"Probe","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"not-an-email","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"Zq7!vK2#pLm9"}
+-> 201 (989 ms) content-type=application/json
+{"first_name":"Probe","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"not-an-email","id":"01mas09bf9xtazvmqbs7awjpp0","created_at":"2026-12-26 11:03:00","address":{"street":"S 1","house_number":null,"city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+
+### Register, duplicate email
+POST /users/register
+body: {"first_name":"Probe","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"<USER_EMAIL>","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"Zq7!vK2#pLm9"}
+-> 409 (729 ms) content-type=application/json
+{"email":["A customer with this email address already exists."]}
+
+### Register, first name 41 characters
+POST /users/register
+body: {"first_name":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","last_name":"User","dob":"1990-01-01","phone":"0123456789","email":"","address":{"street":"S 1","city":"C","state":"S","country":"NL","postal_code":"1234AA"},"password":"Zq7!vK2#pLm9"}
+-> 422 (795 ms) content-type=application/json
+{"first_name":["The first name field must not be greater than 40 characters."],"email":["The email field is required."]}
+
+### Create cart
+POST /carts
+-> 201 (683 ms) content-type=application/json
+{"id":"01mas09dme9ak9616484cnv31r"}
+
+### Add product, quantity 1
+POST /carts/01mas09dme9ak9616484cnv31r
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+-> 200 (581 ms) content-type=application/json
+{"result":"item added or updated"}
+
+### Add the same product again, quantity 2
+POST /carts/01mas09dme9ak9616484cnv31r
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":2}
+-> 200 (615 ms) content-type=application/json
+{"result":"item added or updated"}
+
+### Read cart
+GET /carts/01mas09dme9ak9616484cnv31r
+-> 200 (766 ms) content-type=application/json
+{"id":"01mas09dme9ak9616484cnv31r","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas09e7pqfaw0g7rbd0zg247","quantity":3,"discount_percentage":null,"cart_id":"01mas09dme9ak9616484cnv31r","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated
+
+### Update quantity to 5
+PUT /carts/01mas09dme9ak9616484cnv31r/product/quantity
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":5}
+-> 200 (715 ms) content-type=application/json
+{"result":"item added or updated"}
+
+### Update quantity to 0
+PUT /carts/01mas09dme9ak9616484cnv31r/product/quantity
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":0}
+-> 422 (574 ms) content-type=application/json
+{"message":"The quantity field must be at least 1.","errors":{"quantity":["The quantity field must be at least 1."]}}
+
+### Update quantity to -1
+PUT /carts/01mas09dme9ak9616484cnv31r/product/quantity
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":-1}
+-> 422 (660 ms) content-type=application/json
+{"message":"The quantity field must be at least 1.","errors":{"quantity":["The quantity field must be at least 1."]}}
+
+### Add unknown product
+POST /carts/01mas09dme9ak9616484cnv31r
+body: {"product_id":"does-not-exist","quantity":1}
+-> 422 (586 ms) content-type=application/json
+{"message":"The selected product id is invalid.","errors":{"product_id":["The selected product id is invalid."]}}
+
+### Add product with no quantity
+POST /carts/01mas09dme9ak9616484cnv31r
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC"}
+-> 422 (719 ms) content-type=application/json
+{"message":"The quantity field is required.","errors":{"quantity":["The quantity field is required."]}}
+
+### Read cart after updates
+GET /carts/01mas09dme9ak9616484cnv31r
+-> 200 (787 ms) content-type=application/json
+{"id":"01mas09dme9ak9616484cnv31r","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas09e7pqfaw0g7rbd0zg247","quantity":5,"discount_percentage":null,"cart_id":"01mas09dme9ak9616484cnv31r","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated
+
+### Remove product from cart
+DELETE /carts/01mas09dme9ak9616484cnv31r/product/01MAS04BQC4XSCRW5ZF7W2VGVC
+-> 204 (613 ms) content-type=null
+
+
+### Read unknown cart
+GET /carts/does-not-exist
+-> 404 (539 ms) content-type=application/json
+{"message":"Requested item not found"}
+
+### Delete cart
+DELETE /carts/01mas09dme9ak9616484cnv31r
+-> 204 (1054 ms) content-type=null
+
+
+### Read deleted cart
+GET /carts/01mas09dme9ak9616484cnv31r
+-> 404 (585 ms) content-type=application/json
+{"message":"Requested item not found"}
+
+### Invoices without token
+GET /invoices
+-> 401 (637 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Own invoices
+GET /invoices
+-> 401 (537 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Favorites without token
+GET /favorites
+-> 401 (1450 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Own favorites
+GET /favorites
+-> 401 (1003 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Add favorite
+POST /favorites
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC"}
+-> 401 (665 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Add the same favorite again
+POST /favorites
+body: {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC"}
+-> 401 (611 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Favorites after add
+GET /favorites
+-> 401 (597 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Own messages
+GET /messages
+-> 401 (614 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Contact message, empty body
+POST /messages
+body: {}
+-> 422 (599 ms) content-type=application/json
+{"subject":["The subject field is required."],"message":["The message field is required."]}
+
+### Contact message, 49-character message
+POST /messages
+body: {"name":"Probe","email":"probe@example.com","subject":"webmaster","message":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+-> 200 (623 ms) content-type=application/json
+{"name":"Probe","email":"probe@example.com","subject":"webmaster","message":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","status":"NEW","id":"01mas09xd6pv5c008a56kw1tpx","created_at":"2026-12-26 11:03:19"}
+
+### Payment check, empty body
+POST /payment/check
+body: {}
+-> 200 (687 ms) content-type=application/json
+{"message":"Payment was successful"}
+
+### Payment check, bad credit card
+POST /payment/check
+body: {"payment_method":"credit-card","payment_details":{"credit_card_number":"1234","expiration_date":"01/2020","cvv":"1","card_holder_name":"x"}}
+-> 422 (3847 ms) content-type=application/json
+{"message":"The payment details.credit card number field format is invalid. (and 2 more errors)","errors":{"payment_details.credit_card_number":["The payment details.credit card number field format is invalid."],"payment_details.expiration_date":["The payment details.expiration date field must be a date after today."],"payment_details.cvv":["The payment details.cvv field format is invalid."]}}
+
+### Payment check, cash on delivery
+POST /payment/check
+body: {"payment_method":"cash-on-delivery","payment_details":{}}
+-> 200 (539 ms) content-type=application/json
+{"message":"Payment was successful"}
+
+### Login, demo admin
+POST /users/login
+body: {"email":"admin@practicesoftwaretesting.com","password":"***"}
+-> 200 (854 ms) content-type=application/json
+{"access_token":"<redacted>","token_type":"bearer","expires_in":300}
+
+### Admin: current user
+GET /users/me
+-> 200 (568 ms) content-type=application/json
+{"id":"01MAS04BCJZRHZCZRJB653PN0F","provider":null,"first_name":"John","last_name":"Doe","phone":null,"dob":"1980-01-01","email":"admin@practicesoftwaretesting.com","totp_enabled":false,"created_at":"2026-12-26 11:00:17","address":{"street":"Test street 123","house_number":null,"city":"Utrecht","state":null,"country":"The Netherlands","postal_code":null},"enabled":true,"role":"admin","failed_login_attempts":0}
+
+### Admin: report total sales of years
+GET /reports/total-sales-of-years
+-> 200 (658 ms) content-type=application/json
+[{"year":2025,"total":0},{"year":2026,"total":0}]
+
+### Admin: invoices
+GET /invoices
+-> 200 (600 ms) content-type=application/json
+{"current_page":1,"data":[{"id":"01mas07fph75b30shvjc87dczn","user_id":"01MAS04BH50SJ0AC6ARWBHWHBH","invoice_number":"INV-2026000005","invoice_date":"2026-12-26 11:01:59","status":"AWAITING_FULFILLMENT","total":36.03,"subtotal":36.03,"billing_street":"Schroeder Ferry","billing_city":"East Sean","billing_state":"Nebraska","billing_country":"AD","billing_postal_code":"78701","additional_discount_percentage":null,"additional_discount_amount":0,"invoicelines":[{"id":"01mas07fq4s2wywmck389czftf","invoice_id":"01mas07fph75b30shvjc87dczn","product_id":"01MAS04BQF0GSKTNMXN2FDR5Q5","unit_price":12.01,"quantity":3,"discount_percentage":null,"discounted_price":null,"product":{"id":"01MAS04BQF0GSKTNMXN2
+
+### Customer reads own user by id
+GET /users/01mas06p0b72yc5e4fagcd2ejt
+-> 401 (523 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Logout
+GET /users/logout
+-> 401 (577 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Current user after logout (same token)
+GET /users/me
+-> 401 (572 ms) content-type=application/json
+{"message":"Unauthorized"}
+
+### Admin logout
+GET /users/logout
+-> 200 (669 ms) content-type=application/json
+{"message":"Successfully logged out"}

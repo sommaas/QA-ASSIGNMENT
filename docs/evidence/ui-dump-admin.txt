@@ -1,0 +1,297 @@
+
+## admin-dashboard
+url: https://practicesoftwaretesting.com/admin/dashboard
+title: Dashboard - Practice Software Testing - Toolshop - v5.0
+headings: H1: Sales over the years | H2: Latest orders
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [nav-menu] "John Doe"
+button: [language-select] "EN"
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [] "7"
+button: [] "8"
+button: [] "9"
+button: [] "10"
+button: [] "11"
+button: [] "12"
+button: [] "13"
+button: [] "14"
+button: [pagination-next] "»"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-contact] "Contact" -> /contact
+link: [footer-learn-courses] "Learn Test Automation Hands-on courses for Playwright, Robot" -> https://onlinecourses.testsmith.io
+link: [footer-learn-spector] "API Spector Open-source API testing, mocking and contract te" -> https://api-spector.dev
+link: [footer-learn-github] "GitHub Source code, issues and contributions" -> https://github.com/testsmith-io/practice-software-testing
+table: columns=["Invoice Number","Billing Address","Invoice Date","Status","Total",""] rows=15 first="INV-2026000009 Evangeline Lock 2026-12-26 11:14:21 AWAITING_FULFILLMENT $14.15 Edit"
+other data-test: notification-bar="View the Documentation for this application." ; page-title="Sales over the years" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+
+## admin-nav-menu-open
+url: https://practicesoftwaretesting.com/admin/dashboard
+title: Dashboard - Practice Software Testing - Toolshop - v5.0
+headings: H1: Sales over the years | H2: Latest orders
+button: [] "Testing Guide"
+button: [] "🐛 Bug Hunting"
+button: [nav-categories] "Categories"
+button: [nav-menu] "John Doe"
+button: [] "Reports"
+button: [language-select] "EN"
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [] "7"
+button: [] "8"
+button: [] "9"
+button: [] "10"
+button: [] "11"
+button: [] "12"
+button: [] "13"
+button: [] "14"
+button: [pagination-next] "»"
+button: [chat-toggle] "Open chat"
+button: [live-activity-toggle] "Show live shop activity"
+link: [nav-home] "Home" -> /
+link: [nav-contact] "Contact" -> /contact
+link: [nav-admin-dashboard] "Dashboard" -> /admin/dashboard
+link: [nav-admin-brands] "Brands" -> /admin/brands
+link: [nav-admin-categories] "Categories" -> /admin/categories
+link: [nav-admin-products] "Products" -> /admin/products
+link: [nav-admin-orders] "Orders" -> /admin/orders
+link: [nav-admin-users] "Users" -> /admin/users
+link: [nav-admin-messages] "Messages" -> /admin/messages
+link: [nav-admin-settings] "Settings" -> /admin/settings
+link: [nav-sign-out] "Sign out" -> 
+link: [footer-learn-courses] "Learn Test Automation Hands-on courses for Playwright, Robot" -> https://onlinecourses.testsmith.io
+link: [footer-learn-spector] "API Spector Open-source API testing, mocking and contract te" -> https://api-spector.dev
+link: [footer-learn-github] "GitHub Source code, issues and contributions" -> https://github.com/testsmith-io/practice-software-testing
+table: columns=["Invoice Number","Billing Address","Invoice Date","Status","Total",""] rows=15 first="INV-2026000009 Evangeline Lock 2026-12-26 11:14:21 AWAITING_FULFILLMENT $14.15 Edit"
+other data-test: notification-bar="View the Documentation for this application." ; page-title="Sales over the years" ; footer-explore="LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright,"
+
+## admin-brands
+url: https://practicesoftwaretesting.com/admin/brands
+title: Brands List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Brands
+field: [brand-search-query] <input type=text> label="Search brands"
+button: [brand-search-submit] "Search"
+button: [brand-search-reset] "Reset"
+button: [brand-<id>-delete] "Delete" (x2)
+link: [brand-add] "Add Brand" -> /admin/brands/add
+link: [brand-<id>-edit] "Edit" -> /admin/brands/edit/<id> (x2)
+table: columns=["Id","Name","Slug",""] rows=2 first="01MAS04BC7Z56PZ2E6A3PP4NQ0 ForgeFlex Tools forgeflex-tools EditDelete"
+other data-test: page-title="Brands" ; brand-search-form="Add Brand Search Reset"
+
+## admin-brand-add
+url: https://practicesoftwaretesting.com/admin/brands/add
+title: Add Brand - Practice Software Testing - Toolshop - v5.0
+headings: H2: Add Brand
+field: [name] <input type=text> label="Name"
+field: [slug] <input type=text> label="Slug"
+button: [brand-submit] "Save"
+link: [back] "Back" -> /admin/brands
+other data-test: brand-form="Add Brand Name Slug SaveBack" ; page-title="Add Brand"
+
+## admin-categories
+url: https://practicesoftwaretesting.com/admin/categories
+title: Categories List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Categories
+field: [category-search-query] <input type=text> label="Search categories"
+button: [category-search-submit] "Search"
+button: [category-search-reset] "Reset"
+button: [category-delete-<id>] "Delete" (x19)
+link: [category-add] "Add Category" -> /admin/categories/add
+link: [category-edit-<id>] "Edit" -> /admin/categories/edit/<id> (x19)
+table: columns=["Id","Parent_id","Name","Slug",""] rows=19 first="01MAS04BPDQ55WZCR5Z9JDBY8K Hand Tools hand-tools EditDelete"
+other data-test: page-title="Categories" ; category-search-form="Add Category Search Reset"
+
+## admin-category-add
+url: https://practicesoftwaretesting.com/admin/categories/add
+title: Add Category - Practice Software Testing - Toolshop - v5.0
+headings: H2: Add Category
+field: [parent-id] <select> label="Parent Id" options=["","Hand Tools","Power Tools","Other","Hammer","Hand Saw","Wrench","Screwdriver","Pliers","Chisels"]
+field: [name] <input type=text> label="Name"
+field: [slug] <input type=text> label="Slug"
+button: [category-submit] "Save"
+link: [back] "Back" -> /admin/categories
+other data-test: page-title="Add Category"
+
+## admin-products
+url: https://practicesoftwaretesting.com/admin/products
+title: Products List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Products
+field: [product-search-query] <input type=text> label="Search products"
+button: [product-search-submit] "Search"
+button: [product-search-reset] "Reset"
+button: [product-delete-<id>] "Delete" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [pagination-next] "»"
+link: [product-add] "Add Product" -> /admin/products/add
+link: [product-edit-<id>] "Edit" -> /admin/products/edit/<id> (x9)
+table: columns=["Id","Name","Stock","Price",""] rows=9 first="01MAS04BQC4XSCRW5ZF7W2VGVC Combination Pliers 24 $14.15 EditDelete"
+other data-test: page-title="Products" ; product-search-form="Add Product Search Reset"
+
+## admin-product-add
+url: https://practicesoftwaretesting.com/admin/products/add
+title: Add Product - Practice Software Testing - Toolshop - v5.0
+headings: H2: Add Product
+field: [name] <input type=text> label="Name"
+field: [description] <textarea> label="Description"
+field: [stock] <input type=text> label="Stock"
+field: [price] <input type=text> label="Price"
+field: [location-offer] <input type=checkbox> label="Location offer" value="on"
+field: [rental] <input type=checkbox> label="Item for rent" value="on"
+field: [co2-rating] <select> label="CO₂ Rating" options=["None","A - Most environmentally friendly","B - Low environmental impact","C - Moderate environmental impact","D - Higher environmental impact","E - High environmental impact"]
+field: [brand-id] <select> label="Brand" options=["","ForgeFlex Tools","MightyCraft Hardware"]
+field: [category-id] <select> label="Category" options=["","Hand Tools","Power Tools","Other","Hammer","Hand Saw","Wrench","Screwdriver","Pliers","Chisels"]
+field: [product-image-id] <select> label="Image" options=["","Combination pliers","Pliers","Bolt cutters","Long nose pliers","Slip joint pliers","Claw Hammer","Hammer","Claw Hammer","Hammer"]
+button: [product-submit] "Save"
+link: [back] "Back" -> /admin/products
+other data-test: page-title="Add Product"
+
+## admin-orders
+url: https://practicesoftwaretesting.com/admin/orders
+title: Orders List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Order
+field: [order-search-query] <input type=text> label="Search orders"
+button: [order-search-submit] "Search"
+button: [order-search-reset] "Reset"
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [] "7"
+button: [] "8"
+button: [] "9"
+button: [] "10"
+button: [] "11"
+button: [] "12"
+button: [] "13"
+button: [] "14"
+button: [pagination-next] "»"
+link: [order-edit-<id>] "Edit" -> /admin/orders/edit/<id> (x15)
+table: columns=["Invoice Number","Billing Address","Invoice Date","Status","Total",""] rows=15 first="INV-2026000009 Evangeline Lock 2026-12-26 11:14:21 AWAITING_FULFILLMENT $14.15 Edit"
+other data-test: page-title="Order" ; order-search-form="Search Reset"
+
+## admin-users
+url: https://practicesoftwaretesting.com/admin/users
+title: Users List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Users
+field: [user-search-query] <input type=text> label="Search users"
+button: [user-search-submit] "Search"
+button: [user-search-reset] "Reset"
+button: [user-delete-<id>] "Delete" (x15)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [pagination-next] "»"
+link: [user-add] "Add User" -> /admin/users/add
+link: [user-edit-<id>] "Edit" -> /admin/users/edit/<id> (x15)
+table: columns=["Id","Name","Email",""] rows=15 first="<masked>"
+other data-test: page-title="Users" ; user-search-form="Add User Search Reset"
+
+## admin-messages
+url: https://practicesoftwaretesting.com/admin/messages
+title: Messages List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Messages
+link: [message-details-<id>] "Details" -> /admin/messages/<id> (x2)
+table: columns=["Name","Subject","Status","Date"] rows=2 first="Probe webmaster NEW 2026-12-26 11:03:19 Details"
+other data-test: page-title="Messages"
+
+## admin-settings
+url: https://practicesoftwaretesting.com/admin/settings
+title: Settings - Practice Software Testing - Toolshop - v5.0
+headings: H2: Settings
+field: [payment-endpoint] <input type=text> label="Payment endpoint"
+field: [geolocation] <input type=checkbox> label="Retrieve geolocation"
+field: [co2-scale-toggle] <input type=checkbox> label="Display CO₂ sustainability features"
+field: [eco-badge-toggle] <input type=checkbox> label="Display eco-friendly badge"
+button: [settings-submit] "Save"
+button: [clear-storage] "Clear storage"
+link: [back] "Back" -> /admin/dashboard
+other data-test: page-title="Settings"
+
+## admin-report-statistics
+url: https://practicesoftwaretesting.com/admin/reports/statistics
+title: Statistics - Practice Software Testing - Toolshop - v5.0
+headings: H1: Statistics | H4: Top 10 Best Selling Categories | H4: Top 10 Most Purchased Products | H4: Customers By Country | H4: Total Sales Per Country
+table: columns=["Category Name","Total Earned"] rows=10 first="Drill $5143.79"
+table: columns=["Product Name","Amount"] rows=10 first="Measuring Tape 18"
+table: columns=["Country","Amount"] rows=7 first="Austria 1"
+table: columns=["Country","Total Earned"] rows=0 first="Country Total Earned"
+other data-test: page-title="Statistics"
+
+## admin-report-sales-per-month
+url: https://practicesoftwaretesting.com/admin/reports/average-sales-per-month
+title: Average Sales Per Month - Practice Software Testing - Toolshop - v5.0
+headings: H1: Average sales per month
+field: [year] <select> label="Select year" value="2025" options=["2018","2019","2020","2021","2022","2023","2024","2025"]
+other data-test: page-title="Average sales per month"
+
+## admin-brand-add-empty-submit
+url: https://practicesoftwaretesting.com/admin/brands/add
+title: Add Brand - Practice Software Testing - Toolshop - v5.0
+headings: H2: Add Brand
+field: [name] <input type=text> label="Name"
+field: [slug] <input type=text> label="Slug"
+button: [brand-submit] "Save"
+link: [back] "Back" -> /admin/brands
+message: [name-error] "Name is required"
+message: [slug-error] "Slug is required"
+other data-test: brand-form="Add Brand Name Name is required Slug Slug is required SaveBack" ; page-title="Add Brand" ; name-error="Name is required" ; slug-error="Slug is required"
+
+## account-as-admin
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+other data-test: login-form="Email address * Password *"
+
+## API calls made by the UI during this stage (distinct)
+GET /users/me -> 401
+POST /users/login -> 200
+GET /users/me -> 200
+GET /reports/total-sales-of-years?years=5 -> 200
+GET /invoices?page=1&in=status,AWAITING_FULFILLMENT -> 200
+GET /brands -> 200
+GET /categories -> 200
+QUERY /products -> 200
+GET /images -> 200
+GET /invoices?page=1 -> 200
+GET /users?page=1 -> 200
+GET /messages?page=1 -> 200
+GET /reports/top10-purchased-products -> 200
+GET /reports/top10-best-selling-categories -> 200
+GET /reports/customers-by-country -> 200
+GET /reports/total-sales-per-country -> 200
+GET /reports/average-sales-per-month?year=2025 -> 200
+
+## Browser console errors (3, distinct shown)
+Failed to load resource: the server responded with a status of 401 ()
+ERROR {message: Unauthorized}

@@ -1,0 +1,74 @@
+
+## account-invoices-one
+url: https://practicesoftwaretesting.com/account/invoices
+title: Invoices - Practice Software Testing - Toolshop - v5.0
+headings: H1: Invoices
+table: columns=["Invoice Number","Billing Address","Invoice Date","Total",""] rows=1 first="INV-2026000009 Evangeline Lock 2026-12-26 11:14:21 $14.15 Details"
+other data-test: page-title="Invoices"
+
+## account-invoice-detail
+url: https://practicesoftwaretesting.com/account/invoices/<id>
+title: Invoice: INV-2026000009 - Practice Software Testing - Toolshop - v5.0
+headings: H3: General Information | H3: Billing Address | H3: Payment Information | H3: Products
+field: [invoice-number] <input type=text> label="Invoice Number" value="INV-2026000009"
+field: [invoice-date] <input type=text> label="Invoice Date" value="2026-12-26 11:14:21"
+field: [total] <input type=text> label="Total" value="$ 14.15"
+field: [street] <input type=text> label="Street" value="Evangeline Lock"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="South Claudineton"
+field: [state] <input type=text> label="State" value="New Hampshire"
+field: [country] <input type=text> label="Country" value="BD"
+field: [payment-method] <input type=text> label="Payment Method" value="Cash on Delivery"
+button: [download-invoice] "Download PDF" (disabled)
+table: columns=["Quantity","Product","Price","Total"] rows=1 first="1 Combination Pliers $14.15 $14.15"
+
+## contact-signed-in
+url: https://practicesoftwaretesting.com/contact
+title: Contact Us - Practice Software Testing - Toolshop - v5.0
+headings: H3: Contact
+field: [subject] <select> label="Subject" options=["Select a subject *","Customer service","Webmaster","Return","Payments","Warranty","Status of my order"]
+field: [message] <textarea> label="Message *"
+field: [attachment] <input type=file> label="Attachment"
+field: [contact-submit] <input type=submit> label="" value="Send"
+button: [contact-submit] "Send"
+
+## profile-updated
+url: https://practicesoftwaretesting.com/account/profile
+title: Profile - Practice Software Testing - Toolshop - v5.0
+headings: H1: Profile | H2: Password | H2: Set up Two-Factor Authentication
+field: [first-name] <input type=text> label="First name" value="Soma"
+field: [last-name] <input type=text> label="Last name" value="Das"
+field: [email] <input type=text> label="Email address" value="<USER_EMAIL>"
+field: [phone] <input type=text> label="Phone" value="01700000000"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+field: [country] <input type=text> label="Country" value="BD"
+field: [current-password] <input type=password> label="Current Password"
+field: [new-password] <input type=password> label="New Password"
+field: [new-password-confirm] <input type=password> label="Confirm New Password"
+field: [totp-code] <input type=text> label="TOTP code"
+button: [update-profile-submit] "Update Profile"
+button: [] "null" (x2)
+button: [change-password-submit] "Change Password"
+button: [verify-totp] "Verify TOTP"
+message: [null] "Your profile is successfully updated!"
+other data-test: page-title="Profile" ; totp-secret="<redacted>"
+
+## API calls made by the UI during this stage (distinct)
+GET /users/me -> 401
+POST /users/login -> 200
+GET /users/me -> 200
+GET /invoices?page=1 -> 200
+GET /invoices/<id> -> 200
+GET /invoices/INV-2026000009/download-pdf-status -> 400
+POST /totp/setup -> 200
+PUT /users/<id> -> 200
+
+## Browser console errors (6, distinct shown)
+Failed to load resource: the server responded with a status of 401 ()
+ERROR {message: Unauthorized}
+Failed to load resource: the server responded with a status of 400 ()
+Error retrieving invoice PDF status: yi
+[angularx-qrcode] Error generating QR Code: [angularx-qrcode] Field `qrdata` is empty, set 'allowEmptyString="true"' to overwrite this behaviour.
