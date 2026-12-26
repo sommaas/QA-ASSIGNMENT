@@ -1,0 +1,10 @@
+guest, home: {"localStorage":{},"sessionStorage":{},"cookies":""}
+guest, after add to cart: {"localStorage":{},"sessionStorage":{"cart_quantity":"1","cart_id":"01mas1gp0c35mdm4rqeybkfv46"},"cookies":"<present>"}
+cart badge after reload: visible, count = 
+cart badge text after reload: 1
+customer, after login: {"localStorage":{"auth-token":"<395 characters, starts \"eyJ...\">"},"sessionStorage":{"cart_quantity":"1","cart_id":"01mas1gp0c35mdm4rqeybkfv46"},"cookies":"<present>"}
+cart badge text after login: 1
+context cookies: cf_clearance@.practicesoftwaretesting.com, _ga@.practicesoftwaretesting.com, _ga_0BJFXRKTYC@.practicesoftwaretesting.com
+new tab, same context, /account -> /account | cart badge: (none)
+two logins of one account: first token -> 200 , second token -> 200
+token payload keys: iss, iat, exp, nbf, jti, sub, prv, role | exp - iat = 300 s | role claim: user
