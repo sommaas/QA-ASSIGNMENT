@@ -1,8 +1,8 @@
-# Toolshop — Test summary report v1.0
+# Toolshop — Test summary report v1.1
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 2026-12-26 |
 | Task | B11 of the brief: results, coverage, open defects, risks, go or no-go, reflection |
 | Version under test | Normal version: https://practicesoftwaretesting.com (v2.5) and https://api.practicesoftwaretesting.com. Buggy version (defect hunting only): https://with-bugs.practicesoftwaretesting.com |
@@ -14,6 +14,7 @@
 | Version | Date | Change | Source |
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First version | Task B11, `docs/prompts/21-test-summary.md` |
+| 1.1 | 2026-12-26 | Open point 8 closed: the Git identity of the commits is mine | My instruction |
 
 ## 1. Summary
 
@@ -220,4 +221,4 @@ What the tested part shows: registration, login, the catalog, the product page, 
 | 5 | Create the 16 GitHub Issues from `docs/defects/BUG-nn.md` and add the links to `docs/12-defect-summary.md` | Me |
 | 6 | Record the 5-minute video and add the link to the README | Me |
 | 7 | X7: decide about run 1, or record 1 more run | Me |
-| 8 | The commits carry the Git identity of the machine, not my name | Me |
+| 8 | Done on 2026-12-26: my Git name and email are set for this repository only (`git config --local`) and are the author of every commit (test plan, risk PR-07) | Me |
