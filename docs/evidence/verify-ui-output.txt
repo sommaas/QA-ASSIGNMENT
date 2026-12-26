@@ -1,0 +1,1092 @@
+# A7 verification in the browser
+Target: https://practicesoftwaretesting.com
+Date: 2026-12-26T11:46:59.283Z
+Browser: Chromium 161.0.8219.4, 1366 x 900
+
+==================== guest-redirects
+  [net guest    2 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest    2 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest    2 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /account -> ends on /auth/login
+  [net guest    4 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest    4 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest    4 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /account/profile -> ends on /auth/login
+  [net guest    5 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest    5 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest    5 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /account/invoices -> ends on /auth/login
+  [net guest    6 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest    6 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest    6 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /account/favorites -> ends on /auth/login
+  [net guest    7 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest    7 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest    8 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /account/messages -> ends on /auth/login
+  [net guest    9 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest    9 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest    9 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /admin/dashboard -> ends on /auth/login
+  [net guest   10 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest   10 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest   10 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /admin/users -> ends on /auth/login
+  [net guest   11 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest   11 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest   11 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /admin/orders -> ends on /auth/login
+  [net guest   13 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest   13 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net guest   13 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /admin/brands -> ends on /auth/login
+
+## a7-guest-admin-brands-redirect
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+other data-test: login-form="Email address * Password *"
+  [net guest   14 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest   14 s] GET /products/does-not-exist/related -> 500
+       response: { "message": "Server Error" }
+  [net guest   14 s] GET /products/does-not-exist -> 404
+       response: {"message":"Requested item not found"}
+  [net guest   14 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /product/does-not-exist -> ends on /product/does-not-exist
+
+## a7-unknown-product
+url: https://practicesoftwaretesting.com/product/does-not-exist
+title: Practice Software Testing - Toolshop - v5.0
+headings: H2: Related products
+  visible text: View the Documentation for this application. Practice Black Box Testing & Bug Hunting Testing Guide 🐛 Bug Hunting Home Categories Contact Sign in EN Related products LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more API Spector Open-source API tes
+  [net guest   17 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net guest   17 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  guest opens /this-page-does-not-exist -> ends on /
+
+==================== catalog
+  [net catalog   19 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net catalog   19 s] GET /product-specs/names -> 200
+  [net catalog   19 s] GET /categories/tree -> 200
+  [net catalog   19 s] QUERY /products -> 200
+  [net catalog   19 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net catalog   19 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  pagination on page 1: «(disabled) 1(active) 2 3 4 5 6 »
+
+## a7-pagination-first-page
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [pagination-next] "»"
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+link: [product-<id>] "Long Nose Pliers A B C D E Out of stock $14.24" -> /product/<id>
+link: [product-<id>] "Slip Joint Pliers A B C D E $9.17" -> /product/<id>
+link: [product-<id>] "Claw Hammer with Shock Reduction Grip A B C D E $13.41" -> /product/<id>
+link: [product-<id>] "Hammer A B C D E $12.58" -> /product/<id>
+link: [product-<id>] "Claw Hammer A B C D E $11.48" -> /product/<id>
+link: [product-<id>] "Thor Hammer A B C D E $11.14" -> /product/<id>
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: filters ;  ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14"
+  pagination on the last page: « 1 2 3 4 5 6(active) »(disabled) ; products shown: 9
+
+## a7-pagination-last-page
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [pagination-next] "»"
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+link: [product-<id>] "Long Nose Pliers A B C D E Out of stock $14.24" -> /product/<id>
+link: [product-<id>] "Slip Joint Pliers A B C D E $9.17" -> /product/<id>
+link: [product-<id>] "Claw Hammer with Shock Reduction Grip A B C D E $13.41" -> /product/<id>
+link: [product-<id>] "Hammer A B C D E $12.58" -> /product/<id>
+link: [product-<id>] "Claw Hammer A B C D E $11.48" -> /product/<id>
+link: [product-<id>] "Thor Hammer A B C D E $11.14" -> /product/<id>
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: filters ;  ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14"
+  [net catalog   21 s] QUERY /products -> 200
+  click on » at the last page: locator.click: Timeout 3000ms exceeded.
+  after clicking » on the last page: « 1 2 3 4 5 6(active) »(disabled)
+  [net catalog   24 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net catalog   24 s] GET /categories/tree -> 200
+  [net catalog   24 s] GET /product-specs/names -> 200
+  [net catalog   24 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net catalog   24 s] QUERY /products -> 200
+  [net catalog   24 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net catalog   24 s] QUERY /products -> 200
+  tick parent category "Hand Tools" -> request body {"page":"0","between":"price,1,100","by_category":"<id>,<id>,<id>,<id>,<id>,<id>,<id>,<id>","is_rental":"false"} ; total=26
+  checked boxes afterwards: Hand Tools, Hammer, Hand Saw, Wrench, Screwdriver, Pliers, Chisels, Measures
+  categories of the products shown: Pliers, Hammer
+
+## a7-filter-parent-category
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [pagination-next] "»"
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+link: [product-<id>] "Long Nose Pliers A B C D E Out of stock $14.24" -> /product/<id>
+link: [product-<id>] "Slip Joint Pliers A B C D E $9.17" -> /product/<id>
+link: [product-<id>] "Claw Hammer with Shock Reduction Grip A B C D E $13.41" -> /product/<id>
+link: [product-<id>] "Hammer A B C D E $12.58" -> /product/<id>
+link: [product-<id>] "Claw Hammer A B C D E $11.48" -> /product/<id>
+link: [product-<id>] "Thor Hammer A B C D E $11.14" -> /product/<id>
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: filters ; filter_completed ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14"
+  [net catalog   25 s] GET /categories/tree -> 200
+  [net catalog   25 s] GET /product-specs/names -> 200
+  [net catalog   25 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net catalog   26 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net catalog   26 s] QUERY /products -> 200
+  [net catalog   26 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  compare bar text: 2 product(s) selected Clear AllCompare Now
+
+## a7-compare-bar
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: Combination Pliers | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers | H5: Claw Hammer with Shock Reduction Grip
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare" (x9)
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [pagination-next] "»"
+button: [clear-comparison] "Clear All"
+link: [product-<id>] "Combination Pliers A B C D E $14.15" -> /product/<id>
+link: [product-<id>] "Pliers A B C D E $12.01" -> /product/<id>
+link: [product-<id>] "Bolt Cutters A B C D E $48.41" -> /product/<id>
+link: [product-<id>] "Long Nose Pliers A B C D E Out of stock $14.24" -> /product/<id>
+link: [product-<id>] "Slip Joint Pliers A B C D E $9.17" -> /product/<id>
+link: [product-<id>] "Claw Hammer with Shock Reduction Grip A B C D E $13.41" -> /product/<id>
+link: [product-<id>] "Hammer A B C D E $12.58" -> /product/<id>
+link: [product-<id>] "Claw Hammer A B C D E $11.48" -> /product/<id>
+link: [product-<id>] "Thor Hammer A B C D E $11.14" -> /product/<id>
+link: [compare-link] "Compare Now" -> /comparison
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: filters ;  ; product-name="Combination Pliers" ; co2-rating-badge (x9) ; product-price="$14.15" ; product-name="Pliers" ; product-price="$12.01" ; product-name="Bolt Cutters" ; product-price="$48.41" ; product-name="Long Nose Pliers" ; out-of-stock="Out of stock" ; product-price="$14.24" ; product-name="Slip Joint Pliers" ; product-price="$9.17" ; product-name="Claw Hammer with Shock Reduction Grip" ; product-price="$13.41" ; product-name="Hammer" ; product-price="$12.58" ; product-name="Claw Hammer" ; product-price="$11.48" ; product-name="Thor Hammer" ; product-price="$11.14" ; comparison-bar="2 product(s) selected Clear AllCompare Now"
+  [net catalog   27 s] POST /graphql -> 200
+  "Compare Now" -> /comparison
+
+## a7-compare-page
+url: https://practicesoftwaretesting.com/comparison
+title: Product Comparison - Practice Software Testing - Toolshop - v5.0
+headings: H2: Product Comparison
+field: [show-differences] <input type=checkbox> label="Show differences only" value="on"
+button: [clear-comparison] "Clear All"
+button: [remove-product] "×" (x2)
+link: [product-name] "Combination Pliers" -> /product/<id>
+link: [product-name] "Pliers" -> /product/<id>
+table: columns=["","× Combination Pliers","× Pliers"] rows=13 first="Price $14.15 $12.01"
+other data-test: comparison-title="Product Comparison" ; comparison-table="Product Comparison × Combination Pliers × Pliers Price $14.15 $12.01 B" ; compare-price="$14.15" ; compare-price="$12.01" ; compare-brand="ForgeFlex Tools" (x2) ; compare-category="Pliers" (x2) ; compare-stock="In Stock" (x2) ; compare-co2="D" (x2) ; compare-eco="-" (x2) ; compare-spec="Bi-component" ; compare-spec="Rubber" ; compare-spec="200 mm" ; compare-spec="180 mm" ; compare-spec="Chrome Vanadium Steel" ; compare-spec="Carbon Steel" ; compare-spec="2 years" ; compare-spec="1 years" ; compare-spec="340 g" ; compare-spec="280 g" ; compare-description="Versatile combination pliers designed for gripping, bending, and cutti" ; compare-description="Reliable general-purpose pliers crafted from drop-forged carbon steel "
+  compare page text: View the Documentation for this application. Practice Black Box Testing & Bug Hunting Testing Guide 🐛 Bug Hunting Home Categories Contact Sign in EN Product Comparison Show differences onlyClear All Product Comparison × Combination Pliers × Pliers Price $14.15 $12.01 Brand ForgeFlex Tools ForgeFlex Tools Category Pliers Pliers Availability In Stock In Stock CO₂ Rating D D Eco-Friendly - - Specifications Handle Material Bi-component Rubber Length 200 mm 180 mm Material Chrome Vanadium Steel Carb
+  [net catalog   28 s] GET /categories/tree -> 200
+  [net catalog   28 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net catalog   28 s] GET /product-specs/names -> 200
+  [net catalog   29 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net catalog   29 s] QUERY /products -> 200
+  [net catalog   29 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  after "Clear All": clear button visible = false
+
+==================== quantity-and-cart
+  [net cart   31 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   31 s] GET /product-specs/names -> 200
+  [net cart   31 s] QUERY /products -> 200
+  [net cart   31 s] GET /categories/tree -> 200
+  [net cart   31 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net cart   31 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   31 s] GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC -> 200
+  [net cart   31 s] GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC/related -> 200
+  product page: typed "100" -> field shows "99" ; Add to cart disabled = false
+  product page: typed "0" -> field shows "10" ; Add to cart disabled = false
+  product page: typed "-1" -> field shows "11" ; Add to cart disabled = false
+  product page: typed "1.5" -> field shows "99" ; Add to cart disabled = false
+  product page: typed "abc" -> field shows "1" ; Add to cart disabled = false
+  Add to cart with 100 typed -> messages: ["You can order at most 99 of this product.","You can order at most 99 of this product.","You can order at most 99 of this product.","You can order at most 99 of this product."]
+  [net cart   32 s] POST /carts -> 201
+       request:  {}
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k"}
+  [net cart   33 s] POST /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       request:  {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":99}
+       response: {"result":"item added or updated"}
+
+## a7-product-quantity-100
+url: https://practicesoftwaretesting.com/product/<id>
+title: Combination Pliers - Practice Software Testing - Toolshop - v5.0
+headings: H1: Combination Pliers | H3: Specifications | H2: Related products | H5: Pliers | H5: Bolt Cutters | H5: Long Nose Pliers | H5: Slip Joint Pliers
+field: [quantity] <input type=number> label="Quantity" value="99" min=1 max=99
+button: [decrease-quantity] "Decrease quantity"
+button: [increase-quantity] "Increase quantity"
+button: [add-to-cart] "Add to cart"
+button: [add-to-favorites] "Add to favourites"
+button: [add-to-compare] "Compare"
+message: [null] "Product added to shopping cart."
+message: [null] "You can order at most 99 of this product."
+message: [null] "You can order at most 99 of this product."
+message: [null] "You can order at most 99 of this product."
+message: [null] "You can order at most 99 of this product."
+table: columns=[] rows=5 first="Handle Material Bi-component"
+other data-test: product-name="Combination Pliers" ; unit-price="14.15" ; co2-rating-badge ; product-description="Versatile combination pliers designed for gripping, bending, and cutti" ; specs-title="Specifications" ; product-specs="Handle Material Bi-component Length 200mm Material Chrome Vanadium Ste" ; spec-row="Handle Material Bi-component" ; spec-name="Handle Material" ; spec-value="Bi-component" ; spec-value-text="Bi-component" ; spec-row="Length 200mm" ; spec-name="Length" ; spec-value="200mm" ; spec-value-text="200" ; spec-unit="mm" ; spec-row="Material Chrome Vanadium Steel" ; spec-name="Material" ; spec-value="Chrome Vanadium Steel" ; spec-value-text="Chrome Vanadium Steel" ; spec-row="Warranty 2years" ; spec-name="Warranty" ; spec-value="2years" ; spec-value-text="2" ; spec-unit="years" ; spec-row="Weight 340g" ; spec-name="Weight" ; spec-value="340g" ; spec-value-text="340" ; spec-unit="g"
+  after adding "Combination Pliers": badge = "99" ; storage = {"cart_quantity":"99","cart_id":"01mas2ttwz6b3fswn4aebecy4k"}
+  [net cart   39 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net cart   39 s] GET /categories/tree -> 200
+  [net cart   39 s] GET /product-specs/names -> 200
+  [net cart   39 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   40 s] QUERY /products -> 200
+  [net cart   40 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   41 s] GET /products/01MAS04BQF0GSKTNMXN2FDR5Q5/related -> 200
+  [net cart   41 s] GET /products/01MAS04BQF0GSKTNMXN2FDR5Q5 -> 200
+  [net cart   42 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":99,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and c
+  [net cart   42 s] POST /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       request:  {"product_id":"01MAS04BQF0GSKTNMXN2FDR5Q5","quantity":1}
+       response: {"result":"item added or updated"}
+  after adding 1 x "Pliers": badge = "100"
+  [net cart   44 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   44 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":99,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and c
+  [net cart   44 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  cart lines: 2 ; quantities: 99, 1 ; cart total $1,412.86
+  [net cart   45 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":99,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and c
+  [net cart   45 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   45 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+
+## a7-cart-two-lines
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+field: [product-quantity] <input type=number> label="Quantity for Combination Pliers" value="99" min=1 max=99
+field: [product-quantity] <input type=number> label="Quantity for Pliers" value="1" min=1 max=99
+button: [continue-shopping] "Continue Shopping"
+button: [proceed-1] "Proceed to checkout"
+table: columns=["Item","Quantity","Price","Total",""] rows=2 first="Combination Pliers Quantity for Combination Pliers $14.15 $1,400.85"
+other data-test: product-title="Combination Pliers" ; product-price="$14.15" ; line-price="$1,400.85" ; product-title="Pliers" ; product-price="$12.01" ; line-price="$12.01" ; cart-total="$1,412.86"
+  [net cart   46 s] PUT /carts/01mas2ttwz6b3fswn4aebecy4k/product/quantity -> 200
+       request:  {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":99}
+       response: {"result":"item added or updated"}
+  [net cart   47 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":99,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and c
+  cart: typed "100" -> field shows "99" ; messages: ["You can order at most 99 of this product."] ; line total $1,400.85
+  [net cart   51 s] PUT /carts/01mas2ttwz6b3fswn4aebecy4k/product/quantity -> 200
+       request:  {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+       response: {"result":"item added or updated"}
+  [net cart   51 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":1,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  cart: typed "0" -> field shows "1" ; messages: ["Product quantity updated.","You can order at most 99 of this product."] ; line total $14.15
+  [net cart   55 s] PUT /carts/01mas2ttwz6b3fswn4aebecy4k/product/quantity -> 200
+       request:  {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+       response: {"result":"item added or updated"}
+  [net cart   56 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":1,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  cart: typed "-1" -> field shows "1" ; messages: ["Product quantity updated."] ; line total $14.15
+
+## a7-cart-quantity-typed
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+field: [product-quantity] <input type=number> label="Quantity for Combination Pliers" value="1" min=1 max=99
+field: [product-quantity] <input type=number> label="Quantity for Pliers" value="1" min=1 max=99
+button: [continue-shopping] "Continue Shopping"
+button: [proceed-1] "Proceed to checkout"
+message: [null] "Product quantity updated."
+table: columns=["Item","Quantity","Price","Total",""] rows=2 first="Combination Pliers Quantity for Combination Pliers $14.15 $14.15"
+other data-test: product-title="Combination Pliers" ; product-price="$14.15" ; line-price="$14.15" ; product-title="Pliers" ; product-price="$12.01" ; line-price="$12.01" ; cart-total="$26.16"
+  [net cart   60 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   60 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":1,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  [net cart   61 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   61 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2tv99mf5perxd82r5tvdz","quantity":1,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  after a reload the first quantity is "1"
+  [net cart   61 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   61 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net cart   61 s] DELETE /carts/01mas2ttwz6b3fswn4aebecy4k/product/01MAS04BQC4XSCRW5ZF7W2VGVC -> 204
+       response: 
+  [net cart   62 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2v46jwkbb5grktakdxfv3","quantity":1,"discount_percentage":null,"cart_id":"01mas2ttwz6b3fswn4aebecy4k","product_id":"01MAS04BQF0GSKTNMXN2FDR5Q5","product":{"id":"01MAS04BQF0GSKTNMXN2FDR5Q5","name":"Pliers","description":"Reliable general-purpose pliers crafted from drop-forged carbon steel for long-
+  [net cart   63 s] DELETE /carts/01mas2ttwz6b3fswn4aebecy4k/product/01MAS04BQF0GSKTNMXN2FDR5Q5 -> 204
+       response: 
+  [net cart   64 s] GET /carts/01mas2ttwz6b3fswn4aebecy4k -> 200
+       response: {"id":"01mas2ttwz6b3fswn4aebecy4k","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[]}
+  cart after removing every line: text = "Practice Black Box Testing & Bug Hunting Testing Guide 🐛 Bug Hunting"
+  badge visible = false ; storage = {"cart_quantity":"0","cart_id":"01mas2ttwz6b3fswn4aebecy4k"}
+
+## a7-cart-emptied
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+message: [null] "Product deleted."
+message: [null] "Product deleted."
+
+==================== checkout
+  [net checkout   67 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net checkout   67 s] GET /categories/tree -> 200
+  [net checkout   67 s] GET /product-specs/names -> 200
+  [net checkout   67 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net checkout   67 s] QUERY /products -> 200
+  [net checkout   68 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net checkout   68 s] GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC/related -> 200
+  [net checkout   68 s] GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC -> 200
+  [net checkout   69 s] POST /carts -> 201
+       request:  {}
+       response: {"id":"01mas2vycqvfb5s3d70cqgafgn"}
+  [net checkout   69 s] POST /carts/01mas2vycqvfb5s3d70cqgafgn -> 200
+       request:  {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+       response: {"result":"item added or updated"}
+  [net checkout   70 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net checkout   70 s] GET /carts/01mas2vycqvfb5s3d70cqgafgn -> 200
+       response: {"id":"01mas2vycqvfb5s3d70cqgafgn","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2vysq58vcng7qsbkbh6tc","quantity":1,"discount_percentage":null,"cart_id":"01mas2vycqvfb5s3d70cqgafgn","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  [net checkout   70 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net checkout   70 s] GET /carts/01mas2vycqvfb5s3d70cqgafgn -> 200
+       response: {"id":"01mas2vycqvfb5s3d70cqgafgn","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2vysq58vcng7qsbkbh6tc","quantity":1,"discount_percentage":null,"cart_id":"01mas2vycqvfb5s3d70cqgafgn","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  guest at step 2 sees a login form; cart before login = {"cart_quantity":"1","cart_id":"01mas2vycqvfb5s3d70cqgafgn"}
+  [net checkout   71 s] POST /users/login -> 200
+       request:  {"email":"<USER_EMAIL>","password":"<redacted>"}
+       response: {"access_token":"<redacted-token>","token_type":"bearer","expires_in":300}
+  [net checkout   72 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net checkout   72 s] GET /users/me -> 200
+  [net checkout   72 s] GET /users/me -> 200
+  after the login at step 2 -> url /checkout ; cart = {"cart_quantity":"1","cart_id":"01mas2vycqvfb5s3d70cqgafgn"} ; badge = "1"
+
+## a7-checkout-after-login-at-step-2
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+button: [proceed-2] "Proceed to checkout"
+  visible text: LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more API Spector Open-source API testing, mocking and contract testing GitHub Source code, issues and contributions
+  [net checkout   75 s] GET /users/me -> 200
+  profile address (API): {"street":"Test Street 1","house_number":null,"city":"Dhaka","state":"Dhaka","country":"BD","postal_code":"1207"}
+  billing form when step 3 opens: {"country":"BD","postal_code":"1207","house_number":"","street":"Test Street 1","city":"Dhaka","state":"Dhaka"} ; Proceed disabled = true
+
+## a7-checkout-billing-prefill
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Billing Address
+field: [country] <select> label="Country" value="BD" options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [house_number] <input type=text> label="House number"
+field: [street] <input type=text> label="Street" value="Test Street 1"
+field: [city] <input type=text> label="City" value="Dhaka"
+field: [state] <input type=text> label="State" value="Dhaka"
+button: [proceed-3] "Proceed to checkout" (disabled)
+other data-test: postcode-lookup-hint="Enter country, postal code and house number. We will fill in the rest "
+  "postal_code" emptied -> Proceed disabled = true ; messages: [] ; form now {"country":"BD","postal_code":"","house_number":"","street":"Test Street 1","city":"Dhaka","state":"Dhaka"}
+  "house_number" emptied -> Proceed disabled = true ; messages: [] ; form now {"country":"BD","postal_code":"1207","house_number":"","street":"Test Street 1","city":"Dhaka","state":"Dhaka"}
+  [net checkout   81 s] GET /postcode-lookup?country=BD&postcode=1207&house_number=X1 -> 200
+       response: {"street":"Evangeline Lock","house_number":"X1","city":"South Claudineton","state":"New Hampshire","country":"BD","postcode":"1207"}
+  "street" emptied -> Proceed disabled = true ; messages: [] ; form now {"country":"BD","postal_code":"1207","house_number":"X1","street":"","city":"South Claudineton","state":"New Hampshire"}
+  "city" emptied -> Proceed disabled = true ; messages: [] ; form now {"country":"BD","postal_code":"1207","house_number":"X1","street":"Evangeline Lock","city":"","state":"New Hampshire"}
+  "state" emptied -> Proceed disabled = true ; messages: [] ; form now {"country":"BD","postal_code":"1207","house_number":"X1","street":"Evangeline Lock","city":"South Claudineton","state":""}
+  billing form before continuing: {"country":"BD","postal_code":"1207","house_number":"X1","street":"Evangeline Lock","city":"South Claudineton","state":"New Hampshire"} ; Proceed disabled = false
+  step 4 opens: "Check payment" button text "Check payment" disabled = true (no method chosen)
+  Credit Card chosen, fields empty: button disabled = false
+
+## a7-payment-credit-card-empty
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="credit-card" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+field: [credit_card_number] <input> label="Credit Card Number"
+field: [expiration_date] <input> label="Expiration Date"
+field: [cvv] <input> label="CVV"
+field: [card_holder_name] <input> label="Card Holder Name"
+button: [finish] "Check payment"
+  card number 1111222233334444 (no dashes): button disabled = true ; messages: ["Invalid card number format."]
+  card number 1111-2222-3333-444 (15 digits): button disabled = true ; messages: ["Invalid card number format."]
+  card expiry 13/2030: button disabled = true ; messages: ["Invalid date format. Use MM/YYYY."]
+  card expiry 01/2020 (past): button disabled = true ; messages: ["Expiration date must be in the future."]
+  card CVV 12: button disabled = true ; messages: ["CVV must be 3 or 4 digits."]
+  card CVV 1234: button disabled = false ; messages: []
+  card CVV 12345: button disabled = true ; messages: ["CVV must be 3 or 4 digits."]
+  card holder "Test User 2": button disabled = true ; messages: []
+
+## a7-payment-credit-card-invalid
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="credit-card" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+field: [credit_card_number] <input> label="Credit Card Number" value="1111-2222-3333-4444"
+field: [expiration_date] <input> label="Expiration Date" value="12/2030"
+field: [cvv] <input> label="CVV" value="123"
+field: [card_holder_name] <input> label="Card Holder Name" value="Test User 2"
+button: [finish] "Check payment" (disabled)
+message: [null] ""
+  card valid: 1111-2222-3333-4444, 12/2030, 123, Test User: button disabled = false ; messages: []
+  [net checkout   94 s] POST /payment/check -> 200
+       request:  {"payment_method":"credit-card","payment_details":{"credit_card_number":"1111-2222-3333-4444","expiration_date":"12/2030","cvv":"123","card_holder_name":"Test User"}}
+       response: {"message":"Payment was successful"}
+  Check payment with the valid card -> messages: ["Payment was successful"] ; button now "Confirm"
+
+## a7-payment-credit-card-checked
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="credit-card" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+field: [credit_card_number] <input> label="Credit Card Number" value="1111-2222-3333-4444"
+field: [expiration_date] <input> label="Expiration Date" value="12/2030"
+field: [cvv] <input> label="CVV" value="123"
+field: [card_holder_name] <input> label="Card Holder Name" value="Test User"
+button: [finish] "Confirm"
+message: [null] "Payment was successful"
+message: [payment-success-message] "Payment was successful"
+other data-test: payment-success-message="Payment was successful"
+  switched to Cash on Delivery: button "Confirm" disabled = false
+  [net checkout   97 s] POST /invoices -> 201
+       request:  {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2vycqvfb5s3d70cqgafgn"}
+       response: {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_date":"2026-12-26T11:48:34.861524Z","invoice_number":"INV-2026000013","id":"01mas2wsdj0bz0bqsv9jwnx2zg","created_at":"2026-12-26T11:48:34.000000Z","subtotal":14.15,"total":14.15,"additional_discount_percentage":null,"
+  [net checkout   97 s] POST /invoices -> 201
+       request:  {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2vycqvfb5s3d70cqgafgn"}
+       response: {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_date":"2026-12-26T11:48:34.897162Z","invoice_number":"INV-2026000014","id":"01mas2wsepc7cfj1erx7fn4sck","created_at":"2026-12-26T11:48:34.000000Z","subtotal":14.15,"total":14.15,"additional_discount_percentage":null,"
+  [net checkout   97 s] DELETE /carts/01mas2vycqvfb5s3d70cqgafgn -> 204
+       response: 
+  [net checkout   97 s] DELETE /carts/01mas2vycqvfb5s3d70cqgafgn -> 404
+       response: {"message":"Cart doesnt exists"}
+  order placed: status 201 invoice INV-2026000013 ; page text: "LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more API Spector Open-source API testing, mocking and contract testing GitHub Source code, issues and c"
+
+## a7-order-confirmed
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+  after the order: badge visible = false ; storage = {}
+  [net checkout  100 s] GET /users/me -> 200
+  [net checkout  100 s] GET /users/me -> 200
+  [net checkout  101 s] GET /users/me -> 200
+  [net checkout  101 s] GET /users/me -> 200
+  /checkout after the order: lines = 0
+  [net checkout  104 s] GET /users/me -> 200
+  [net checkout  104 s] GET /invoices?page=1 -> 200
+       response: {"current_page":1,"data":[{"id":"01mas2wsepc7cfj1erx7fn4sck","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_number":"INV-2026000014","invoice_date":"2026-12-26 11:48:34","status":"AWAITING_FULFILLMENT","total":14.15,"subtotal":14.15,"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","additional_discount_percentage"
+  [net checkout  104 s] GET /users/me -> 200
+  invoice list rows: 4 ; first row: "INV-2026000014 Evangeline Lock 2026-12-26 11:48:34 $14.15 Details"
+  [net checkout  105 s] GET /invoices/01mas2wsdj0bz0bqsv9jwnx2zg -> 200
+       response: {"id":"01mas2wsdj0bz0bqsv9jwnx2zg","invoice_date":"2026-12-26 11:48:34","additional_discount_percentage":null,"additional_discount_amount":0,"eco_discount_percentage":0,"eco_discount_amount":0,"invoice_number":"INV-2026000013","billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","subtotal":14.15,"total":14.15,"status"
+  [net checkout  105 s] GET /invoices/INV-2026000013/download-pdf-status -> 400
+       response: {"status":"NOT_INITIATED"}
+  [net checkout  125 s] GET /invoices/INV-2026000013/download-pdf-status -> 200
+       response: {"status":"INITIATED"}
+  [net checkout  146 s] GET /invoices/INV-2026000013/download-pdf-status -> 200
+       response: {"status":"INITIATED"}
+  "Download PDF" on the new invoice: still disabled after 60 seconds
+
+## a7-invoice-detail-new-order
+url: https://practicesoftwaretesting.com/account/invoices/<id>
+title: Invoice: INV-2026000013 - Practice Software Testing - Toolshop - v5.0
+headings: H3: General Information | H3: Billing Address | H3: Payment Information | H3: Products
+field: [invoice-number] <input type=text> label="Invoice Number" value="INV-2026000013"
+field: [invoice-date] <input type=text> label="Invoice Date" value="2026-12-26 11:48:34"
+field: [total] <input type=text> label="Total" value="$ 14.15"
+field: [street] <input type=text> label="Street" value="Evangeline Lock"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="South Claudineton"
+field: [state] <input type=text> label="State" value="New Hampshire"
+field: [country] <input type=text> label="Country" value="BD"
+field: [payment-method] <input type=text> label="Payment Method" value="Cash on Delivery"
+button: [download-invoice] "Download PDF" (disabled)
+table: columns=["Quantity","Product","Price","Total"] rows=1 first="1 Combination Pliers $14.15 $14.15"
+
+==================== account
+  [net account  167 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net account  167 s] POST /users/login -> 200
+       request:  {"email":"<USER_EMAIL>","password":"<redacted>"}
+       response: 
+  [net account  167 s] GET /users/me -> 401
+       response: 
+  [net account  168 s] GET /users/me -> 200
+  [net account  168 s] GET /users/me -> 200
+  after login: url /account ; localStorage keys ["auth-token"]
+  [net account  169 s] GET /users/me -> 200
+  [net account  169 s] GET /users/me -> 200
+  [net account  170 s] GET /users/me -> 200
+  contact, message of 49 characters: messages ["Message must be minimal 50 characters"]
+  contact, message of 251 characters: messages []
+
+## a7-contact-251-characters
+url: https://practicesoftwaretesting.com/contact
+title: Contact Us - Practice Software Testing - Toolshop - v5.0
+headings: H3: Contact
+field: [subject] <select> label="Subject" value="webmaster" options=["Select a subject *","Customer service","Webmaster","Return","Payments","Warranty","Status of my order"]
+field: [message] <textarea> label="Message *" value="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+field: [attachment] <input type=file> label="Attachment"
+field: [contact-submit] <input type=submit> label="" value="Send"
+button: [contact-submit] "Send"
+  attachment hint on the page: Attachment Only files with the txt extension are allowed, and files must be 0kb.
+  contact, non-empty .txt attachment: messages ["File should be empty."]
+
+## a7-contact-attachment-not-empty
+url: https://practicesoftwaretesting.com/contact
+title: Contact Us - Practice Software Testing - Toolshop - v5.0
+headings: H3: Contact
+field: [subject] <select> label="Subject" value="webmaster" options=["Select a subject *","Customer service","Webmaster","Return","Payments","Warranty","Status of my order"]
+field: [message] <textarea> label="Message *" value="QA check: message with a non-empty text "
+field: [attachment] <input type=file> label="Attachment" value="C:\fakepath\note.txt"
+field: [contact-submit] <input type=submit> label="" value="Send"
+button: [contact-submit] "Send"
+message: [attachment-error] "File should be empty."
+other data-test: attachment-error="File should be empty."
+  contact, .pdf attachment: messages ["File should be empty."]
+  valid message length: 52 characters, with an empty .txt attachment
+  [net account  180 s] POST /messages -> 200
+       request:  {"name":"Soma Das","subject":"webmaster","message":"QA check: message of the project account, 50+ chars."}
+       response: {"name":"Soma Das","subject":"webmaster","message":"QA check: message of the project account, 50+ chars.","user_id":"01mas06p0b72yc5e4fagcd2ejt","status":"NEW","id":"01mas2zb36zswcwr6h5r6pg0tk","created_at":"2026-12-26 11:49:58"}
+  [net account  181 s] POST /messages/01mas2zb36zswcwr6h5r6pg0tk/attach-file -> 200
+       response: {"success":true}
+  contact, valid message: messages ["Thanks for your message! We will contact you shortly."] ; form still shown = false
+
+## a7-contact-sent
+url: https://practicesoftwaretesting.com/contact
+title: Contact Us - Practice Software Testing - Toolshop - v5.0
+headings: H3: Contact
+message: [null] "Thanks for your message! We will contact you shortly."
+  [net account  184 s] GET /users/me -> 200
+  [net account  184 s] GET /messages?page=1 -> 200
+       response: {"current_page":1,"data":[{"id":"01mas2zb36zswcwr6h5r6pg0tk","user_id":"01mas06p0b72yc5e4fagcd2ejt","name":"Soma Das","email":null,"subject":"webmaster","message":"QA check: message of the project account, 50+ chars.","status":"NEW","created_at":"2026-12-26 11:49:58"},{"id":"01mas2z8c5y0zea0wgn06ssfrc","user_id":"01mas06p0b72yc5e4fagcd2ejt","name":null,"email":null,"subject":"webmaster","message":"QA check: second me
+  [net account  184 s] GET /users/me -> 200
+  My messages: columns ["Subject","Message","Status","Date",""] ; rows 3 ; first row "webmaster QA check: message of the project account, 50+ char... NEW 2026-12-26 11:49:58 Details"
+
+## a7-account-messages
+url: https://practicesoftwaretesting.com/account/messages
+title: Messages - Practice Software Testing - Toolshop - v5.0
+headings: H1: Messages
+table: columns=["Subject","Message","Status","Date",""] rows=3 first="webmaster QA check: message of the project account, 50+ char... NEW 2026-12-26 11:49:58 Details"
+other data-test: page-title="Messages"
+  [net account  186 s] GET /messages/01mas2zb36zswcwr6h5r6pg0tk -> 200
+       response: {"id":"01mas2zb36zswcwr6h5r6pg0tk","user_id":"01mas06p0b72yc5e4fagcd2ejt","name":"Soma Das","email":null,"subject":"webmaster","message":"QA check: message of the project account, 50+ chars.","status":"NEW","created_at":"2026-12-26 11:49:58","user":{"id":"01mas06p0b72yc5e4fagcd2ejt","provider":null,"first_name":"Soma","last_name":"Das","phone":"01700000000","dob":"1998-05-14","email":"<USER_EMAIL>","totp_en
+
+## a7-account-message-detail
+url: https://practicesoftwaretesting.com/account/messages/<id>
+title: Message: 01mas2zb36zswcwr6h5r6pg0tk - Practice Software Testing - Toolshop - v5.0
+headings: H2: Replies
+field: [message] <textarea> label="Message"
+button: [reply-submit] "Reply"
+link: [back] "Back" -> /account/messages
+  message detail text: LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more API Spector Open-source API testing, mocking and contract testing GitHub Source code, issues and contributions
+  [net account  187 s] GET /users/me -> 200
+  [net account  188 s] GET /users/me -> 200
+  customer opens /admin/dashboard -> ends on /auth/login
+  [net account  190 s] GET /users/me -> 200
+  [net account  190 s] GET /users/me -> 200
+  customer opens /admin/users -> ends on /auth/login
+  [net account  192 s] GET /users/me -> 200
+  [net account  192 s] GET /users/me -> 200
+  customer opens /admin/orders -> ends on /auth/login
+  [net account  194 s] GET /users/me -> 200
+  [net account  194 s] GET /users/me -> 200
+  [net account  195 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net account  195 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net account  196 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  after Sign out: url /auth/login ; localStorage keys [] ; Sign in link visible = true
+  [net account  197 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net account  197 s] GET /users/refresh -> 500
+       response: { "message": "Server Error" }
+  [net account  197 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  /account after Sign out -> /auth/login
+
+==================== register
+  [net register  200 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net register  200 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  register, 17 years old -> url /auth/register ; messages ["Please enter a valid postal code for the selected country."]
+
+## a7-register-under-18
+url: https://practicesoftwaretesting.com/auth/register
+title: Register - Practice Software Testing - Toolshop - v5.0
+headings: H3: Customer registration
+field: [first-name] <input type=text> label="First name" value="Verify" required
+field: [last-name] <input type=text> label="Last name" value="Probeui" required
+field: [dob] <input type=text> label="Date of Birth *" value="2009-01-01" required
+field: [country] <select> label="Country" value="AL" required options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" value="1234AA" required
+field: [house_number] <input type=text> label="House number" value="1" required
+field: [street] <input type=text> label="Street" value="Test" required
+field: [city] <input type=text> label="City" value="Test" required
+field: [state] <input type=text> label="State" value="Test" required
+field: [phone] <input type=text> label="Phone" value="0123456789" required
+field: [email] <input type=text> label="Email address" value="qa-verify-ui-1798285618893@example.com" required
+field: [password] <input type=password> label="Password"
+button: [] "null"
+button: [register-submit] "Register"
+message: [postal_code-error] "Please enter a valid postal code for the selected country."
+other data-test: register-form="First name Last name Date of Birth * Country Your country * Albania Ål" ; postcode-lookup-hint="Choose your country and enter the postal code and house number. Street" ; postal_code-error="Please enter a valid postal code for the selected country."
+  register, password of 7 characters -> messages ["Please enter a valid postal code for the selected country.","Password must be minimal 6 characters long."]
+  country chosen: "Albania" ; address after the lookup: {"street":"Test","city":"Test","state":"Test"}
+  register, valid data -> url /auth/register ; messages ["Please enter a valid postal code for the selected country."] ; localStorage keys []
+
+## a7-after-registration
+url: https://practicesoftwaretesting.com/auth/register
+title: Register - Practice Software Testing - Toolshop - v5.0
+headings: H3: Customer registration
+field: [first-name] <input type=text> label="First name" value="Verify" required
+field: [last-name] <input type=text> label="Last name" value="Probeui" required
+field: [dob] <input type=text> label="Date of Birth *" value="1990-01-01" required
+field: [country] <select> label="Country" value="AL" required options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" value="1234AA" required
+field: [house_number] <input type=text> label="House number" value="1" required
+field: [street] <input type=text> label="Street" value="Test" required
+field: [city] <input type=text> label="City" value="Test" required
+field: [state] <input type=text> label="State" value="Test" required
+field: [phone] <input type=text> label="Phone" value="0123456789" required
+field: [email] <input type=text> label="Email address" value="qa-verify-ui-1798285618893@example.com" required
+field: [password] <input type=password> label="Password"
+button: [] "null"
+button: [register-submit] "Register"
+message: [postal_code-error] "Please enter a valid postal code for the selected country."
+other data-test: register-form="First name Last name Date of Birth * Country Your country * Albania Ål" ; postcode-lookup-hint="Choose your country and enter the postal code and house number. Street" ; postal_code-error="Please enter a valid postal code for the selected country."
+
+==================== seams
+  [net seam-cart  228 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net seam-cart  228 s] GET /carts/01mas30q6y9d6f815vjqsara4z -> 200
+       response: {"id":"01mas30q6y9d6f815vjqsara4z","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas30rdzn3cd9yk12fmk9py3","quantity":3,"discount_percentage":null,"cart_id":"01mas30q6y9d6f815vjqsara4z","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  [net seam-cart  229 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net seam-cart  229 s] GET /carts/01mas30q6y9d6f815vjqsara4z -> 200
+       response: {"id":"01mas30q6y9d6f815vjqsara4z","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas30rdzn3cd9yk12fmk9py3","quantity":3,"discount_percentage":null,"cart_id":"01mas30q6y9d6f815vjqsara4z","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  [net seam-cart  229 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net seam-cart  229 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  cart made through the API and placed in sessionStorage -> lines 1 ; title "Combination Pliers " ; quantity 3 ; badge "3"
+
+## a7-seam-cart-injected
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+field: [product-quantity] <input type=number> label="Quantity for Combination Pliers" value="3" min=1 max=99
+button: [continue-shopping] "Continue Shopping"
+button: [proceed-1] "Proceed to checkout"
+table: columns=["Item","Quantity","Price","Total",""] rows=1 first="Combination Pliers Quantity for Combination Pliers $14.15 $42.45"
+other data-test: product-title="Combination Pliers" ; product-price="$14.15" ; line-price="$42.45" ; cart-total="$42.45"
+  [net seam-stale-cart  232 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net seam-stale-cart  232 s] GET /carts/01mas30q6y9d6f815vjqsara4z -> 404
+       response: {"message":"Requested item not found"}
+  [net seam-stale-cart  232 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net seam-stale-cart  232 s] GET /carts/01mas30q6y9d6f815vjqsara4z -> 404
+       response: {"message":"Requested item not found"}
+  [net seam-stale-cart  233 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net seam-stale-cart  233 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  deleted cart id in sessionStorage -> lines 0 ; text "CART 1 SIGN IN 2 BILLING ADDRESS 3 PAYMENT 4" ; messages []
+
+## a7-seam-stale-cart
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+  [net seam-token  238 s] GET /users/me -> 200
+  [net seam-token  238 s] GET /users/me -> 200
+  token from an API login placed in localStorage -> /account ends on /account ; user menu visible = true
+
+## a7-seam-token-injected
+url: https://practicesoftwaretesting.com/account
+title: Overview - Practice Software Testing - Toolshop - v5.0
+headings: H1: My account
+link: [nav-favorites] "Favorites" -> /account/favorites
+link: [nav-profile] "Profile" -> /account/profile
+link: [nav-invoices] "Invoices" -> /account/invoices
+link: [nav-messages] "Messages" -> /account/messages
+other data-test: page-title="My account"
+
+==================== admin
+  [net admin  241 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net admin  241 s] POST /users/login -> 200
+       request:  {"email":"admin@practicesoftwaretesting.com","password":"<redacted>"}
+       response: 
+  [net admin  241 s] GET /users/me -> 401
+       response: 
+  [net admin  242 s] GET /users/me -> 200
+  [net admin  242 s] GET /reports/total-sales-of-years?years=5 -> 200
+  [net admin  242 s] GET /invoices?page=1&in=status,AWAITING_FULFILLMENT -> 200
+       response: {"current_page":1,"data":[{"id":"01mas2zn4wpxj1tvyy5cn3b97d","user_id":null,"invoice_number":"INV-2026000018","invoice_date":"2026-12-26 11:50:08","status":"AWAITING_FULFILLMENT","total":14.15,"subtotal":14.15,"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","additional_discount_percentage":null,"additional_discou
+  [net admin  242 s] GET /users/me -> 200
+  [net admin  243 s] GET /users/me -> 200
+  [net admin  243 s] POST /brands -> 201
+       request:  {"id":"","name":"QA Verify UI Brand 1798285618893","slug":"qa-verify-ui-brand-1798285618893"}
+       response: {"name":"QA Verify UI Brand 1798285618893","slug":"qa-verify-ui-brand-1798285618893","id":"01mas318pjgc2ap9y8ds5qa03y"}
+  [net admin  243 s] GET /users/me -> 200
+  brand add -> url /admin/brands/add ; messages ["Brand saved!"]
+
+## a7-admin-brand-saved
+url: https://practicesoftwaretesting.com/admin/brands/add
+title: Add Brand - Practice Software Testing - Toolshop - v5.0
+headings: H2: Add Brand
+field: [name] <input type=text> label="Name"
+field: [slug] <input type=text> label="Slug"
+button: [brand-submit] "Save"
+link: [back] "Back" -> /admin/brands
+message: [brand-saved] "Brand saved!"
+other data-test: brand-form="Add Brand Name Slug SaveBack Brand saved!" ; page-title="Add Brand" ; brand-saved="Brand saved!"
+  [net admin  246 s] POST /brands -> 422
+       request:  {"id":"","name":"","slug":""}
+       response: {"name":["The name field is required."],"slug":["The slug field is required."]}
+  brand add, same slug again -> messages []
+  [net admin  249 s] GET /users/me -> 200
+  [net admin  249 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"},{"id":"01mas318pjgc2ap9y8ds5qa03y","name":"QA Verify UI Brand 1798285618893","slug":"qa-verify-ui-brand-1798285618893"}]
+  [net admin  249 s] GET /users/me -> 200
+  [net admin  250 s] QUERY /brands/search -> 200
+       request:  {"q":"QA Verify UI Brand 1798285618893"}
+       response: [{"id":"01mas318pjgc2ap9y8ds5qa03y","name":"QA Verify UI Brand 1798285618893","slug":"qa-verify-ui-brand-1798285618893"}]
+  brand search "QA Verify UI Brand 1798285618893" -> rows 1
+  [net admin  252 s] GET /brands/01mas318pjgc2ap9y8ds5qa03y -> 200
+       response: {"id":"01mas318pjgc2ap9y8ds5qa03y","name":"QA Verify UI Brand 1798285618893","slug":"qa-verify-ui-brand-1798285618893"}
+  [net admin  253 s] PUT /brands/01mas318pjgc2ap9y8ds5qa03y -> 200
+       request:  {"id":"01mas318pjgc2ap9y8ds5qa03y","name":"QA Verify UI Brand 1798285618893 edited","slug":"qa-verify-ui-brand-1798285618893"}
+       response: {"success":true}
+  brand edit -> messages ["Brand saved!"]
+
+## a7-admin-brand-edited
+url: https://practicesoftwaretesting.com/admin/brands/edit/<id>
+title: Edit Brand - Practice Software Testing - Toolshop - v5.0
+headings: H2: Edit Brand
+field: [id] <input type=text> label="Id" value="01mas318pjgc2ap9y8ds5qa03y"
+field: [name] <input type=text> label="Name" value="QA Verify UI Brand 1798285618893 edited"
+field: [slug] <input type=text> label="Slug" value="qa-verify-ui-brand-1798285618893"
+button: [brand-submit] "Save"
+link: [back] "Back" -> /admin/brands
+message: [brand-saved] "Brand saved!"
+other data-test: brand-form="Edit Brand Id Name Slug SaveBack Brand saved!" ; page-title="Edit Brand" ; brand-saved="Brand saved!"
+  [net admin  256 s] GET /users/me -> 200
+  [net admin  256 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"},{"id":"01mas318pjgc2ap9y8ds5qa03y","name":"QA Verify UI Brand 1798285618893 edited","slug":"qa-verify-ui-brand-1798285618893"}]
+  [net admin  256 s] GET /users/me -> 200
+  brand row after the edit: "<id> QA Verify UI Brand 1798285618893 edited qa-verify-ui-brand-1798285618893 EditDelete"
+  [net admin  257 s] DELETE /brands/01mas318pjgc2ap9y8ds5qa03y -> 204
+       response: 
+  [net admin  257 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  brand delete -> messages ["Brand deleted."] ; row still listed = false
+
+## a7-admin-brand-deleted
+url: https://practicesoftwaretesting.com/admin/brands
+title: Brands List - Practice Software Testing - Toolshop - v5.0
+headings: H1: Brands
+field: [brand-search-query] <input type=text> label="Search brands"
+button: [brand-search-submit] "Search"
+button: [brand-search-reset] "Reset"
+button: [brand-<id>-delete] "Delete" (x2)
+link: [brand-add] "Add Brand" -> /admin/brands/add
+link: [brand-<id>-edit] "Edit" -> /admin/brands/edit/<id> (x2)
+message: [null] "Brand deleted."
+table: columns=["Id","Name","Slug",""] rows=2 first="01MAS04BC7Z56PZ2E6A3PP4NQ0 ForgeFlex Tools forgeflex-tools EditDelete"
+other data-test: page-title="Brands" ; brand-search-form="Add Brand Search Reset"
+  (not executed: deleting a demo brand that has products. It would change shared data.)
+  [net admin  261 s] GET /users/me -> 200
+  [net admin  261 s] GET /invoices?page=1 -> 200
+       response: {"current_page":1,"data":[{"id":"01mas2zn4wpxj1tvyy5cn3b97d","user_id":null,"invoice_number":"INV-2026000018","invoice_date":"2026-12-26 11:50:08","status":"AWAITING_SHIPMENT","total":14.15,"subtotal":14.15,"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","additional_discount_percentage":null,"additional_discount_
+  [net admin  261 s] GET /users/me -> 200
+  [net admin  262 s] QUERY /invoices/search -> 200
+       request:  {"page":"0","q":"INV-2026000013"}
+       response: {"current_page":1,"data":[{"id":"01mas2wsdj0bz0bqsv9jwnx2zg","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_number":"INV-2026000013","invoice_date":"2026-12-26 11:48:34","status":"AWAITING_SHIPMENT","total":14.15,"subtotal":14.15,"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","additional_discount_percentage":nu
+  order search "INV-2026000013" -> rows 1 ; row "INV-2026000013 Evangeline Lock 2026-12-26 11:48:34 AWAITING_SHIPMENT $14.15 Edit"
+  [net admin  264 s] GET /invoices/01mas2wsdj0bz0bqsv9jwnx2zg -> 200
+       response: {"id":"01mas2wsdj0bz0bqsv9jwnx2zg","invoice_date":"2026-12-26 11:48:34","additional_discount_percentage":null,"additional_discount_amount":0,"eco_discount_percentage":0,"eco_discount_amount":0,"invoice_number":"INV-2026000013","billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","subtotal":14.15,"total":14.15,"status"
+  order status before: AWAITING_SHIPMENT
+  [net admin  266 s] PUT /invoices/01mas2wsdj0bz0bqsv9jwnx2zg/status -> 200
+       request:  {"status":"SHIPPED","status_message":null}
+       response: {"success":true}
+  order status set to SHIPPED -> messages ["Status updated!"]
+
+## a7-admin-order-status-updated
+url: https://practicesoftwaretesting.com/admin/orders/edit/<id>
+title: Edit Order - Practice Software Testing - Toolshop - v5.0
+headings: H3: General Information | H3: Billing Address | H3: Payment Information | H3: Products
+field: [invoice-number] <input type=text> label="Invoice number" value="INV-2026000013"
+field: [invoice-date] <input type=text> label="Invoice Number" value="2026-12-26 11:48:34"
+field: [invoice-total] <input type=text> label="Total" value="$ 14.15"
+field: [order-status] <select> label="Status" value="SHIPPED" options=["AWAITING_FULFILLMENT","ON_HOLD","AWAITING_SHIPMENT","SHIPPED","COMPLETED"]
+field: [street] <input type=text> label="Street" value="Evangeline Lock"
+field: [postal_code] <input type=text> label="Postal code" value="1207"
+field: [city] <input type=text> label="City" value="South Claudineton"
+field: [state] <input type=text> label="State" value="New Hampshire"
+field: [country] <input type=text> label="Country" value="BD"
+field: [payment-method] <input type=text> label="Payment Method" value="Cash on Delivery"
+button: [update-status-submit] "Update status"
+link: [back] "Back" -> /admin/orders
+message: [null] "Status updated!"
+table: columns=["Quantity","Product","Price","Total"] rows=1 first="1 Combination Pliers $14.15 $14.15"
+  [net admin  270 s] GET /users/me -> 200
+  [net admin  270 s] GET /invoices/01mas2wsdj0bz0bqsv9jwnx2zg -> 200
+       response: {"id":"01mas2wsdj0bz0bqsv9jwnx2zg","invoice_date":"2026-12-26 11:48:34","additional_discount_percentage":null,"additional_discount_amount":0,"eco_discount_percentage":0,"eco_discount_amount":0,"invoice_number":"INV-2026000013","billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","subtotal":14.15,"total":14.15,"status"
+  [net admin  270 s] GET /users/me -> 200
+  order status after a reload: SHIPPED
+
+==================== token-expiry
+  [net expiry  273 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net expiry  273 s] POST /users/login -> 200
+       request:  {"email":"<USER_EMAIL>","password":"<redacted>"}
+       response: 
+  [net expiry  273 s] GET /users/me -> 401
+       response: 
+  [net expiry  274 s] GET /users/me -> 200
+  [net expiry  274 s] GET /users/me -> 200
+  [net expiry  275 s] GET /users/me -> 200
+  [net expiry  275 s] GET /categories/tree -> 200
+  [net expiry  275 s] QUERY /products -> 200
+  [net expiry  275 s] GET /product-specs/names -> 200
+  [net expiry  275 s] GET /brands -> 200
+       response: [{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ0","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MAS04BC7Z56PZ2E6A3PP4NQ1","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+  [net expiry  275 s] GET /users/me -> 200
+  [net expiry  276 s] GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC -> 200
+  [net expiry  276 s] GET /products/01MAS04BQC4XSCRW5ZF7W2VGVC/related -> 200
+  [net expiry  277 s] POST /carts -> 201
+       request:  {}
+       response: {"id":"01mas329fe1p9xc1bm98t0hv23"}
+  [net expiry  277 s] POST /carts/01mas329fe1p9xc1bm98t0hv23 -> 200
+       request:  {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+       response: {"result":"item added or updated"}
+  [net expiry  278 s] GET /users/me -> 200
+  [net expiry  278 s] GET /carts/01mas329fe1p9xc1bm98t0hv23 -> 200
+       response: {"id":"01mas329fe1p9xc1bm98t0hv23","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas329v2f8g532fse6p6prrs","quantity":1,"discount_percentage":null,"cart_id":"01mas329fe1p9xc1bm98t0hv23","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  [net expiry  278 s] GET /users/me -> 200
+  [net expiry  278 s] GET /carts/01mas329fe1p9xc1bm98t0hv23 -> 200
+       response: {"id":"01mas329fe1p9xc1bm98t0hv23","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas329v2f8g532fse6p6prrs","quantity":1,"discount_percentage":null,"cart_id":"01mas329fe1p9xc1bm98t0hv23","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cu
+  [net expiry  278 s] GET /users/me -> 200
+   278 s: logged in, 1 item in the cart, page left idle on /checkout for 320 seconds (network calls made while idle are logged above)
+  [net expiry  278 s] GET /users/me -> 200
+   598 s: idle period over; continuing the checkout
+  step 2 text: "LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more API Spector Open-source API testing, mocking and contract testing GitHub Source code, issues and c"
+
+## a7-expiry-step-2
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+button: [proceed-2] "Proceed to checkout"
+  [net expiry  602 s] POST /payment/check -> 200
+       request:  {"payment_method":"cash-on-delivery","payment_details":{}}
+       response: {"message":"Payment was successful"}
+  [net expiry  602 s] GET /postcode-lookup?country=BD&postcode=1207&house_number=Test%201 -> 200
+       response: {"street":"Evangeline Lock","house_number":"Test 1","city":"South Claudineton","state":"New Hampshire","country":"BD","postcode":"1207"}
+  [net expiry  603 s] POST /invoices -> 401
+       request:  {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas329fe1p9xc1bm98t0hv23"}
+       response: {"message":"Unauthorized"}
+  after Confirm: url /checkout ; messages ["Payment was successful"] ; text "LEARN & EXPLORE Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more API Spector Open-source API testing, mocking and contract testing GitHub Source code, issues and contributions"
+
+## a7-expiry-after-confirm
+url: https://practicesoftwaretesting.com/checkout
+title: Checkout - Practice Software Testing - Toolshop - v5.0
+headings: H3: Payment
+field: [payment-method] <select> label="Payment Method" value="cash-on-delivery" options=["Choose your payment method","Bank Transfer","Cash on Delivery","Credit Card","Buy Now Pay Later","Gift Card"]
+button: [finish] "Confirm"
+message: [null] "Payment was successful"
+message: [payment-success-message] "Payment was successful"
+other data-test: payment-success-message="Payment was successful"
+  cart afterwards: {"cart_quantity":"1","cart_id":"01mas329fe1p9xc1bm98t0hv23"} ; localStorage keys ["auth-token"]
+  [net expiry  608 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net expiry  608 s] GET /users/refresh -> 200
+       response: {"access_token":"<redacted-token>","token_type":"bearer","expires_in":300}
+  [net expiry  608 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net expiry  608 s] GET /users/me -> 401
+       response: {"message":"Unauthorized"}
+  [net expiry  608 s] GET /invoices?page=1 -> 200
+       response: {"current_page":1,"data":[{"id":"01mas3b5zj6791ehhfbpj6cx0s","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_number":"INV-2026000022","invoice_date":"2026-12-26 11:56:26","status":"AWAITING_FULFILLMENT","total":14.15,"subtotal":14.15,"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","additional_discount_percentage"
+  /account/invoices afterwards -> /account/invoices ; rows 11
+
+# End of run

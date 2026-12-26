@@ -1,0 +1,139 @@
+# A7 verification in the browser, follow-up
+Target: https://practicesoftwaretesting.com
+Date: 2026-12-26T11:53:50.167Z
+
+==================== pagination (Q6)
+  first load: total=46 per_page=9 last_page=6 ; products on the page: 9
+  click on the last page number -> request {"page":"6","between":"price,1,100","is_rental":"false"} ; answer current_page=6 rows=1
+  page shows 1 products: QA Test Hammer Retry
+  pager: « 1 2 3 4 5 6(active) »(disabled)
+
+## a7-pagination-last-page
+url: https://practicesoftwaretesting.com/
+title: Practice Software Testing - Toolshop - v5.0
+headings: H1: Practice Software Testing - Toolshop | H4: Sort | H4: Price Range | H4: Search | H4: Filters | H4: By category: | H4: By brand: | H4: Sustainability: | H5: QA Test Hammer Retry
+field: [sort] <select> label="sort" options=["","Name (A - Z)","Name (Z - A)","Price (High - Low)","Price (Low - High)","CO₂ Rating (A - E)","CO₂ Rating (E - A)"]
+field: [search-query] <input type=text> label="Search"
+field: [category-<id>] <input type=checkbox> label="Hand Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8K"
+field: [category-<id>] <input type=checkbox> label="Hammer" value="01MAS04BPM0QDZ12A263D1Y9FP"
+field: [category-<id>] <input type=checkbox> label="Hand Saw" value="01MAS04BPM0QDZ12A263D1Y9FQ"
+field: [category-<id>] <input type=checkbox> label="Wrench" value="01MAS04BPM0QDZ12A263D1Y9FR"
+field: [category-<id>] <input type=checkbox> label="Screwdriver" value="01MAS04BPM0QDZ12A263D1Y9FS"
+field: [category-<id>] <input type=checkbox> label="Pliers" value="01MAS04BPM0QDZ12A263D1Y9FT"
+field: [category-<id>] <input type=checkbox> label="Chisels" value="01MAS04BPM0QDZ12A263D1Y9FV"
+field: [category-<id>] <input type=checkbox> label="Measures" value="01MAS04BPM0QDZ12A263D1Y9FW"
+field: [category-<id>] <input type=checkbox> label="Power Tools" value="01MAS04BPDQ55WZCR5Z9JDBY8M"
+field: [category-<id>] <input type=checkbox> label="Grinder" value="01MAS04BPM0QDZ12A263D1Y9FX"
+field: [category-<id>] <input type=checkbox> label="Sander" value="01MAS04BPM0QDZ12A263D1Y9FY"
+field: [category-<id>] <input type=checkbox> label="Saw" value="01MAS04BPM0QDZ12A263D1Y9FZ"
+field: [category-<id>] <input type=checkbox> label="Drill" value="01MAS04BPM0QDZ12A263D1Y9G0"
+field: [category-<id>] <input type=checkbox> label="Other" value="01MAS04BPDQ55WZCR5Z9JDBY8N"
+field: [category-<id>] <input type=checkbox> label="Tool Belts" value="01MAS04BPM0QDZ12A263D1Y9G1"
+field: [category-<id>] <input type=checkbox> label="Storage Solutions" value="01MAS04BPM0QDZ12A263D1Y9G2"
+field: [category-<id>] <input type=checkbox> label="Workbench" value="01MAS04BPM0QDZ12A263D1Y9G3"
+field: [category-<id>] <input type=checkbox> label="Safety Gear" value="01MAS04BPM0QDZ12A263D1Y9G4"
+field: [category-<id>] <input type=checkbox> label="Fasteners" value="01MAS04BPM0QDZ12A263D1Y9G5"
+field: [brand-<id>] <input type=checkbox> label="ForgeFlex Tools" value="01MAS04BC7Z56PZ2E6A3PP4NQ0"
+field: [brand-<id>] <input type=checkbox> label="MightyCraft Hardware" value="01MAS04BC7Z56PZ2E6A3PP4NQ1"
+field: [eco-friendly-filter] <input type=checkbox> label="Show only eco-friendly products" value="on"
+button: [search-reset] "X"
+button: [search-submit] "Search"
+button: [compare-btn] "Compare"
+button: [pagination-prev] "«"
+button: [] "1"
+button: [] "2"
+button: [] "3"
+button: [] "4"
+button: [] "5"
+button: [] "6"
+button: [pagination-next] "»"
+link: [product-<id>] "QA Test Hammer Retry Out of stock $25.50" -> /product/<id>
+message: [course-promo] "Enjoyed testing this app? Level up with hands-on software testing courses.Explore courses"
+other data-test: filters ; ="QA Test Hammer Retry Out of stock $25.50" ; product-name="QA Test Hammer Retry" ; out-of-stock="Out of stock" ; product-price="$25.50"
+
+==================== quantity field on the product page (Q8)
+  start value "1" ; Decrease disabled = false
+  after Decrease at 1: "1"
+  value set to "100" -> field shows "99"
+  value set to "0" -> field shows "1"
+  value set to "-1" -> field shows "1"
+  value set to "1.5" -> field shows "1"
+  value set to "99" -> field shows "99"
+  after Increase at 99: "99" ; Increase disabled = false
+  [net] POST /carts -> 201
+       request:  {}
+       response: {"id":"01mas36p237pqzt3zpsp94trwe"}
+  [net] POST /carts/01mas36p237pqzt3zpsp94trwe -> 200
+       request:  {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+       response: {"result":"item added or updated"}
+  Add to cart with 0 in the field -> messages ["Product added to shopping cart.","You can order at most 99 of this product.","You can order at most 99 of this product."] ; badge "1"
+
+==================== registration through the form (Q1, FR-AUTH-05 in the UI)
+  country options (first 6): ["=Your country *","AL=Albania","AX=Åland Islands","DZ=Algeria","AS=American Samoa","AD=Andorra"]
+  [net] GET /postcode-lookup?country=BD&postcode=1207&house_number=1 -> 200
+       response: {"street":"Evangeline Lock","house_number":"1","city":"South Claudineton","state":"New Hampshire","country":"BD","postcode":"1207"}
+  [net] GET /postcode-lookup?country=BD&postcode=1207&house_number=1 -> 200
+       response: {"street":"Evangeline Lock","house_number":"1","city":"South Claudineton","state":"New Hampshire","country":"BD","postcode":"1207"}
+  address after the lookup: {"street":"Evangeline Lock","city":"South Claudineton","state":"New Hampshire"}
+  [net] POST /users/register -> 422
+       request:  {"first_name":"Verify","last_name":"Probeui","dob":"2009-01-01","phone":"0123456789","email":"qa-verify-ui-1798286029966@example.com","password":"<redacted>","address":{"street":"Evangeline Lock","city":"South Claudineton","state":"New Hampshire","country":"BD","postal_code":"1207"}}
+       response: {"dob":["Customer must be 18 years old."]}
+  17 years old -> url /auth/register ; messages ["Customer must be 18 years old."]
+
+## a7-register-under-18
+url: https://practicesoftwaretesting.com/auth/register
+title: Register - Practice Software Testing - Toolshop - v5.0
+headings: H3: Customer registration
+field: [first-name] <input type=text> label="First name" value="Verify" required
+field: [last-name] <input type=text> label="Last name" value="Probeui" required
+field: [dob] <input type=text> label="Date of Birth *" value="2009-01-01" required
+field: [country] <select> label="Country" value="BD" required options=["Your country *","Albania","Åland Islands","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda"]
+field: [postal_code] <input type=text> label="Postal code" value="1207" required
+field: [house_number] <input type=text> label="House number" value="1" required
+field: [street] <input type=text> label="Street" value="Evangeline Lock" required
+field: [city] <input type=text> label="City" value="South Claudineton" required
+field: [state] <input type=text> label="State" value="New Hampshire" required
+field: [phone] <input type=text> label="Phone" value="0123456789" required
+field: [email] <input type=text> label="Email address" value="qa-verify-ui-1798286029966@example.com" required
+field: [password] <input type=password> label="Password"
+button: [] "null"
+button: [register-submit] "Register"
+message: [register-error] "Customer must be 18 years old."
+message: [null] "Customer must be 18 years old."
+other data-test: register-form="First name Last name Date of Birth * Country Your country * Albania Ål" ; postcode-lookup-hint="Choose your country and enter the postal code and house number. Street" ; register-error="Customer must be 18 years old."
+  email "not-an-email" -> messages ["Email format is invalid","Customer must be 18 years old."]
+  [net] POST /users/register -> 201
+       request:  {"first_name":"Verify","last_name":"Probeui","dob":"1990-01-01","phone":"0123456789","email":"qa-verify-ui-1798286029966@example.com","password":"<redacted>","address":{"street":"Evangeline Lock","city":"South Claudineton","state":"New Hampshire","country":"BD","postal_code":"1207"}}
+       response: 
+  valid data -> url /auth/login ; messages [] ; localStorage keys []
+
+## a7-after-registration
+url: https://practicesoftwaretesting.com/auth/login
+title: Login - Practice Software Testing - Toolshop - v5.0
+headings: H3: Login
+field: [email] <input type=email> label="Email address *" required
+field: [password] <input type=password> label="Password *"
+field: [login-submit] <input type=submit> label="Login" value="Login"
+button: [] "Sign in with Google"
+button: [] "null"
+button: [login-submit] "Login"
+link: [register-link] "Register your account" -> /auth/register
+link: [forgot-password-link] "Forgot your Password?" -> /auth/forgot-password
+other data-test: login-form="Email address * Password *"
+  [net] POST /users/login -> 200
+       request:  {"email":"qa-verify-ui-1798286029966@example.com","password":"<redacted>"}
+       response: 
+  login with the new account -> url /account
+  cleanup: delete the throwaway user -> 204
+
+==================== my invoices: status and PDF state (Q17)
+  checked at 2026-12-26T11:54:17.758Z
+  INV-2026000017 created 2026-12-26 11:49:34 status AWAITING_SHIPMENT (undefined) total 28.3 | PDF status call -> 200 {"status":"COMPLETED"}
+  INV-2026000016 created 2026-12-26 11:49:33 status AWAITING_SHIPMENT (undefined) total 28.3 | PDF status call -> 200 {"status":"COMPLETED"}
+  INV-2026000015 created 2026-12-26 11:49:32 status AWAITING_SHIPMENT (undefined) total 28.3 | PDF status call -> 200 {"status":"COMPLETED"}
+  INV-2026000014 created 2026-12-26 11:48:34 status AWAITING_SHIPMENT (undefined) total 14.15 | PDF status call -> 200 {"status":"COMPLETED"}
+  INV-2026000013 created 2026-12-26 11:48:34 status SHIPPED (undefined) total 14.15 | PDF status call -> 200 {"status":"COMPLETED"}
+  INV-2026000012 created 2026-12-26 11:43:39 status AWAITING_SHIPMENT (undefined) total 28.3 | PDF status call -> 200 {"status":"COMPLETED"}
+  INV-2026000009 created 2026-12-26 11:14:21 status COMPLETED (undefined) total 14.15 | PDF status call -> 200 {"status":"COMPLETED"}
+
+# End of run

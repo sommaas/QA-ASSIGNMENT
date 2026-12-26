@@ -1,0 +1,201 @@
+# A7 verification through the API, second run (follow-up questions)
+Target: https://api.practicesoftwaretesting.com
+Date: 2026-12-26T11:48:57.437Z
+
+=== F1 / FR-AUTH-05 — where exactly are the age limits?
+  18 years and 1 day (dob 2008-12-25) -> 201 accepted
+  18 years and 2 days (dob 2008-12-24) -> 201 accepted
+  77 years (dob 1949-12-26) -> 201 accepted
+  79 years (dob 1947-12-26) -> 201 accepted
+  80 years (dob 1946-12-26) -> 201 accepted
+  85 years (dob 1941-12-26) -> 201 accepted
+  90 years (dob 1936-12-26) -> 201 accepted
+  95 years (dob 1931-12-26) -> 422 {"dob":["Customer must be younger than 75 years old."]}
+
+=== F2 / FR-AUTH-11 — does a successful login reset the failed-login counter?
+  wrong 1 -> 401 ; failed_login_attempts=1
+  wrong 2 -> 401 ; failed_login_attempts=2
+  correct -> 200 ; failed_login_attempts=0
+  wrong 3 -> 401 ; failed_login_attempts=1
+  wrong 4 -> 401 ; failed_login_attempts=2
+  correct -> 200 ; failed_login_attempts=0
+  admin sets failed_login_attempts=0 on a locked throwaway user: PATCH /users/01mas2xssj3pygbw4th19dabhq body={"failed_login_attempts":0}
+     -> 200 {"success":true}
+  wrong 5 -> 401 ; failed_login_attempts=1
+  wrong 6 -> 401 ; failed_login_attempts=2
+  wrong 7 -> 401 ; failed_login_attempts=3
+  wrong 8 -> 423 ; failed_login_attempts=3
+  admin sets failed_login_attempts=0: PATCH /users/01mas2xssj3pygbw4th19dabhq body={"failed_login_attempts":0}
+     -> 200 {"success":true}
+  RESULT: after the admin reset the correct password -> 200
+
+=== F3 / API-13 / FR-CHK-03 / D12 — which billing address does POST /invoices accept?
+  postcode lookup BD / 1207 / 1: GET /postcode-lookup?country=BD&postcode=1207&house_number=1
+     -> 200 {"street":"Evangeline Lock","house_number":"1","city":"South Claudineton","state":"New Hampshire","country":"BD","postcode":"1207"}
+  RESULT: two lookups with the same input give the same answer: true
+  postcode lookup NL / 1234AA / 1: GET /postcode-lookup?country=NL&postcode=1234AA&house_number=1
+     -> 200 {"street":"de Bruijnsingel","house_number":"1","city":"Idaerd","state":"Limburg","country":"NL","postcode":"1234AA"}
+  postcode lookup without country: GET /postcode-lookup?postcode=1207
+     -> 422 {"message":"The country field is required.","errors":{"country":["The country field is required."]}}
+  postcode lookup, unknown country ZZ: GET /postcode-lookup?country=ZZ&postcode=1207&house_number=1
+     -> 200 {"street":"Grimes Place","house_number":"1","city":"South Fredrick","state":"Alaska","country":"ZZ","postcode":"1207"}
+  real address: Test Street 1, Dhaka, Dhaka, BD, 1207: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2ydthc14kpmmefr5zzgsr"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  real address with the country written "Bangladesh": POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"Bangladesh","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2ydthc14kpmmefr5zzgsr"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  Amsterdam, Noord-Holland, NL, 1012AB: POST /invoices body={"billing_street":"Damrak 1","billing_city":"Amsterdam","billing_state":"Noord-Holland","billing_country":"NL","billing_postal_code":"1012AB","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2ydthc14kpmmefr5zzgsr"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  New York, New York, US, 10001: POST /invoices body={"billing_street":"5th Avenue 1","billing_city":"New York","billing_state":"New York","billing_country":"US","billing_postal_code":"10001","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2ydthc14kpmmefr5zzgsr"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  lookup city and state, own street: POST /invoices body={"billing_street":"Test Street 1","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2ydthc14kpmmefr5zzgsr"}
+     -> 201 {"billing_street":"Test Street 1","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_date":"2026-12-26T11:49:32.411769Z","invoice_number":"INV-2026000015","id":"01mas2yhm2bn98h5n422zxpnhj","created_at":"2026-12-26T11:49:32.0
+  the exact lookup answer: POST /invoices body={"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2ydthc14kpmmefr5zzgsr"}
+     -> 201 {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_date":"2026-12-26T11:49:33.102111Z","invoice_number":"INV-2026000016","id":"01mas2yj9kcxh3eznf8a5hspfc","created_at":"2026-12-26T11:49:33
+  RESULT: status 201, invoice INV-2026000016, subtotal 28.3, total 28.3, expected 28.30
+  RESULT: cart after the order: status 200, items 1
+  the same cart ordered a second time: POST /invoices body={"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2ydthc14kpmmefr5zzgsr"}
+     -> 201 {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_date":"2026-12-26T11:49:34.387385Z","invoice_number":"INV-2026000017","id":"01mas2ykhsvr99edt2fzttfgp8","created_at":"2026-12-26T11:49:34
+  RESULT: second order with the same cart -> 201 invoice INV-2026000017
+
+=== F4 / API-14 / API-22 / NFR-06 — invoice isolation and order status changes
+  my invoice: status="AWAITING_FULFILLMENT" lines=1 payment={"payment_method":"cash-on-delivery","payment_details":[]}
+  keys: id, invoice_date, additional_discount_percentage, additional_discount_amount, eco_discount_percentage, eco_discount_amount, invoice_number, billing_street, billing_city, billing_state, billing_country, billing_postal_code, subtotal, total, status, status_message, created_at, user_id, invoicelines, payment
+  second customer reads my invoice by id: GET /invoices/01mas2yj9kcxh3eznf8a5hspfc
+     -> 404 {"message":"Requested item not found"}
+  guest reads my invoice by id: GET /invoices/01mas2yj9kcxh3eznf8a5hspfc
+     -> 401 {"message":"Unauthorized"}
+  PDF status of my invoice, my token (Q17): GET /invoices/INV-2026000016/download-pdf-status
+     -> 400 {"status":"NOT_INITIATED"}
+  PDF status of my invoice, second customer: GET /invoices/INV-2026000016/download-pdf-status
+     -> 400 {"status":"NOT_INITIATED"}
+  second customer sets my invoice to ON_HOLD: PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"ON_HOLD","status_message":"isolation check"}
+     -> 200 {"success":true}
+  RESULT: status after the second customer's call: "ON_HOLD"
+  guest sets my invoice to AWAITING_SHIPMENT: PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"AWAITING_SHIPMENT","status_message":"isolation check"}
+     -> 401 {"message":"Unauthorized"}
+  I set my own invoice to COMPLETED (customer token): PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"COMPLETED","status_message":"isolation check"}
+     -> 200 {"success":true}
+  RESULT: status after my own call: "COMPLETED"
+  admin sets a status outside the list (LOST): PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"LOST"}
+     -> 422 {"message":"The selected status is invalid.","errors":{"status":["The selected status is invalid."]}}
+  admin sets ON_HOLD with a 4-character message: PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"ON_HOLD","status_message":"abcd"}
+     -> 422 {"message":"The status message field must be between 5 and 50 characters.","errors":{"status_message":["The status message field must be between 5 and 50 characters."]}}
+  admin sets ON_HOLD with a 51-character message: PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"ON_HOLD","status_message":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+     -> 422 {"message":"The status message field must be between 5 and 50 characters.","errors":{"status_message":["The status message field must be between 5 and 50 characters."]}}
+  admin sets SHIPPED with a valid message: PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"SHIPPED","status_message":"checked by QA"}
+     -> 200 {"success":true}
+  RESULT: status after the admin call: "SHIPPED", status_message "checked by QA"
+  admin moves it back from SHIPPED to AWAITING_FULFILLMENT: PUT /invoices/01mas2yj9kcxh3eznf8a5hspfc/status body={"status":"AWAITING_FULFILLMENT","status_message":"checked by QA"}
+     -> 200 {"success":true}
+  second customer patches my invoice (PATCH /invoices/{id}): PATCH /invoices/01mas2yj9kcxh3eznf8a5hspfc body={"billing_city":"Changed"}
+     -> 404 {"message":"Requested item not found"}
+  RESULT: my invoice afterwards: status "AWAITING_FULFILLMENT", billing_city "South Claudineton"
+  second customer searches invoices for "INV" -> 200 total=0 ; rows that belong to someone else: 0
+
+=== F5 / API-15 — another customer updates a user record with a valid body
+  second customer updates the victim record: PUT /users/01mas2z33qsb3e3fv1pxmpqqz8 body={"first_name":"Changed","last_name":"ByOther","email":"qa-verify-1798285737437-vic2@example.com","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 403 {"error":"You can only update your own data."}
+  second customer patches the victim record: PATCH /users/01mas2z33qsb3e3fv1pxmpqqz8 body={"first_name":"Patched"}
+     -> 403 {"error":"You can only update your own data."}
+  second customer patches enabled=false on the victim: PATCH /users/01mas2z33qsb3e3fv1pxmpqqz8 body={"enabled":false}
+     -> 403 {"error":"You can only update your own data."}
+  second customer patches its own role to admin: PATCH /users/01mas2yn46v1w9kt6yzttc879b body={"role":"admin"}
+     -> 200 {"success":true}
+  RESULT: victim afterwards: first_name "Verify", enabled true (expected "Verify", true)
+  RESULT: second customer afterwards: role "undefined" ; GET /users with its token -> 403 (expected 403)
+
+=== F6 / API-17 / API-22 — another customer changes or answers my message
+  I send a message: POST /messages body={"subject":"webmaster","message":"QA check: second message of the project account. Safe to ignore."}
+     -> 200 {"subject":"webmaster","message":"QA check: second message of the project account. Safe to ignore.","user_id":"01mas06p0b72yc5e4fagcd2ejt","status":"NEW","id":"01mas2z8c5y0zea0wgn06ssfrc","created_at":"2026-12-26 11:49:55"}
+  second customer sets my message to IN_PROGRESS: PUT /messages/01mas2z8c5y0zea0wgn06ssfrc/status body={"status":"IN_PROGRESS"}
+     -> 200 {"success":true}
+  RESULT: my message status after the second customer's call: "IN_PROGRESS" (was "NEW")
+  guest sets my message to ON_HOLD: PUT /messages/01mas2z8c5y0zea0wgn06ssfrc/status body={"status":"ON_HOLD"}
+     -> 401 {"message":"Unauthorized"}
+  status outside the list: PUT /messages/01mas2z8c5y0zea0wgn06ssfrc/status body={"status":"LOST"}
+     -> 422 {"message":"The selected status is invalid.","errors":{"status":["The selected status is invalid."]}}
+  second customer replies to my message: POST /messages/01mas2z8c5y0zea0wgn06ssfrc/reply body={"message":"QA check: reply by another customer."}
+     -> 201 {"message":"QA check: reply by another customer.","id":"01mas2zbvn27xm91z90py5htvs","created_at":"2026-12-26 11:49:59"}
+  I reply to my own message: POST /messages/01mas2z8c5y0zea0wgn06ssfrc/reply body={"message":"QA check: reply by the owner."}
+     -> 201 {"message":"QA check: reply by the owner.","id":"01mas2zcfxwep19xnqaxy70yxj","created_at":"2026-12-26 11:49:59"}
+  RESULT: my message afterwards: status "IN_PROGRESS", replies 2 [{"message":"QA check: reply by another customer.","by_me":false},{"message":"QA check: reply by the owner.","by_me":false}]
+  admin reads my message -> 200 keys id,user_id,name,email,subject,message,status,created_at,user,replies
+
+=== F7 / API-22 / D20 — catalog writes without a token (own category; unknown IDs for products)
+  create category WITHOUT a token: POST /categories body={"name":"QA Verify Category 1798285737437","slug":"qa-verify-category-1798285737437"}
+     -> 201 {"name":"QA Verify Category 1798285737437","slug":"qa-verify-category-1798285737437","id":"01mas2zefp4syv1ajjp5ymk270"}
+  rename category WITHOUT a token: PUT /categories/01mas2zefp4syv1ajjp5ymk270 body={"name":"QA Verify Category 1798285737437 renamed","slug":"qa-verify-category-1798285737437"}
+     -> 200 {"success":true}
+  delete category without a token: DELETE /categories/01mas2zefp4syv1ajjp5ymk270
+     -> 401 {"message":"Unauthorized"}
+  delete category with a customer token: DELETE /categories/01mas2zefp4syv1ajjp5ymk270
+     -> 403 {"message":"Forbidden"}
+  delete category with the admin token: DELETE /categories/01mas2zefp4syv1ajjp5ymk270
+     -> 204 
+  update an unknown product WITHOUT a token: PUT /products/does-not-exist body={"name":"x"}
+     -> 404 {"message":"Requested item not found"}
+  patch an unknown product WITHOUT a token: PATCH /products/does-not-exist body={"name":"x"}
+     -> 404 {"message":"Requested item not found"}
+  update an unknown brand WITHOUT a token: PUT /brands/does-not-exist body={"name":"x","slug":"x"}
+     -> 404 {"message":"Requested item not found"}
+  (not executed: creating a product without a token. A product would show in the shared catalog; the empty-body call in run 1 already returned 422 instead of 401.)
+
+=== F8 / API-21 — guest checkout with an address the API accepts
+  guest order: POST /invoices/guest body={"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2zkmgcmc9rnqmm0aqfs03","guest_email":"qa-verify-1798285737437@example.co
+     -> 201 {"billing_street":"Evangeline Lock","billing_city":"South Claudineton","billing_state":"New Hampshire","billing_country":"BD","billing_postal_code":"1207","user_id":null,"invoice_date":"2026-12-26T11:50:08.790588Z","invoice_number":"INV-2026000018","id":"01mas2zn4wpxj1tvyy5cn3b97d","created_at":"2026-12-26T11:50:08.000000Z","subtotal":14.
+  guest invoice keys: billing_street, billing_city, billing_state, billing_country, billing_postal_code, user_id, invoice_date, invoice_number, id, created_at, subtotal, total, additional_discount_percentage, additional_discount_amount, eco_discount_percentage, eco_discount_amount
+  guest reads the guest invoice by id: GET /invoices/01mas2zn4wpxj1tvyy5cn3b97d
+     -> 401 {"message":"Unauthorized"}
+  I read the guest invoice by id: GET /invoices/01mas2zn4wpxj1tvyy5cn3b97d
+     -> 404 {"message":"Requested item not found"}
+  RESULT: guest invoice in my list: false (expected false)
+
+=== F9 / API-12 — quantity limits on "add to cart"
+  add quantity 100 in one call: POST /carts/01mas2zrdw70br936m42yypxbv body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":100}
+     -> 422 {"message":"The quantity field must not be greater than 99.","errors":{"quantity":["The quantity field must not be greater than 99."]}}
+  add quantity 0: POST /carts/01mas2zrdw70br936m42yypxbv body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":0}
+     -> 422 {"message":"The quantity field must be at least 1.","errors":{"quantity":["The quantity field must be at least 1."]}}
+  add quantity -5: POST /carts/01mas2zrdw70br936m42yypxbv body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":-5}
+     -> 422 {"message":"The quantity field must be at least 1.","errors":{"quantity":["The quantity field must be at least 1."]}}
+  add quantity 1.5: POST /carts/01mas2zrdw70br936m42yypxbv body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1.5}
+     -> 422 {"message":"The quantity field must be an integer.","errors":{"quantity":["The quantity field must be an integer."]}}
+  RESULT: cart afterwards: []
+
+=== F10 / API-19 — gift card format
+  gift card "1234567890123456" / code "1234" -> 200 
+  gift card "ABCD1234EFGH5678" / code "AB12" -> 200 
+  gift card "abcd1234efgh5678" / code "ab12" -> 200 
+  gift card "1234-5678-9012-3456" / code "1234" -> 422 {"payment_details.gift_card_number":["The payment details.gift card number field format is invalid."]}
+  gift card "123456789012345" / code "1234" -> 422 {"payment_details.gift_card_number":["The payment details.gift card number field format is invalid."]}
+  gift card "1234567890123456" / code "123" -> 422 {"payment_details.validation_code":["The payment details.validation code field format is invalid."]}
+  buy now pay later, installments "0" -> 200 
+  buy now pay later, installments "1" -> 200 
+  buy now pay later, installments "3" -> 200 
+  buy now pay later, installments "6" -> 200 
+  buy now pay later, installments "9" -> 200 
+  buy now pay later, installments "12" -> 200 
+  buy now pay later, installments "13" -> 200 
+  buy now pay later, installments "abc" -> 422 {"payment_details.monthly_installments":["The payment details.monthly installments field must be a number."]}
+  bank name with a digit -> 422 {"payment_details.bank_name":["The payment details.bank name field format is invalid."]}
+  account name with a digit -> 200 
+  expiry 12/30 (2-digit year) -> 422 {"payment_details.expiration_date":["The payment details.expiration date field must match the format m/Y.","The payment details.expiration date field must be a date after today."]}
+
+=== F11 / FR-CAT-03 — search: why does "ham" find Sledgehammer and "hammer" not?
+  q="ham" -> total=8 Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Sledgehammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="hamm" -> total=7 Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="hamme" -> total=7 Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="hammer" -> total=7 Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="sledgehammer" -> total=1 Sledgehammer
+  q="sledgeham" -> total=1 Sledgehammer
+  q="mer" -> total=8 Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Sledgehammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="edge" -> total=0 
+  q="steel" -> total=0 
+  q="wrench" -> total=1 Adjustable Wrench
+  q="adjustable wrench" -> total=1 Adjustable Wrench
+  q="wrench adjustable" -> total=1 Adjustable Wrench
+  Sledgehammer description: "Powerful sledgehammer designed for heavy demolition, driving stakes, breaking concrete, and splitting masonry with devastating efficiency. The 3.6kg forged steel head delivers tremendous impact force concentrated through a hardened striking face that resists c"
+
+=== Cleanup — remove everything this script created
+  RESULT: throwaway users created: 10, deleted: 9, not deleted: 01mas2yn46v1w9kt6yzttc879b -> 409 {"success":false,"message":"Seems like this customer is used elsewhere."}
+
+# End of run

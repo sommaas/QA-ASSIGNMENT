@@ -1,0 +1,23 @@
+# A7 verification through the API, third run
+Target: https://api.practicesoftwaretesting.com
+Date: 2026-12-26T11:52:00.552Z
+
+=== G1 — can the Playwright API client send the HTTP method QUERY that the UI uses?
+  QUERY /products with a JSON body -> 200 total=46 first="Washers" price=3.55
+  GET /products with the same filters -> total=46 first="Washers"
+  QUERY /products/search {"q":"pliers"} -> 200 total=4
+
+=== G2 — token rotation: what happens to a token after a refresh, and to a second login?
+  two logins of the same account: token 1 -> 200, token 2 -> 200
+  refresh with token 1 -> 200
+  afterwards: old token 1 -> 401, new token 1 -> 200, token 2 (other login) -> 200
+  refresh again with the OLD token 1 -> 401 {"message":"Token is not valid"}
+  refresh without a token -> 500 {
+    "message": "Server Error"
+}
+  refresh with a malformed token -> 500 {
+    "message": "Server Error"
+}
+  logout with new token 1 -> 200; token 2 afterwards -> 200
+
+# End of run

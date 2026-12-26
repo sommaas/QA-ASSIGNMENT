@@ -1,4 +1,4 @@
-# Toolshop — Software Requirements Specification v1.1
+# Toolshop — Software Requirements Specification v1.2
 
 ## Change history
 
@@ -6,6 +6,7 @@
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First draft written by the AI, one area per prompt, from the feature inventory and the OpenAPI spec | Task A2, `docs/prompts/02-srs-area.md` |
 | 1.1 | 2026-12-26 | Review round SRS-R1 applied: 29 findings, 18 accepted, 10 changed, 1 rejected. New: FR-AUTH-16..18, FR-CAT-15, FR-CAT-16, FR-CON-06, FR-ADM-09, FR-ADM-10, API-21, API-22, NFR-15, priority rule (3.0), section 7 (differences). Rewritten: FR-AUTH-03, FR-AUTH-13, FR-CAT-03, FR-CART-05, FR-ACC-07, API-03, API-12..20, NFR-01, NFR-04, NFR-06, NFR-07. Priority lowered to P2: FR-CAT-07, FR-ACC-02, FR-ACC-03. Open questions Q27 to Q47 added | Task A3, `docs/00-ai-review-log.md` (SRS-R1) |
+| 1.2 | 2026-12-26 | Verification in the live app (task A7): 70 items checked. All 16 `<TBD-A7>` values filled in. 62 requirements rewritten with what was seen; a `[verify]` tag stays only where a check was not possible. 31 new differences (D21 to D51); every difference now has a class (possible defect or SRS gap). FR-AUTH-13 raised from P3 to P1: it decides who can take over an account (priority rule b). Requirement text changed to the observed behaviour (SRS gaps): FR-AUTH-01, FR-CAT-08, FR-CART-05, FR-CART-08, FR-CHK-04, FR-ACC-09, API-21, NFR-15. Open questions reduced from 47 to 14 (Q48 to Q50 are new) | Task A7, `docs/evidence/a7-verification.md` |
 
 ## 1. Introduction
 
@@ -39,8 +40,8 @@ This document states what the Toolshop web application must do and how well, so 
 | ULID | The 26-character ID format used for every record |
 | Toast | A short message that appears in the top-right corner and disappears by itself |
 | Throwaway account | A user that a test registers for itself and deletes afterwards |
-| `[verify]` | The AI was not sure; a human must check this in the live app (task A7) |
-| `<TBD-A7>` | An exact text or value that is not known yet and is filled in by task A7 |
+| `[verify]` | Not confirmed in the live app. In v1.2 a tag stays only where task A7 could not check the item; the reason is in section 6.2 or next to the tag |
+| `<TBD-A7>` | An exact text or value that was not known in v1.1. None is left in v1.2 |
 
 ### 1.4 References
 
@@ -51,6 +52,7 @@ This document states what the Toolshop web application must do and how well, so 
 | R3 | `docs/evidence/api-probe-run1.txt`, `api-probe-run2.txt` — raw API answers |
 | R4 | `docs/evidence/ui-dump-*.txt` and `docs/evidence/screens/` — raw UI observations |
 | R5 | `docs/04-interfaces.md` — interface IDs (IF-xx); interfaces are specified there, not here |
+| R6 | `docs/evidence/a7-verification.md` — the 70 checks of task A7 (V01 to V70) with their evidence files and screenshots |
 
 ## 2. Overall description
 
@@ -66,20 +68,20 @@ This document states what the Toolshop web application must do and how well, so 
 
 - Single-page application (Angular 20) served over HTTPS, talking to a JSON REST API with JWT bearer tokens.
 - Supported browsers for this project: current Chromium, Firefox and WebKit on desktop, viewport 1366 × 900.
-- The environment is a shared public demo. Its database is reset on a schedule `[verify]` and other people use it at the same time.
+- The environment is a shared public demo. Its database is reset on a schedule that is not published (no reset was seen between 11:00 and 11:58 UTC on 2026-12-26), and other people use it at the same time: a product made by another user appeared in the catalog during this project (D51).
 
 ### 2.3 Constraints
 
 - No access to the source code, the database or the server logs: black-box testing only.
 - Tests may create data only through the public UI and API, and must remove what they create where an endpoint allows it.
-- The shared demo accounts must not be changed or locked.
-- **Forgot password must never be submitted for a real account.** The spec says the endpoint "actually sets the password to `welcome02`". It may be submitted only for an unknown email or for a throwaway account.
+- The shared demo accounts must not be changed or locked. 3 failed logins lock an account (FR-AUTH-11), so negative login tests use a throwaway user or an email that does not exist.
+- **Forgot password must never be submitted for a real account.** The spec says the endpoint "actually sets the password to `welcome02`", and task A7 confirmed that the old password stops working at once (D15). It may be submitted only for an unknown email or for a throwaway account.
 - No email inbox is available, so nothing that depends on reading an email can be checked.
 - Performance checks must stay small: the environment is shared, so no load test is run against it.
 
 ### 2.4 Assumptions
 
-Every assumption is listed in section 6 with a `[verify]` tag and is checked in task A7.
+Every assumption of v1.1 was checked in task A7 (`docs/evidence/a7-verification.md`). What could not be checked is listed in section 6.2.
 
 ## 3. Functional requirements
 
@@ -95,88 +97,88 @@ Every assumption is listed in section 6 with a `[verify]` tag and is checked in 
 
 | ID | Requirement | Priority | Acceptance criteria | Source |
 | ----- | ----- | ----- | ----- | ----- |
-| FR-AUTH-01 | A guest can register a customer account | P1 | Given all 12 fields are valid, when Register is clicked, then `POST /users/register` returns 201 and the browser shows `<TBD-A7>` `[verify]`; the new email and password can log in | Screen: Register; API: POST /users/register |
+| FR-AUTH-01 | A guest can register a customer account | P1 | Given all 12 fields are valid, when Register is clicked, then `POST /users/register` returns 201 and the browser shows `/auth/login` with an empty login form; the customer is not signed in yet; the new email and password can log in. (No confirmation message is shown, D49) | Screen: Register; API: POST /users/register; checked: V01 |
 | FR-AUTH-02 | The registration form rejects empty required fields | P1 | When Register is clicked with all fields empty, then each of these messages is shown and no request is sent: "First name is required", "Last name is required", "Date of Birth is required", "Country is required", "Postcode is required", "House number is required", "Street is required", "City is required", "State is required", "Phone is required.", "Email is required", "Password is required". (The API itself requires only 4 fields, see API-03 and D19) | Screen: Register |
-| FR-AUTH-03 | Registration enforces the password policy | P1 | A password is accepted only if it has at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 digit and 1 symbol. API: 7 characters → 422 "The password field must be at least 8 characters."; no symbol → 422 "The password field must contain at least one symbol."; no uppercase → 422 "The password field must contain at least one uppercase and one lowercase letter."; no lowercase → the same message `[verify]`; no digit → 422 "The password field must contain at least one number." `[verify]`. UI: the form states the same 8-character rule in its error message `[verify]` (seen: "Password must be minimal 6 characters long.", difference D1) | API: POST /users/register; Screen: Register |
+| FR-AUTH-03 | Registration enforces the password policy | P1 | A password is accepted only if it has at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 digit and 1 symbol. API: 7 characters → 422 "The password field must be at least 8 characters."; no symbol → 422 "The password field must contain at least one symbol."; no uppercase or no lowercase → 422 "The password field must contain at least one uppercase and one lowercase letter."; no digit → 422 "The password field must contain at least one number."; exactly 8 characters with all 4 kinds → 201. UI: the form's error message states the same 8-character rule. **Live:** a 7-character password shows "Password must be minimal 6 characters long." (possible defect D1) | API: POST /users/register; Screen: Register; checked: V05, V06 |
 | FR-AUTH-04 | Registration rejects a password known from a data leak | P2 | Password `Welcome01!` → 422 "The given password has appeared in a data leak. Please choose a different password." | API: POST /users/register |
-| FR-AUTH-05 | Registration enforces the age limits | P2 | Date of birth less than 18 years before today → 422 "Customer must be 18 years old."; exactly 18 years → accepted `[verify]`; more than 75 years before today → rejected `[verify]`; a body with no `dob` is rejected `[verify]` | API: POST /users/register; spec: "between 18 and 75 years ago" |
+| FR-AUTH-05 | Registration enforces the age limits | P2 | Date of birth less than 18 years before today → 422 "Customer must be 18 years old."; exactly 18 years before today → accepted; more than 75 years before today → 422 "Customer must be younger than 75 years old."; a body with no `dob` → 422. The form shows the API message "Customer must be 18 years old." for an under-age date. **Live:** exactly 18 years → 422, accepted from 18 years and 1 day (possible defect D22); 76 to 90 years → 201, rejected at 95 years (possible defect D21); no `dob` → 201 (possible defect D23) | API: POST /users/register; spec: "between 18 and 75 years ago"; checked: V02, V03, V04 |
 | FR-AUTH-06 | Registration rejects an email that is already registered | P1 | Registering an existing email → 409 "A customer with this email address already exists."; no second account is created | API: POST /users/register |
-| FR-AUTH-07 | Registration rejects a malformed email | P2 | An email without "@" → 422 with the message `<TBD-A7>` `[verify]` (seen: the API accepted `not-an-email` with 201, difference D2) | Assumption `[verify]`; spec: `format: email` |
+| FR-AUTH-07 | Registration rejects a malformed email | P2 | The form shows "Email format is invalid" for `not-an-email` and sends no request. The API answers 422 with the key `email` and creates no account for an email with no "@", with "@@", with a space, or with no domain. **Live:** the API accepts all 4 forms with 201 (possible defect D2) | Screen: Register; spec: `format: email`; checked: V07 |
 | FR-AUTH-08 | A customer can log in with email and password | P1 | Given a registered customer, when valid credentials are submitted, then the URL is `/account`, the heading is "My account" and the user menu shows the customer's first and last name | Screen: Login; API: POST /users/login |
 | FR-AUTH-09 | Login rejects wrong credentials | P1 | Unknown email or wrong password → the message "Invalid email or password" is shown, the URL stays `/auth/login` and no user menu appears | Screen: Login |
 | FR-AUTH-10 | The login form validates its fields before sending | P2 | Both empty → "Email is required" and "Password is required". Email `not-an-email` → "Email format is invalid". Password of 1 character → "Password length is invalid" | Screen: Login |
-| FR-AUTH-11 | An account is locked after repeated failed logins | P2 | After `<TBD-A7>` failed logins in a row for one account `[verify]`, a login with the correct password returns 423 `[verify]`; a successful login before that limit sets `failed_login_attempts` back to 0 `[verify]` | API: POST /users/login (423 in spec; `failed_login_attempts` seen at 1); Assumption `[verify]` |
+| FR-AUTH-11 | An account is locked after repeated failed logins | P2 | After 3 failed logins in a row for one account, every further login, also with the correct password, returns 423 `{"error":"Account locked, too many failed attempts. Please contact the administrator."}`; a successful login before that sets `failed_login_attempts` back to 0; an admin who sets `failed_login_attempts` to 0 unlocks the account | API: POST /users/login, PATCH /users/{userId}; checked: V08 |
 | FR-AUTH-12 | A signed-in user can sign out | P1 | When "Sign out" is chosen, then the header shows "Sign in", `/account` redirects to `/auth/login`, and the previous token gets 401 on `GET /users/me` | Screen: user menu; API: GET /users/logout |
-| FR-AUTH-13 | A guest can ask for a password reset | P3 | Empty email → "Email is required" and no request is sent. For any email that is not empty, the answer must be the same whether or not the email is registered (NFR-07) `[verify]`. Seen for an unknown email: "The selected email is invalid." (difference D5). Only an unknown email or a throwaway account may be used (section 2.3, difference D15) | Screen: Forgot password; API: POST /users/forgot-password |
-| FR-AUTH-14 | Pages that need a session redirect guests to login | P1 | A guest opening `/account` or `/admin/dashboard` ends on `/auth/login`; the same holds for `/account/profile` and `/account/invoices` `[verify]` | Screen: Login (redirect seen for `/account` and `/admin/dashboard`) |
+| FR-AUTH-13 | A guest can ask for a password reset without putting an account at risk | P1 | Empty email → "Email is required" and no request is sent. The answer is the same whether or not the email is registered (NFR-07), and a password is not changed until the requester has shown that the mailbox is theirs. **Live:** a registered email → 200 `{"success":true}` and the old password stops working at once; an unknown email → 422 "The selected email is invalid." (possible defects D15 and D5). Only an unknown email or a throwaway account may be used in tests (section 2.3) | Screen: Forgot password; API: POST /users/forgot-password; checked: V10 |
+| FR-AUTH-14 | Pages that need a session redirect guests to login | P1 | A guest opening `/account`, `/account/profile`, `/account/invoices`, `/account/favorites`, `/account/messages` or `/admin/dashboard` ends on `/auth/login` | Screen: Login; checked: V11 |
 | FR-AUTH-15 | An admin who logs in lands on the admin dashboard | P2 | Given the admin account, when valid credentials are submitted, then the URL is `/admin/dashboard` and the user menu lists Dashboard, Brands, Categories, Products, Orders, Users, Messages, Settings | Screen: Login, Admin dashboard |
-| FR-AUTH-16 | A disabled account cannot log in | P2 | For a user whose "Enabled" flag is off, `POST /users/login` with the correct password → 403 `[verify]` and no token | API: POST /users/login (403 "Account disabled" in spec); Screen: Admin user form ("Enabled"); Assumption `[verify]` |
-| FR-AUTH-17 | An expired session does not lose the customer's work | P2 | When the token is older than 300 seconds, the next protected action either succeeds after a silent refresh or sends the customer to `/auth/login`; in both cases the cart content is kept and no order is half-created `[verify]` (seen once: `GET /users/refresh` → 500 and `POST /invoices` → 422, difference D12) | Assumption `[verify]`; API: GET /users/refresh |
-| FR-AUTH-18 | An admin cannot open the customer account pages | P3 | A signed-in admin opening `/account` ends on `/auth/login` (seen); whether this is intended is open `[verify]` | Screen: My account (redirect seen) |
+| FR-AUTH-16 | A disabled account cannot log in | P2 | For a user whose "Enabled" flag is off, `POST /users/login` with the correct password → 403 `{"error":"Account disabled"}` and no token | API: POST /users/login; Screen: Admin user form ("Enabled"); checked: V09 |
+| FR-AUTH-17 | An expired session does not lose the customer's work | P2 | A token is valid for 300 seconds. When a page is loaded with an expired token, the app calls `GET /users/refresh` and continues without showing the login form. When the customer clicks "Confirm" with an expired token, the order is placed after a silent refresh or the customer is told to sign in again; the cart is kept and no order is half-created. **Live:** after 320 idle seconds `POST /invoices` → 401 and the page keeps showing "Payment was successful" with no error (possible defect D50); the cart is kept and no invoice is made | API: GET /users/refresh; checked: V12, V14 |
+| FR-AUTH-18 | An admin cannot open the customer account pages | P3 | A signed-in admin opening `/account` ends on `/auth/login` (seen; nobody can say whether this is intended, Q46) | Screen: My account (redirect seen) |
 
 ### 3.2 Product catalog (CAT)
 
-The home page always applies two hidden limits: price from 1 to 100 and no rental items. With the seeded data this gives 5 pages, while the unfiltered API list has 50 products on 6 pages. "All pages" below means all pages of the list the UI shows.
+The home page always applies two hidden limits: price from 1 to 100 and no rental items. The seeded data has 50 products, 45 of them inside these limits (5 pages). Other users of the demo add products, so no requirement states a fixed count. "All pages" below means all pages of the list the UI shows.
 
 | ID | Requirement | Priority | Acceptance criteria | Source |
 | ----- | ----- | ----- | ----- | ----- |
 | FR-CAT-01 | The home page lists products as cards | P1 | The first page shows 9 cards; each has an image, a name, a price in the format `$<number with 2 decimals>` and a CO₂ badge; no card is a rental item and no price is outside 1 to 100 | Screen: Home; API: QUERY /products |
-| FR-CAT-02 | The list is paged | P1 | Clicking » on page 1 loads page 2 with a different first product; « is disabled on page 1 `[verify]`; » is disabled on the last page `[verify]` | Screen: Home |
-| FR-CAT-03 | A user can search products by name | P1 | Searching "hammer" shows the caption "Searched for: hammer" and a count line "<n> products found for 'hammer'" where n equals the number of cards over all pages; every card's name contains "hammer" in any letter case. Whether every product whose name contains the term must be returned is open `[verify]` (seen: 6 results, "Sledgehammer" not among them, difference D18) | Screen: Home; API: QUERY /products/search |
+| FR-CAT-02 | The list is paged | P1 | Clicking » on page 1 loads page 2 with a different first product; « is disabled on page 1; » is disabled on the last page | Screen: Home; checked: V19 |
+| FR-CAT-03 | A user can search products by name | P1 | Searching "hammer" shows the caption "Searched for: hammer" and a count line "<n> products found for 'hammer'" where n equals the number of cards over all pages; every card's name contains "hammer" in any letter case, and every product whose name contains the term is returned. **Live:** "hammer" does not return "Sledgehammer", while "ham" and "mer" do (possible defect D18) | Screen: Home; API: QUERY /products/search; checked: V20 |
 | FR-CAT-04 | A search with no match says so | P2 | Searching "zzzznotfound" shows "There are no products found." and 0 cards | Screen: Home |
 | FR-CAT-05 | A search can be reset | P2 | After a search, clicking X clears the search box and the first page of the default list (9 cards) returns | Screen: Home |
-| FR-CAT-06 | A user can sort by name | P2 | "Name (A - Z)" orders the names on the page ascending, "Name (Z - A)" descending; across all pages and with mixed letter case `[verify]` | Screen: Home (first 4 names seen) |
+| FR-CAT-06 | A user can sort by name | P2 | "Name (A - Z)" orders the names ascending and "Name (Z - A)" descending, across all pages and ignoring letter case | Screen: Home; checked: V23 |
 | FR-CAT-07 | A user can sort by price | P2 | "Price (Low - High)" orders prices ascending; "Price (High - Low)" descending; equal prices may appear in any order | Screen: Home |
-| FR-CAT-08 | A user can filter by category | P1 | Ticking "Hammer" shows only products whose category is Hammer; ticking a parent category shows products of all its sub-categories `[verify]`; unticking restores the list | Screen: Home; API: `by_category` |
+| FR-CAT-08 | A user can filter by category | P1 | Ticking "Hammer" shows only products whose category is Hammer; ticking a parent category ticks all its sub-categories and shows only their products; unticking restores the list. (The UI sends the sub-category IDs; the API returns 0 products for a parent ID alone, D27) | Screen: Home; API: `by_category`; checked: V21 |
 | FR-CAT-09 | A user can filter by brand, combined with category | P2 | Ticking a brand shows only that brand's products; with "Hammer" also ticked, only products that match both are shown | Screen: Home; API: `by_brand` |
-| FR-CAT-10 | A user can limit the list to a price range | P2 | With the range set to min–max, every product shown has min ≤ price ≤ max; both limits are inclusive `[verify]`; the default range is 1 to 100 and the scale is 0 to 200 | Screen: Home; API: `between=price,min,max` |
+| FR-CAT-10 | A user can limit the list to a price range | P2 | With the range set to min–max, every product shown has min ≤ price ≤ max; both limits are inclusive; the default range is 1 to 100 and the scale is 0 to 200 | Screen: Home; API: `between=price,min,max`; checked: V22 |
 | FR-CAT-11 | A user can show only eco-friendly products | P3 | Ticking "Show only eco-friendly products" shows only cards with the "ECO" badge | Screen: Home; API: `eco_friendly` |
 | FR-CAT-12 | A user can open a category page from the menu | P2 | Categories → Hand Tools opens `/category/hand-tools` with the heading "Category: Hand Tools" and only products of the Hand Tools sub-categories | Screen: Category |
 | FR-CAT-13 | A user can see rental items | P3 | Categories → Rentals opens `/rentals` with the heading "Rentals" and only products with `is_rental = true` | Screen: Rentals |
 | FR-CAT-14 | Out-of-stock products are marked in the list | P2 | A product with `in_stock = false` shows the label "Out of stock" on its card | Screen: Home; API: `in_stock` |
 | FR-CAT-15 | A user can sort by CO₂ rating | P3 | "CO₂ Rating (A - E)" orders the badges from A to E, "CO₂ Rating (E - A)" from E to A | Screen: Home; API: `sort=co2_rating,asc` (not in the spec) |
-| FR-CAT-16 | A user can compare products | P3 | Clicking Compare on 2 cards shows a bar "2 product(s) selected" with "Clear All" and "Compare Now"; "Compare Now" opens `/comparison` showing both products `[verify]`; "Clear All" removes the bar `[verify]` | Screen: Home (bar seen) |
+| FR-CAT-16 | A user can compare products | P3 | Clicking Compare on 2 cards shows a bar "2 product(s) selected" with "Clear All" and "Compare Now"; "Compare Now" opens `/comparison` with the heading "Product Comparison" and both products; "Clear All" removes the bar | Screen: Home, Comparison; checked: V24 |
 
 ### 3.3 Product details (PROD)
 
 | ID | Requirement | Priority | Acceptance criteria | Source |
 | ----- | ----- | ----- | ----- | ----- |
 | FR-PROD-01 | The details page shows the product data | P1 | The page shows the same name and price as `GET /products/{id}` returns, plus the description, the CO₂ badge and a "Specifications" table | Screen: Product details; API: GET /products/{productId} |
-| FR-PROD-02 | A user can choose a quantity from 1 to 99 | P2 | The quantity starts at 1; "Increase quantity" adds 1; "Decrease quantity" subtracts 1; the value does not go below 1 `[verify]` or above 99 `[verify]`, also when typed | Screen: Product details (`min=1`, `max=99`) |
+| FR-PROD-02 | A user can choose a quantity from 1 to 99 | P2 | The quantity starts at 1; "Increase quantity" adds 1; "Decrease quantity" subtracts 1; at 1 "Decrease quantity" leaves 1 and at 99 "Increase quantity" leaves 99; typing 100 shows 99; typing 0, −1 or 1.5 shows 1 | Screen: Product details (`min=1`, `max=99`); checked: V26 |
 | FR-PROD-03 | The page shows related products | P3 | A "Related products" section lists the products returned by `GET /products/{id}/related`; clicking one opens its details page | Screen: Product details |
 | FR-PROD-04 | An out-of-stock product cannot be added to the cart from the UI | P1 | For a product with `in_stock = false`, the label "Out of stock" is shown and the "Add to cart" button, the quantity field and both quantity buttons are disabled. (API behaviour: API-12) | Screen: Product details |
 | FR-PROD-05 | A customer can add a product to favourites | P2 | Signed in, clicking "Add to favourites" shows "Product added to your favorites list." and the product appears under `/account/favorites` | Screen: Product details |
 | FR-PROD-06 | A guest cannot add favourites | P2 | Not signed in, clicking "Add to favourites" shows "Unauthorized, can not add product to your favorite list." and `POST /favorites` returns 401 | Screen: Product details |
-| FR-PROD-07 | An unknown product ID does not show a broken page | P3 | Opening `/product/<unknown id>` shows `<TBD-A7>` `[verify]`; the API returns 404 "Requested item not found" | API: GET /products/{productId}; Assumption `[verify]` for the UI |
+| FR-PROD-07 | An unknown product ID does not show a broken page | P3 | Opening `/product/<unknown id>` shows no "Add to cart" button and a visible message that the product was not found. **Live:** the page shows only the heading "Related products" and no message (possible defect D29). The API returns 404 "Requested item not found" | API: GET /products/{productId}; Screen: Product details; checked: V27 |
 
 ### 3.4 Cart (CART)
 
 | ID | Requirement | Priority | Acceptance criteria | Source |
 | ----- | ----- | ----- | ----- | ----- |
-| FR-CART-01 | A user can add a product to the cart | P1 | Clicking "Add to cart" shows "Product added to shopping cart." and the cart badge appears; the badge shows the sum of the quantities of all lines `[verify]` | Screen: Product details |
+| FR-CART-01 | A user can add a product to the cart | P1 | Clicking "Add to cart" shows "Product added to shopping cart." and the cart badge appears; the badge shows the sum of the quantities of all lines (99 of one product and 1 of another → "100") | Screen: Product details; checked: V29 |
 | FR-CART-02 | Adding the same product again increases its quantity | P2 | Adding quantity 1 and then quantity 2 of one product gives one cart line with quantity 3 | API: POST /carts/{id} |
 | FR-CART-03 | The cart shows each line and the totals | P1 | Each line shows the product name, quantity, unit price and line total = quantity × unit price; with no discount, the cart total = the sum of the line totals; all amounts have 2 decimals (2 × $14.15 → "$28.30"). Discount rules are open (Q41) | Screen: Cart |
 | FR-CART-04 | A user can change a quantity in the cart | P1 | Changing a quantity and leaving the field shows "Product quantity updated." and updates the line total and the cart total | Screen: Cart |
-| FR-CART-05 | The cart quantity field accepts only 1 to 99 | P2 | Typing 0, −1 or 100 in the quantity field and leaving it does not change the stored quantity, and the field shows `<TBD-A7>` `[verify]`. (API limits: API-12) | Screen: Cart (`min=1`, `max=99`); Assumption `[verify]` for the reaction |
+| FR-CART-05 | The cart quantity field accepts only 1 to 99 | P2 | Typing 100 and leaving the field shows 99 and the message "You can order at most 99 of this product."; typing 0 or −1 shows 1, stores quantity 1 and shows "Product quantity updated." (D32). (API limits: API-12) | Screen: Cart (`min=1`, `max=99`); checked: V30 |
 | FR-CART-06 | A user can remove a line from the cart | P1 | Clicking the remove button shows "Product deleted." and the line disappears; the total is recalculated | Screen: Cart |
 | FR-CART-07 | The cart survives a page reload and a login | P2 | After adding a product, reloading the page keeps the cart content; logging in afterwards keeps it too. (Both seen in `storage-check-output.txt`; a new browser tab has an empty cart because the cart ID is kept per tab) | Screen: header cart badge |
-| FR-CART-08 | An empty cart says it is empty | P3 | With no items, the cart page shows the text `<TBD-A7>` `[verify]` (seen: only the step indicator, difference D8) | Assumption `[verify]` |
+| FR-CART-08 | An empty cart offers no way to check out | P3 | With no items, and also with a cart ID that no longer exists, `/checkout` shows only the 4 step circles: no line, no total and no "Proceed to checkout" button. (The page has no "cart is empty" text, D8) | Screen: Cart; checked: V34 |
 
 ### 3.5 Checkout (CHK)
 
 | ID | Requirement | Priority | Acceptance criteria | Source |
 | ----- | ----- | ----- | ----- | ----- |
-| FR-CHK-01 | A guest must sign in before paying | P1 | At step 2 a guest sees the login form; after a valid login the same cart is still there and the flow continues at step 2 with "Proceed to checkout" `[verify]` | Screen: Checkout step 2 |
+| FR-CHK-01 | A guest must sign in before paying | P1 | At step 2 a guest sees the login form; after a valid login the URL is still `/checkout`, the cart ID and the badge are unchanged, and "Proceed to checkout" continues the flow | Screen: Checkout step 2; checked: V35 |
 | FR-CHK-02 | A signed-in customer passes step 2 without logging in again | P1 | Step 2 shows "Hello <first name> <last name>, you are already logged in. You can proceed to checkout." and an enabled "Proceed to checkout" button | Screen: Checkout step 2 |
-| FR-CHK-03 | The billing address is required | P1 | "Proceed to checkout" at step 3 is disabled while State is empty and enabled when all 6 fields are filled; the same holds for Country, Postal code, House number, Street and City `[verify]`. (The API stores 5 fields: the house number is not part of `POST /invoices`) | Screen: Checkout step 3 |
-| FR-CHK-04 | The billing address is pre-filled from the profile | P2 | At step 3 the fields show the street, city, state, country and postal code stored in the customer's profile `[verify]` (seen: the postcode lookup replaced street, city and state, difference D7) | Assumption `[verify]` |
+| FR-CHK-03 | The billing address is required | P1 | "Proceed to checkout" at step 3 is disabled while any of Postal code, House number, Street, City or State is empty, and enabled when all 6 fields are filled. (The API stores 5 fields: the house number is not part of `POST /invoices`; the API rules are in API-13) | Screen: Checkout step 3; checked: V36 |
+| FR-CHK-04 | The billing address starts from the profile and is completed by the postcode lookup | P2 | Step 3 opens with the country, postal code, street, city and state of the customer's profile and an empty house number. When country, postal code and house number are filled, the form calls `GET /postcode-lookup` and replaces street, city and state with the answer. (An order is accepted only with that city and state, API-13, D33) | Screen: Checkout step 3; API: GET /postcode-lookup; checked: V37, V38 |
 | FR-CHK-05 | The customer can choose one of 5 payment methods | P1 | The list offers exactly: Bank Transfer, Cash on Delivery, Credit Card, Buy Now Pay Later, Gift Card; "Check payment" is disabled until one is chosen | Screen: Checkout step 4 |
-| FR-CHK-06 | Each payment method asks for its own details | P2 | Bank Transfer: Bank Name, Account Name, Account Number. Credit Card: Credit Card Number, Expiration Date, CVV, Card Holder Name. Buy Now Pay Later: Monthly Installments (3, 6, 9, 12). Gift Card: Gift Card Number (max 16 characters), Validation Code (max 4 characters). Cash on Delivery: none. "Check payment" stays disabled until the shown fields are filled (seen for Bank Transfer, Buy Now Pay Later and Gift Card; `[verify]` for Credit Card) | Screen: Checkout step 4 |
-| FR-CHK-07 | Credit card details are validated | P2 | A card number in a wrong format, an expiry date that is not after today, or a CVV in a wrong format → 422 with one message per field and no order. The accepted formats are `<TBD-A7>` `[verify]` | API: POST /payment/check (422 seen) |
-| FR-CHK-08 | A valid payment is confirmed | P1 | With Cash on Delivery, clicking "Check payment" shows "Payment was successful" and the button text becomes "Confirm" | Screen: Checkout step 4 |
-| FR-CHK-09 | Confirming places the order | P1 | Clicking "Confirm" shows "Thanks for your order! Your invoice number is INV-<4-digit year><6 digits>." and `POST /invoices` returns 201; clicking twice does not create two orders `[verify]` | Screen: Checkout step 4; API: POST /invoices |
+| FR-CHK-06 | Each payment method asks for its own details | P2 | Bank Transfer: Bank Name, Account Name, Account Number. Credit Card: Credit Card Number, Expiration Date, CVV, Card Holder Name. Buy Now Pay Later: Monthly Installments (3, 6, 9, 12). Gift Card: Gift Card Number (max 16 characters), Validation Code (max 4 characters). Cash on Delivery: none. "Check payment" stays disabled until the shown fields are filled. **Live:** with Credit Card chosen and all 4 fields empty the button is enabled (possible defect D39) | Screen: Checkout step 4; checked: V43 |
+| FR-CHK-07 | Credit card details are validated | P2 | Card number not in the form `dddd-dddd-dddd-dddd` → "Invalid card number format."; expiry not in the form `MM/YYYY` → "Invalid date format. Use MM/YYYY."; expiry not after today → "Expiration date must be in the future."; CVV not 3 or 4 digits → "CVV must be 3 or 4 digits."; a holder name with a digit → no message. In each case "Check payment" is disabled. The API applies the same rules and answers 422 with one message per field (API-19) | Screen: Checkout step 4; API: POST /payment/check; checked: V43, V44 |
+| FR-CHK-08 | A valid payment is confirmed | P1 | With Cash on Delivery, clicking "Check payment" shows "Payment was successful" and the button text becomes "Confirm". Choosing another method afterwards needs a new check. **Live:** after a successful check the method can be changed and the button stays "Confirm" (possible defect D39) | Screen: Checkout step 4; checked: V45 |
+| FR-CHK-09 | Confirming places the order | P1 | Clicking "Confirm" shows "Thanks for your order! Your invoice number is INV-<4-digit year><6 digits>." and `POST /invoices` returns 201; clicking "Confirm" twice creates 1 order. **Live:** 2 clicks 36 ms apart sent 2 requests and created 2 invoices (possible defect D37) | Screen: Checkout step 4; API: POST /invoices; checked: V42 |
 | FR-CHK-10 | A placed order appears in the customer's invoices with the cart total | P1 | The new invoice number is listed under `/account/invoices`; its total equals the cart total shown at step 1 | Screen: Invoices |
-| FR-CHK-11 | The cart is empty after an order | P2 | After the confirmation message, the cart badge is gone and `/checkout` shows no lines `[verify]` | Assumption `[verify]` |
+| FR-CHK-11 | The cart is empty after an order | P2 | After the confirmation message the cart badge is gone, `sessionStorage` has no `cart_id` and `/checkout` shows no lines | Screen: Checkout; checked: V42 |
 
 ### 3.6 My account (ACC)
 
@@ -184,35 +186,35 @@ The home page always applies two hidden limits: price from 1 to 100 and no renta
 | ----- | ----- | ----- | ----- | ----- |
 | FR-ACC-01 | A customer sees an account overview | P2 | `/account` shows the heading "My account" and links to Favorites, Profile, Invoices and Messages; each link opens its page | Screen: My account |
 | FR-ACC-02 | A customer can view their profile | P2 | `/account/profile` shows the first name, last name, email, phone, street, postal code, city, state and country that `GET /users/me` returns | Screen: Profile; API: GET /users/me |
-| FR-ACC-03 | A customer can update their profile | P2 | Changing a field and clicking "Update Profile" shows "Your profile is successfully updated!"; after a reload the new value is shown. An empty first name → rejected with `<TBD-A7>` `[verify]`; a first name of 41 characters → rejected `[verify]`; changing the email to one that is already registered → rejected (409 in the spec) `[verify]` | Screen: Profile; API: PUT /users/{userId} |
-| FR-ACC-04 | Changing the password needs the current password | P1 | With a wrong current password, "Change Password" shows "Your current password does not matches with the password." and the old password still logs in. With all three fields empty, a required-field message is shown `[verify]` (seen: the same "current password" message, difference D14) | Screen: Profile; API: POST /users/change-password |
-| FR-ACC-05 | A customer can change their password | P2 | With the right current password and a new password that meets FR-AUTH-03 entered twice, the change succeeds; the old password no longer logs in and the new one does `[verify]`; a confirmation that differs, or a new password that breaks FR-AUTH-03, is rejected `[verify]` | Screen: Profile; Assumption `[verify]` for the results |
+| FR-ACC-03 | A customer can update their profile | P2 | Changing a field and clicking "Update Profile" shows "Your profile is successfully updated!"; after a reload the new value is shown. API: an empty first name → 422 "The first name field is required."; a first name of 41 characters → 422 "The first name field must not be greater than 40 characters."; a last name of 21 characters → 422; a phone of 25 characters → 422; an email that another account already uses → 409 and no change. **Live:** the duplicate email → 403 with the raw database error text (possible defect D25) | Screen: Profile; API: PUT /users/{userId}; checked: V48 |
+| FR-ACC-04 | Changing the password needs the current password | P1 | With a wrong current password, "Change Password" shows "Your current password does not matches with the password." (API: 400) and the old password still logs in. With all three fields empty, a required-field message is shown. **Live:** the same "current password" message (possible defect D14) | Screen: Profile; API: POST /users/change-password; checked: V16, V17 |
+| FR-ACC-05 | A customer can change their password | P2 | With the right current password and a new password that meets FR-AUTH-03 entered twice, the API answers 200 `{"success":true}`; the old password no longer logs in (401) and the new one does (200); a confirmation that differs → 422 "The new password field confirmation does not match."; a new password that breaks FR-AUTH-03 → 422. (A token issued before the change keeps working until it expires, D26) | Screen: Profile; API: POST /users/change-password; checked: V16, V18 |
 | FR-ACC-06 | A customer can see and remove favourites | P2 | `/account/favorites` lists each favourite with name and description; clicking delete removes it from the list and `DELETE /favorites/{id}` returns 204 | Screen: Favorites |
 | FR-ACC-07 | A customer sees a list of their invoices | P1 | `/account/invoices` lists one row per invoice of the customer with Invoice Number, Billing Address, Invoice Date and Total, and a "Details" link. (Ownership is specified in API-14) | Screen: Invoices; API: GET /invoices |
 | FR-ACC-08 | A customer can open an invoice | P2 | "Details" shows the invoice number, date, total, billing address, payment method and one line per product with quantity, price and line total | Screen: Invoice details |
-| FR-ACC-09 | A customer can download an invoice as PDF | P3 | "Download PDF" becomes enabled when `<TBD-A7>` `[verify]` and then downloads a PDF file (seen: disabled, status call returned 400) | Screen: Invoice details; API: GET /invoices/{invoice_number}/download-pdf |
-| FR-ACC-10 | A customer can see the messages they sent | P3 | `/account/messages` lists the customer's contact messages with the columns `<TBD-A7>` `[verify]` | Screen: Messages; Assumption `[verify]` for the columns |
+| FR-ACC-09 | A customer can download an invoice as PDF | P3 | "Download PDF" is disabled while `GET /invoices/{invoice_number}/download-pdf-status` answers `NOT_INITIATED` (400) or `INITIATED` (200), and enabled when it answers `{"status":"COMPLETED"}`; `GET /invoices/{invoice_number}/download-pdf` then returns a file of type `application/pdf`. The PDF is ready within 6 minutes of the order `[verify: seen not ready after 60 seconds and ready after 6 minutes; the exact time is not known]` (D48) | Screen: Invoice details; API: GET /invoices/{invoice_number}/download-pdf; checked: V47, V51 |
+| FR-ACC-10 | A customer can see the messages they sent | P3 | `/account/messages` lists the customer's contact messages with the columns Subject, Message, Status, Date and a "Details" link; "Details" shows a "Replies" section with a Message field and a "Reply" button | Screen: Messages; checked: V55 |
 
 ### 3.7 Contact (CON)
 
 | ID | Requirement | Priority | Acceptance criteria | Source |
 | ----- | ----- | ----- | ----- | ----- |
-| FR-CON-01 | A guest can send a contact message | P2 | With first name, last name, a valid email, a subject and a message of 50 to 250 characters, clicking Send shows the text `<TBD-A7>` `[verify]` and `POST /messages` returns 200 | Screen: Contact; API: POST /messages |
+| FR-CON-01 | A guest can send a contact message | P2 | With first name, last name, a valid email, a subject and a message of 50 to 250 characters, clicking Send shows "Thanks for your message! We will contact you shortly.", hides the form, and `POST /messages` returns 200 `[verify: the text was seen as a signed-in customer, not as a guest]` | Screen: Contact; API: POST /messages; checked: V56 |
 | FR-CON-02 | The contact form rejects empty required fields | P2 | Clicking Send on an empty form shows "First name is required", "Last name is required", "Email is required", "Subject is required", "Message is required" | Screen: Contact |
-| FR-CON-03 | The contact form limits the message length | P2 | 49 characters → "Message must be minimal 50 characters" `[verify: only 9 characters was tried]`; 50 characters → accepted `[verify]`; 250 characters → accepted `[verify]`; 251 characters → rejected `[verify]`. (API limits: API-17) | Screen: Contact; spec: `maxLength: 250` |
-| FR-CON-04 | A signed-in customer does not re-enter name and email | P3 | Signed in, the form shows only Subject, Message and Attachment; the stored message carries the customer's user ID `[verify]` | Screen: Contact |
+| FR-CON-03 | The contact form limits the message length | P2 | 49 characters → "Message must be minimal 50 characters" and no request; 50 characters → accepted `[verify: 52 characters was tried]`; 250 characters → accepted `[verify]`; 251 characters → a message that names the 250-character limit, and no request. **Live:** with 251 characters Send does nothing and shows no message (possible defect D46). (API limits: API-17) | Screen: Contact; spec: `maxLength: 250`; checked: V56 |
+| FR-CON-04 | A signed-in customer does not re-enter name and email | P3 | Signed in, the form shows only Subject, Message and Attachment; the stored message carries the customer's user ID and full name | Screen: Contact; checked: V56 |
 | FR-CON-05 | A sent message reaches the admin | P2 | A sent message appears in `/admin/messages` with the sender's name, the subject and the status "NEW" | Screen: Admin messages |
-| FR-CON-06 | A message can carry an attachment | P3 | The form has a file field "Attachment"; the accepted file types and sizes are `<TBD-A7>` `[verify]`; a file outside them is rejected with a message `[verify]` | Screen: Contact; API: POST /messages/{messageId}/attach-file |
+| FR-CON-06 | A message can carry an attachment | P3 | The form has a file field "Attachment" with the hint "Only files with the txt extension are allowed, and files must be 0kb."; a file that is not empty → "File should be empty." and nothing is sent; an empty `.txt` file is sent with `POST /messages/{messageId}/attach-file` → 200 `{"success":true}`. A file with another extension is rejected `[verify: only a non-empty .pdf was tried, and it got the "empty" message]` | Screen: Contact; API: POST /messages/{messageId}/attach-file; checked: V57 |
 
 ### 3.8 Administration (ADM)
 
 | ID | Requirement | Priority | Acceptance criteria | Source |
 | ----- | ----- | ----- | ----- | ----- |
-| FR-ADM-01 | Only an admin can open the admin pages | P1 | A guest opening `/admin/dashboard` ends on `/auth/login`; a customer opening `/admin/dashboard` ends on `/auth/login`; an admin sees the page. The same holds for `/admin/users` and `/admin/orders` `[verify]` | Screen: Admin (redirects seen for the dashboard) |
-| FR-ADM-02 | The dashboard shows the latest orders | P2 | `/admin/dashboard` shows a table with Invoice Number, Billing Address, Invoice Date, Status and Total for orders with status AWAITING_FULFILLMENT | Screen: Admin dashboard |
-| FR-ADM-03 | An admin can manage brands | P2 | The list shows Id, Name, Slug. "Add Brand" with empty fields shows "Name is required" and "Slug is required". A new brand with a unique slug appears in the list `[verify]`; a slug that already exists is rejected (409 in the spec) `[verify]`; a brand can be renamed `[verify]`; a brand without products can be deleted `[verify]`; a brand that still has products cannot (409 in the spec) `[verify]` | Screen: Admin brands |
+| FR-ADM-01 | Only an admin can open the admin pages | P1 | A guest opening `/admin/dashboard`, `/admin/users`, `/admin/orders` or `/admin/brands` ends on `/auth/login`; a customer opening `/admin/dashboard`, `/admin/users` or `/admin/orders` ends on `/auth/login` and stays signed in; an admin sees the page | Screen: Admin; checked: V11, V58 |
+| FR-ADM-02 | The dashboard shows the latest orders | P2 | `/admin/dashboard` shows a table with Invoice Number, Billing Address, Invoice Date, Status and Total for orders with status AWAITING_FULFILLMENT. (An order leaves this status by itself within minutes, D48) | Screen: Admin dashboard |
+| FR-ADM-03 | An admin can manage brands | P2 | The list shows Id, Name, Slug. "Add Brand" with empty fields shows "Name is required" and "Slug is required". A new brand with a unique slug shows "Brand saved!" and appears in the list; a slug that already exists → 409 "A brand already exists with this slug."; renaming a brand shows "Brand saved!" and the list shows the new name; deleting a brand without products shows "Brand deleted." and removes the row; a brand that still has products cannot be deleted (409 in the spec) `[verify: not executed, it would risk shared data]` | Screen: Admin brands; checked: V59 |
 | FR-ADM-04 | An admin can manage products | P2 | The list shows Id, Name, Stock, Price with 9 rows per page and a search. A product can be added with name, description, stock, price, brand, category and image `[verify]` | Screen: Admin products |
-| FR-ADM-05 | An admin can change an order's status | P2 | The order details offer AWAITING_FULFILLMENT, ON_HOLD, AWAITING_SHIPMENT, SHIPPED, COMPLETED; choosing one and clicking "Update status" stores it and the list shows the new status `[verify]`. (Cosmetic: the date field is labelled "Invoice Number", difference D13) | Screen: Admin order details |
+| FR-ADM-05 | An admin can change an order's status | P2 | The order details offer AWAITING_FULFILLMENT, ON_HOLD, AWAITING_SHIPMENT, SHIPPED, COMPLETED; choosing one and clicking "Update status" shows "Status updated!" and the value is still shown after a reload. The status also changes without an admin: from AWAITING_FULFILLMENT to AWAITING_SHIPMENT within about 6 minutes of the order (D48). (Cosmetic: the date field is labelled "Invoice Number", D13) | Screen: Admin order details; checked: V47, V60 |
 | FR-ADM-06 | An admin can list and search users | P2 | `/admin/users` lists Id, Name, Email with 15 rows per page; searching a name shows only matching users | Screen: Admin users; API: GET /users/search |
 | FR-ADM-07 | An admin can read contact messages | P3 | `/admin/messages` lists Name, Subject, Status, Date; "Details" opens the message and allows a reply `[verify]` | Screen: Admin messages |
 | FR-ADM-08 | An admin can view sales reports | P3 | Reports → Statistics shows tables for best-selling categories, most purchased products and customers by country | Screen: Admin reports |
@@ -230,126 +232,149 @@ Base URL `https://api.practicesoftwaretesting.com`. Bodies are JSON. Protected e
 | API-03 | Registration validates and creates a user | P1 | Valid body → 201 with `id`, `first_name`, `last_name`, `email`, `address`; no `password` field in the answer. Required fields are `first_name`, `last_name`, `email`, `password`: an empty body → 422 with exactly these 4 keys, each "The <field> field is required." Duplicate email → 409. Length limits: first name 40 characters accepted `[verify]`, 41 → 422 "The first name field must not be greater than 40 characters."; last name 20, phone 24, street 70, city 40, state 40, country 40, postal code 10, house number 10, email 256 characters `[verify, from the spec]` | API: POST /users/register |
 | API-04 | Protected endpoints reject requests without a valid token | P1 | `GET /users/me`, `GET /invoices`, `GET /favorites`, `POST /favorites`, `GET /messages` with no token or a malformed token → 401 `{"message":"Unauthorized"}` | API: security `apiAuth` |
 | API-05 | Admin endpoints reject a customer token | P1 | `GET /users`, `GET /reports/total-sales-of-years` with a customer token → 403 `{"message":"Forbidden"}` | API: GET /users, GET /reports/* |
-| API-06 | A token can be refreshed and expires | P2 | `GET /users/refresh` → 200 with a new `access_token`; the old token then gets 401. A token older than 300 seconds gets 401 `[verify]` | API: GET /users/refresh |
+| API-06 | A token can be refreshed and expires | P2 | `GET /users/refresh` → 200 with a new `access_token`; the old token then gets 401, and a refresh with the old token → 401 `{"message":"Token is not valid"}`. A token gets 200 at 290 seconds and 401 at 310 seconds; a refresh with that expired token still → 200 with a new token. A refresh with no token or a malformed token → 401. **Live:** 500 "Server Error" (possible defect D24). Two logins of one account get independent tokens | API: GET /users/refresh; checked: V12, V13, V68 |
 | API-07 | Logout invalidates the token | P1 | `GET /users/logout` → 200 `{"message":"Successfully logged out"}`; the same token then gets 401 on `GET /users/me` | API: GET /users/logout |
 | API-08 | The product list is paged | P1 | `GET /products` → 200 with `current_page`, `data`, `from`, `to`, `per_page` = 9, `total`, `last_page` = ceil(total / 9); `?page=2` returns the next 9; a page beyond `last_page` → 200 with an empty `data`. (The UI sends `"page":"0"` for the first page and gets `current_page` 1, difference D11) | API: GET /products |
-| API-09 | The product list can be filtered and sorted | P2 | `by_category`, `by_brand`, `between=price,<min>,<max>`, `is_rental`, `sort=<name or price>,<asc or desc>` each restrict or order `data` as named. `GET /products/search?q=<text>`: every returned name contains the text in any letter case; an empty `q` → 200 with 0 products. The same filters work with the `QUERY` method and a JSON body | API: GET and QUERY /products, /products/search |
+| API-09 | The product list can be filtered and sorted | P2 | `by_category` (sub-category IDs; a parent ID alone returns 0 products, D27), `by_brand`, `between=price,<min>,<max>` (both limits inclusive), `is_rental`, `sort=<name or price>,<asc or desc>` each restrict or order `data` as named, across all pages. An unknown `sort` value or a `page` that is not a number → 200 with the first page of the default list (D28). `GET /products/search?q=<text>`: every returned name contains the text in any letter case, and every product whose name contains it is returned (**live:** D18); an empty or missing `q` → 200 with 0 products. The same filters work with the `QUERY` method and a JSON body | API: GET and QUERY /products, /products/search; checked: V20 to V23, V25, V67 |
 | API-10 | A product can be read by ID | P1 | `GET /products/{id}` → 200 with `id`, `name`, `description`, `price` (number), `in_stock` (boolean), `brand`, `category`, `product_image`; unknown ID → 404 `{"message":"Requested item not found"}` | API: GET /products/{productId} |
 | API-11 | A cart can be created, filled, changed and deleted | P1 | `POST /carts` → 201 with `id`. `POST /carts/{id}` with `product_id` and `quantity` → 200 `{"result":"item added or updated"}`. `GET /carts/{id}` → 200 with `cart_items[]` holding `quantity`, `product_id`, `product`. `PUT /carts/{id}/product/quantity` → 200. `DELETE /carts/{id}/product/{productId}` → 204. `DELETE /carts/{id}` → 204, then `GET` → 404. No token is needed (see Q36) | API: /carts |
-| API-12 | The cart validates its input | P2 | Quantity 0 or −1 → 422 "The quantity field must be at least 1."; quantity 1 and 99 → 200; quantity 100 → `<TBD-A7>` `[verify]`; quantity 1.5 or text → 422 `[verify]`; missing quantity → 422 "The quantity field is required."; unknown product → 422 "The selected product id is invalid."; unknown cart → 404; a product with `in_stock = false` → rejected `[verify]` | API: /carts |
-| API-13 | An order can be placed from a cart | P1 | `POST /invoices` with a token, a `cart_id` holding at least 1 item, `billing_street`, `billing_city`, `billing_state`, `billing_country`, `billing_postal_code`, a `payment_method` and `payment_details` → 201 with `id`, `invoice_number` matching `INV-\d{10}`, `user_id` = the caller, and `total` = `subtotal` minus discounts (with no discount: the sum of quantity × price) `[verify: seen once in the browser, response not saved]`. Without a token → 401 `[verify]`. A missing billing field, a `payment_method` outside the 5 values, an unknown `cart_id` or an empty cart → 4xx and no invoice `[verify]`. The same cart sent twice does not create a second invoice `[verify]` | API: POST /invoices |
-| API-14 | A customer can read only their own invoices | P1 | `GET /invoices` with a customer token lists only invoices whose `user_id` is the caller. `GET /invoices/{id}` and `GET /invoices/{invoice_number}/download-pdf` for another customer's invoice → status 403 or 404 `[verify]` and a body with no field of that invoice. In the same test the owner reads the invoice with 200 (positive control) | API: GET /invoices, GET /invoices/{invoiceId} |
-| API-15 | A customer can read and change only their own user record | P1 | `GET /users/{own id}` → 200. `GET /users/{other id}` → 404 `{"error":"You are not authorized to view this user."}` (seen; 403 would also be acceptable, difference D6). `PUT`, `PATCH` and `DELETE /users/{other id}` → status 403 or 404 `[verify]` and the other record is unchanged | API: /users/{userId} |
-| API-16 | Favourites are per customer and unique | P2 | `POST /favorites` → 201 with `id`, `product_id`, `user_id`; the same product again → 409 `{"message":"Duplicate Entry"}`; `GET /favorites` lists only the caller's; `DELETE /favorites/{id}` → 204. `GET` or `DELETE /favorites/{id}` for another customer's favourite → status 403 or 404 `[verify]` and the favourite still exists | API: /favorites |
-| API-17 | A contact message is validated and stored | P2 | `POST /messages` with `subject` and `message` (and `name`, `email` when not signed in) → 200 with `id` and `status` = "NEW"; missing subject or message → 422 "The subject field is required." / "The message field is required."; a message of 251 characters → 422 `[verify]`; a message of 49 characters → 422 `[verify]` (seen: 200, difference D3). `GET /messages/{id}` for another customer's message → status 403 or 404 `[verify]` | API: /messages |
+| API-12 | The cart validates its input | P2 | Quantity 0 or −1 → 422 "The quantity field must be at least 1."; quantity 1 and 99 → 200; quantity 100 → 422 "The quantity field must not be greater than 99."; quantity 1.5 or text → 422 "The quantity field must be an integer."; missing quantity → 422 "The quantity field is required."; unknown product → 422 "The selected product id is invalid."; unknown cart → 404 (`GET`: "Requested item not found"; `POST`: "Cart not found"). The stored quantity of a line never exceeds 99, and a product with `in_stock = false` → 422. **Live:** adding 99 and then 1 of the same product stores 100 (possible defect D30); an out-of-stock product → 200 (possible defect D31) | API: /carts; checked: V31, V32, V33 |
+| API-13 | An order can be placed from a cart | P1 | `POST /invoices` with a token, a `cart_id` holding at least 1 item, `billing_street`, `billing_city`, `billing_state`, `billing_country`, `billing_postal_code`, a `payment_method` and `payment_details`, where city and state are the values `GET /postcode-lookup` returns for that country and postal code (D33) → 201 with `id`, `invoice_number` matching `INV-\d{10}`, `user_id` = the caller, and `subtotal` = `total` = the sum of quantity × price when there is no discount (2 × 14.15 → 28.3). Without a token → 401. Missing `cart_id`, `billing_street`, `billing_city`, `billing_country`, `payment_method` or `payment_details` → 422 naming the field; a `payment_method` outside the 5 values → 422 "The selected payment method is invalid."; a city or state that does not match the lookup → 422 "The billing_country does not match the entered address. The city does not belong to the selected country."; an unknown `cart_id` → 404. Missing `billing_postal_code` or `billing_state`, an empty cart, and a cart that was already ordered → 4xx. A request that is refused leaves no invoice behind. **Live:** no postal code or no state → 201 (possible defect D34); an empty cart → 201 with total 0 (possible defect D35); the same cart twice → 2 invoices (possible defect D37); an unknown cart (404) and a credit card with empty details (500) each leave an invoice without payment behind (possible defect D36) | API: POST /invoices; checked: V38 to V42 |
+| API-14 | A customer can read only their own invoices | P1 | `GET /invoices` with a customer token lists only invoices whose `user_id` is the caller. `GET /invoices/{id}` for another customer's invoice → 404 `{"message":"Requested item not found"}`; without a token → 401. `GET /invoices/{invoice_number}/download-pdf` and `/download-pdf-status` for another customer's invoice → 403 or 404 and no file. **Live:** another customer gets 200 and the PDF (possible defect D41). In the same test the owner reads the invoice with 200 (positive control) | API: GET /invoices, GET /invoices/{invoiceId}, GET /invoices/{invoice_number}/download-pdf; checked: V50, V51 |
+| API-15 | A customer can read and change only their own user record | P1 | `GET /users/{own id}` → 200. `GET /users/{other id}` → 404 `{"error":"You are not authorized to view this user."}` (403 would also be acceptable, D6). `PUT` and `PATCH /users/{other id}` → 403 `{"error":"You can only update your own data."}`; `DELETE /users/{other id}` with a customer token → 403 `{"message":"Forbidden"}`; the other record is unchanged. A `PATCH` of the caller's own `role` does not give admin rights (`GET /users` stays 403). `PUT /users/{own id}` works without a `password` field | API: /users/{userId}; checked: V48, V49 |
+| API-16 | Favourites are per customer and unique | P2 | `POST /favorites` → 201 with `id`, `product_id`, `user_id`; the same product again → 409 `{"message":"Duplicate Entry"}`; an unknown product → 422 "The selected product id is invalid."; `GET /favorites` lists only the caller's; `DELETE /favorites/{id}` → 204. `GET` or `DELETE /favorites/{id}` for another customer's favourite → 403 or 404 and the favourite still exists. **Live:** `GET` → 200 with the favourite; `DELETE` → 204 although nothing is deleted (possible defect D42) | API: /favorites; checked: V53 |
+| API-17 | A contact message is validated and stored | P2 | `POST /messages` with `subject` and `message` (and `name`, `email` when not signed in) → 200 with `id` and `status` = "NEW"; missing subject or message → 422 "The subject field is required." / "The message field is required."; a message of 251 characters → 422 "The message field must not be greater than 250 characters."; a subject of 121 characters → 422 "The subject field must not be greater than 120 characters."; a message of 49 characters → 422; a guest message without `email` → 422. **Live:** 49 characters → 200 (possible defect D3); no `email` → 200 (possible defect D45). `GET /messages` lists only the caller's messages; `GET /messages/{id}` for another customer's message returns no field of it (seen: 200 with `[]`); without a token → 401 | API: /messages; checked: V54, V56 |
 | API-18 | Error answers have a fixed status and body per error class | P2 | Unknown ID → 404 `{"message":"Requested item not found"}`; unsupported method → 405 `{"message":"Method is not allowed for the requested route"}`; no or bad token → 401 `{"message":"Unauthorized"}`; wrong role → 403 `{"message":"Forbidden"}`; every error body is valid JSON. (Login errors use the key `error` and two 422 shapes exist, difference D17) | API: all |
-| API-19 | The payment check validates the payment details | P2 | Valid details → 200 `{"message":"Payment was successful"}`; credit card with a bad number, a past expiry or a bad CVV → 422 with one message per field; an empty body → 422 `[verify]` (seen: 200, difference D4); a method outside the 5 values → 422 `[verify]` | API: POST /payment/check |
-| API-20 | Only an admin can delete catalog and user records | P2 | `DELETE /brands/{id}`, `/categories/{id}`, `/products/{id}`, `/users/{id}` without a token → 401 `[verify]`; with a customer token → 403 `[verify]`; with an admin token → 204 (seen for users; `[verify]` for the others); deleting a brand or category that is still used → 409 `[verify]` | API: DELETE endpoints (security `apiAuth`; 409 "Returns when the entity is used elsewhere") |
-| API-21 | Guest checkout through the API is either supported or refused, not half-done | P3 | `POST /invoices/guest` (no token; body as API-13 plus `guest_email`, `guest_first_name`, `guest_last_name`) → `<TBD-A7>` `[verify]`. If it creates an invoice, the invoice has no `user_id` of another customer and is not listed for any customer | API: POST /invoices/guest; Assumption `[verify]` |
-| API-22 | Only an admin can create or change catalog records and order status | P1 | `POST`, `PUT` and `PATCH` on `/brands`, `/categories` and `/products`, and `PUT /invoices/{id}/status`, `PUT /messages/{id}/status`: without a token → 401 `[verify]`; with a customer token → 403 `[verify]`; with an admin token → 2xx. (The spec lists no token for the brand, category and product writes, difference D20) | Assumption `[verify]`; API: write endpoints |
+| API-19 | The payment check validates the payment details | P2 | Valid details → 200 `{"message":"Payment was successful"}`. Formats: card number `dddd-dddd-dddd-dddd`, expiry `MM/YYYY` after today, CVV 3 or 4 digits, holder name letters and spaces; bank name letters and spaces, account number digits; gift card number 16 letters or digits, validation code 4 letters or digits. A value outside its format, or a missing detail → 422 with one message per field under `errors["payment_details.<field>"]`. An empty body → 422; a method outside the 5 values → 422; `monthly_installments` other than 3, 6, 9 or 12 → 422. **Live:** these three → 200 (possible defects D4 and D38) | API: POST /payment/check; checked: V44 |
+| API-20 | Only an admin can delete catalog and user records | P2 | `DELETE /brands/{id}`, `/categories/{id}`, `/products/{id}`, `/users/{id}` without a token → 401 `{"message":"Unauthorized"}`; with a customer token → 403 `{"message":"Forbidden"}`; with an admin token → 204 (seen for a brand, a category and users; `[verify]` for a product). Deleting a user that is still used → 409 "Seems like this customer is used elsewhere."; deleting a brand or category that is still used → 409 `[verify: not executed, it would risk shared data]` | API: DELETE endpoints; checked: V61 |
+| API-21 | Guest checkout through the API creates an order that belongs to no customer | P3 | `POST /invoices/guest` (no token; body as API-13 plus `guest_email`, `guest_first_name`, `guest_last_name`) → 201 with `user_id` null; without `guest_email` → 422 "The guest email field is required."; the invoice is in no customer's list, and `GET /invoices/{id}` for it → 401 without a token and 404 with a customer token | API: POST /invoices/guest; checked: V46 |
+| API-22 | Only an admin can create or change catalog records and order status | P1 | `POST`, `PUT` and `PATCH` on `/brands`, `/categories` and `/products`, and `PUT /invoices/{id}/status`, `PUT /messages/{id}/status`, `POST /messages/{id}/reply` for a record of another user: without a token → 401; with a customer token → 403; with an admin token → 2xx. A status outside the list → 422 "The selected status is invalid."; a `status_message` shorter than 5 or longer than 50 characters → 422. **Live:** `POST` and `PUT` on `/brands` and `/categories` succeed without a token (201, 200), and product writes without a token answer 422 or 404 instead of 401 (possible defect D44); any customer token changes the status of any order (possible defect D40) and of any message, and can reply to any message (possible defect D43) | API: write endpoints; checked: V52, V54, V62 |
 
 ## 5. Non-functional requirements
 
 | ID | Category | Requirement | Measure |
 | ----- | ----- | ----- | ----- |
-| NFR-01 | Performance (API) | Catalog reads answer within a time limit | 95th percentile of `GET /products` response time ≤ 2 000 ms over 30 requests sent one after another (no parallel load, section 2.3) `[verify: the target is an assumption]` |
+| NFR-01 | Performance (API) | Catalog reads answer within a time limit | 95th percentile of `GET /products` response time ≤ 2 000 ms over 30 requests sent one after another (no parallel load, section 2.3). Measured in A7: 701 ms. The 2 000 ms target is an assumption: there is no stakeholder to set it |
 | NFR-02 | Performance (UI) | The home page becomes usable within a time limit | On Chromium desktop, the first product card is visible ≤ 5 seconds after navigation starts, in 9 of 10 runs `[verify: the target is an assumption]` |
-| NFR-03 | Security (transport) | All traffic is encrypted | Every request made by the UI uses `https://`; `http://practicesoftwaretesting.com` redirects to HTTPS (status 301 or 308) `[verify]` |
+| NFR-03 | Security (transport) | All traffic is encrypted | Every request made by the UI uses `https://`; `http://practicesoftwaretesting.com` and `http://api.practicesoftwaretesting.com` redirect to HTTPS (status 301 or 308). **Live:** the API redirects (301); the UI answers 200 over plain HTTP (possible defect D47) |
 | NFR-04 | Security (secrets) | Passwords are never returned or shown | The answers of `POST /users/register`, `POST /users/login`, `GET /users/me` and `GET /users/{id}` contain no `password` field; the password inputs on Login, Register and Profile have `type="password"` until the show button is clicked. (The admin Add User form shows the password as plain text, difference D16, FR-ADM-10) |
-| NFR-05 | Security (session) | Sessions are short-lived | `expires_in` = 300 seconds; a request with a token older than 300 seconds returns 401 `[verify]` |
-| NFR-06 | Security (access control) | A user can reach only their own data | 0 of the cross-user requests in API-14 (invoices, invoice PDF), API-15 (user record), API-16 (favourites) and API-17 (messages) return or change another user's data. Carts are not covered: they have no owner (Q36) |
-| NFR-07 | Security (privacy) | The app does not reveal which emails are registered | Login returns the same message for an unknown email and for a wrong password (seen: "Invalid email or password"). Forgot password returns the same status and body for a registered and an unknown email `[verify]` (seen for unknown: 422 "The selected email is invalid.", difference D5) |
+| NFR-05 | Security (session) | Sessions are short-lived | `expires_in` = 300 seconds; a token gets 200 at 290 seconds and 401 at 310 seconds; a token that was refreshed or logged out gets 401 at once |
+| NFR-06 | Security (access control) | A user can reach only their own data | 0 of the cross-user requests in API-14 (invoice, invoice PDF), API-15 (user record), API-16 (favourite), API-17 (message) and API-22 (order status, message status, message reply) return or change another user's data. **Live:** 5 of them do: invoice PDF (D41), favourite (D42), order status (D40), message status and message reply (D43). Carts are not covered: they have no owner (Q36) |
+| NFR-07 | Security (privacy) | The app does not reveal which emails are registered | Login returns the same message for an unknown email and for a wrong password ("Invalid email or password"). Forgot password returns the same status and body for a registered and an unknown email. **Live:** 200 for a registered email and 422 "The selected email is invalid." for an unknown one (possible defect D5) |
 | NFR-08 | Accessibility | Key pages have no serious accessibility problems | 0 axe-core violations of impact "critical" or "serious" for WCAG 2.1 A and AA on Home, Login, Register, Product details and Cart |
 | NFR-09 | Accessibility (forms) | Every form field has a label | 100% of visible inputs on Login, Register, Contact and Checkout have an accessible name (axe rule `label` passes) |
 | NFR-10 | Compatibility | The main journey works in three browser engines | All P1 UI tests pass on current Chromium, Firefox and WebKit at 1366 × 900 |
 | NFR-11 | Localisation | The UI is offered in 7 languages | The language menu lists DE, EL, EN, ES, FR, NL, TR; choosing DE shows "Kontakt" and "Einloggen" in the header without a reload |
-| NFR-12 | Reliability | The main journey causes no server errors | 0 responses with status ≥ 500 during the P1 end-to-end journey (browse → cart → checkout → invoice) when it is completed within 300 seconds. (A 500 on `GET /users/refresh` was seen in a longer session, difference D12, FR-AUTH-17) |
+| NFR-12 | Reliability | The main journey causes no server errors | 0 responses with status ≥ 500 during the P1 end-to-end journey (browse → cart → checkout → invoice) when it is completed within 300 seconds. (500 answers seen outside the journey: refresh with no token, D24; order by credit card with empty details, D36) |
 | NFR-13 | Data integrity | Money is shown and calculated to the cent | Every price and total has exactly 2 decimals; with no discount, cart total and invoice total equal the sum of quantity × unit price with a difference of 0.00 |
-| NFR-14 | Usability (feedback) | Every user action that changes data gives feedback | Add to cart, update quantity, remove line, update profile and place order each show their message from section 3 within 3 seconds `[verify: the target is an assumption]` |
-| NFR-15 | Usability (navigation) | An unknown address tells the user so | Opening a URL that matches no route shows a "not found" page with the text `<TBD-A7>` `[verify]` (seen: silent redirect to the home page and a console error, difference D9) |
+| NFR-14 | Usability (feedback) | Every user action that changes data gives feedback | Add to cart, update quantity, remove line, update profile and place order each show their message from section 3 within 3 seconds `[verify: the target is an assumption]`; an action that fails shows an error message. **Live:** no message when an order fails after the session expired (D50) and when a 251-character contact message is sent (D46) |
+| NFR-15 | Usability (navigation) | An unknown address does not leave the user on a broken page | Opening a URL that matches no route ends on the home page `/` with the product list. (No "not found" page exists, D9) |
 
 ## 6. Open questions
 
-Every item is an assumption or an unexplained observation. Each is checked in the live app in task A7.
+### 6.1 Answered in task A7
 
-| # | Question | Requirement | Why it is open |
+The record of each check, with its evidence, is `docs/evidence/a7-verification.md` (items V01 to V70).
+
+| Question | Answered by | Question | Answered by | Question | Answered by |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| Q1 | V01 | Q16 | V16, V18 | Q32 | V23 |
+| Q2 | V02, V03 | Q17 | V47 | Q33 | V24 |
+| Q3 | V07 | Q18 | V55 | Q35 | V09 |
+| Q4 | V08 | Q21 | V12, V13 | Q37 | V14 |
+| Q5 | V10 | Q22 | V49 to V54 | Q38 | V31, V32 |
+| Q6 | V19 | Q23 | V44 | Q39 | V11, V58 |
+| Q7 | V21 | Q27 | V04 | Q40 | V29 |
+| Q8 | V26, V30 | Q28 | V05 | Q42 | V38 to V42 |
+| Q9 | V27 | Q29 | V06 | Q43 | V46 |
+| Q10 | V35 | Q30 | V20 | Q44 | V52, V54, V62 |
+| Q11 | V34 | Q31 | V22 | Q15 | V42 |
+| Q12 | V36 | Q13 | V37, V38 | Q14 | V43, V44 |
+
+### 6.2 Still open
+
+| # | Question | Requirement | Why it is still open |
 | - | ----- | ----- | ----- |
-| Q1 | Where does the UI go after a successful registration? | FR-AUTH-01 | Registration was done through the API, not the form |
-| Q2 | Is a date of birth exactly 18 years ago accepted, and is there an upper limit of 75 years? | FR-AUTH-05 | Only age 17 was tried; the upper limit is only in the spec text |
-| Q3 | Should a malformed email be rejected at registration? | FR-AUTH-07 | The spec says `format: email`; the API accepted `not-an-email` (D2) |
-| Q4 | After how many failed logins is an account locked, what is the answer, and when does the counter reset? | FR-AUTH-11 | The spec lists 423 but gives no count |
-| Q5 | What does forgot-password answer for a registered email, and does it really set the password to a fixed value? | FR-AUTH-13, NFR-07 | Spec text (D15); only an unknown email was tried |
-| Q6 | Are « and » disabled at the ends of the list? | FR-CAT-02 | The paging step of the exploration script failed |
-| Q7 | Does a parent category filter include its sub-categories? | FR-CAT-08 | Only a sub-category was ticked |
-| Q8 | Can the quantity go above 99 or below 1 by typing, on the product page and in the cart? What does the field show? | FR-PROD-02, FR-CART-05 | Only the `min` and `max` attributes were seen |
-| Q9 | What does the UI show for an unknown product ID? | FR-PROD-07 | Not tried |
-| Q10 | After a login at checkout step 2, is the cart kept and does the flow continue? | FR-CHK-01 | Not tried in the checkout flow |
-| Q11 | What should an empty cart show? | FR-CART-08 | Seen: nothing (D8) |
-| Q12 | Are all 6 billing fields required? | FR-CHK-03 | Only State was emptied |
-| Q13 | Is the billing address meant to come from the profile or from the postcode lookup? | FR-CHK-04 | The lookup replaced the profile data (D7) |
-| Q14 | Is "Check payment" disabled for Credit Card with empty fields? What are the exact card formats? | FR-CHK-06, FR-CHK-07 | The button looked enabled in one screenshot; formats are not in the spec |
-| Q15 | Is the cart empty after an order? | FR-CHK-11 | Not checked |
-| Q16 | Does a password change take effect at once, and are a wrong confirmation and a weak password rejected? | FR-ACC-05 | Not tried, to keep the test account stable |
-| Q17 | When is "Download PDF" enabled? | FR-ACC-09 | Seen disabled; the status call returned 400 |
-| Q18 | What columns does My messages show? | FR-ACC-10 | The list was empty |
-| Q19 | What is the success text of the contact form? Are 49, 50, 250 and 251 characters handled as stated, in the UI and in the API? | FR-CON-01, FR-CON-03, API-17 | No valid message was sent through the form; the API accepted 49 (D3) |
-| Q20 | Do brand, category, product and user create, edit and delete work as described, and does the order status change persist? | FR-ADM-03, FR-ADM-04, FR-ADM-05, FR-ADM-07, FR-ADM-09, FR-ADM-10 | Admin pages were only read |
-| Q21 | Does a token stop working after 300 seconds, and why did refresh return 500? | API-06, NFR-05, NFR-12 | Seen once in a long session (D12) |
-| Q22 | What does the API return for another customer's invoice, invoice PDF, user record, favourite and message? | API-14, API-15, API-16, API-17, NFR-06 | Needs a second account |
-| Q23 | Should the payment check reject an empty body and an unknown method? | API-19 | An empty body returned 200 (D4) |
-| Q24 | Which status do no token and a customer token get on admin-only DELETE endpoints? Is an in-use brand refused with 409? | API-20 | Not tried |
-| Q25 | Are the targets right: 2 000 ms (NFR-01), 5 seconds (NFR-02), 3 seconds (NFR-14)? Does plain HTTP redirect to HTTPS? | NFR-01, NFR-02, NFR-03, NFR-14 | No stakeholder; not tried |
-| Q26 | On what schedule is the demo database reset? | Section 2.2 | Seen once: reset at 11:00:17 UTC |
-| Q27 | Is registration without `dob`, phone or address accepted by the API, and does that skip the 18-year rule? | FR-AUTH-05, API-03 | The API requires only 4 fields (D19) |
-| Q28 | Are a password without a digit and one without a lowercase letter rejected, and with which messages? | FR-AUTH-03 | Not probed |
-| Q29 | Should the registration form say 6 or 8 characters? | FR-AUTH-03 | Help text 8, error text 6, API 8 (D1) |
-| Q30 | What is the search rule: substring, whole word or word start? | FR-CAT-03, API-09 | "hammer" did not return "Sledgehammer" (D18) |
-| Q31 | Are both ends of the price range inclusive? | FR-CAT-10 | No product at a limit was checked |
-| Q32 | Does sorting hold across pages and with mixed letter case? | FR-CAT-06 | Only the first 4 names were seen |
-| Q33 | What do "Compare Now" and "Clear All" do? | FR-CAT-16 | Only the bar was seen |
-| Q34 | Which attachments does the contact form accept? | FR-CON-06 | Not tried |
-| Q35 | Does a disabled account get 403 at login? | FR-AUTH-16 | Spec only |
-| Q36 | Is it intended that anyone who knows a cart ID can read, change and delete the cart without a token? | API-11, NFR-06 | No cart call needs a token |
-| Q37 | What does the UI do when the token expires while browsing and during checkout? | FR-AUTH-17 | Seen once: refresh 500 and order 422 (D12) |
-| Q38 | Does the API refuse an out-of-stock product, a quantity of 100, a decimal and text? | API-12 | Not probed |
-| Q39 | Do guests see `/auth/login` for `/account/profile` and `/account/invoices`, and guests and customers for `/admin/users` and `/admin/orders`? | FR-AUTH-14, FR-ADM-01 | Only `/account` and `/admin/dashboard` were tried |
-| Q40 | Does the cart badge show the sum of quantities or the number of lines? | FR-CART-01 | The badge value was read only with quantity 1 |
-| Q41 | When do `additional_discount_percentage`, `discount_percentage`, the eco discount and the location offer change a total? | FR-CART-03, API-13, NFR-13 | The fields exist; all were null or 0 |
-| Q42 | What does `POST /invoices` return for a missing field, a bad method, an unknown or empty cart, no token, and the same cart twice? | API-13, FR-CHK-09 | Not probed; no response was saved |
-| Q43 | Does guest checkout through `POST /invoices/guest` work? | API-21 | In the spec, not used by the UI |
-| Q44 | Can a guest or a customer create or change brands, categories, products and order status through the API? | API-22 | The spec lists no token for most of these writes (D20) |
-| Q45 | Does profile update reject an empty or over-long name and a duplicate email? Are the other length limits of the spec enforced? | FR-ACC-03, API-03 | Only first name 41 was probed |
-| Q46 | What should an unknown URL show? Is the admin redirect from `/account` intended? | NFR-15, FR-AUTH-18 | Seen: silent redirect (D9) |
-| Q47 | Does Change Password with empty fields give required-field messages? Is the admin Add User password meant to be visible? | FR-ACC-04, FR-ADM-10, NFR-04 | D14, D16 |
+| Q19 | Are exactly 50 and exactly 250 characters accepted by the contact form? Does a guest see the same success text? | FR-CON-01, FR-CON-03 | A sent message cannot be deleted; the two limits are tried once by the automated boundary tests |
+| Q20 | Do product, category and user create and edit work in the admin UI, and can an admin reply to a message? | FR-ADM-04, FR-ADM-07, FR-ADM-09, FR-ADM-10 | Only brands and order status were tried in the UI |
+| Q24 | Is a brand or category that still has products refused with 409 on delete? | FR-ADM-03, API-20 | Not executed: a wrong answer would delete shared demo data |
+| Q25 | Are the time targets right: 2 000 ms (NFR-01), 5 seconds (NFR-02), 3 seconds (NFR-14)? | NFR-01, NFR-02, NFR-14 | No stakeholder |
+| Q26 | On what schedule is the demo database reset? | Section 2.2 | Not visible from outside; no reset between 11:00 and 11:58 UTC |
+| Q34 | Is an empty file with an extension other than `.txt` refused, and with which message? | FR-CON-06 | Only non-empty files of another type were tried |
+| Q36 | Is it intended that anyone who knows a cart ID can read, change and delete the cart without a token? | API-11, NFR-06 | A design question; kept as a risk |
+| Q41 | When do `additional_discount_percentage`, `discount_percentage`, the eco discount and the location offer change a total? | FR-CART-03, API-13, NFR-13 | No cart or product with a discount was found |
+| Q45 | Are the other length limits of the spec enforced (street 70, city 40, state 40, country 40, postal code 10, house number 10, email 256 characters)? | API-03 | Only first name, last name and phone were tried |
+| Q46 | Is the redirect of an admin away from `/account` intended? Is a silent redirect the intended answer to an unknown URL? | FR-AUTH-18, NFR-15 | No stakeholder |
+| Q47 | Is the admin Add User password meant to be visible? | FR-ADM-10, NFR-04 | D16; no stakeholder |
+| Q48 | How long after an order is the PDF ready, and what moves an order to AWAITING_SHIPMENT? | FR-ACC-09, FR-ADM-05 | Seen: between 1 and 6 minutes; the trigger is not visible from outside |
+| Q49 | What is the search rule? | FR-CAT-03, API-09 | "ham" and "mer" find "Sledgehammer", "hammer" and "edge" do not; no rule explains all four |
+| Q50 | Is the rule "city and state must come from the postcode lookup" intended for real customers? | FR-CHK-04, API-13 | A real address is refused; the lookup invents its answers |
 
-## 7. Differences found so far
+## 7. Differences
 
-A difference is not yet a defect. Task A7 checks each one again and classifies it as a possible defect or an SRS gap.
+Each difference was checked in task A7 and given a class. The classes are a draft by the AI and are confirmed by me in `docs/00-ai-review-log.md`.
+
+- **Possible defect**: the app breaks a rule stated by the API spec, by the app's own text, or by a security or data-integrity requirement. The requirement keeps the expected behaviour and names the difference; a test for it is expected to fail on the normal version.
+- **SRS gap**: the SRS said nothing, or assumed something with no source. The requirement now describes what the app does.
+- **Explained**: an earlier observation that turned out to be caused by other differences.
 
 ### 7.1 Between the UI, the API and the expected behaviour
 
-| # | Difference | Requirement | Question |
-| - | ----- | ----- | ----- |
-| D1 | Register: help text says 8 characters, error text says 6, the API enforces 8 | FR-AUTH-03 | Q29 |
-| D2 | `POST /users/register` accepts an email without "@" (201) | FR-AUTH-07 | Q3 |
-| D3 | Contact: the UI needs 50 characters, the API accepts 49 | FR-CON-03, API-17 | Q19 |
-| D4 | `POST /payment/check` with an empty body returns 200 "Payment was successful" | API-19 | Q23 |
-| D5 | Forgot password tells a guest whether an email is registered | NFR-07, FR-AUTH-13 | Q5 |
-| D6 | Another user's record: 404 with an authorisation text, where 403 is the usual answer | API-15 | Q22 |
-| D7 | Checkout billing: the postcode lookup replaces the saved profile address | FR-CHK-04 | Q13 |
-| D8 | The empty cart page shows no message | FR-CART-08 | Q11 |
-| D9 | An unknown URL redirects to the home page with no message | NFR-15 | Q46 |
-| D10 | The brief's spec URL `/docs/api-docs.json` returns 404; the spec is at `/docs` | — (documentation) | — |
-| D11 | The UI lists products with the method `QUERY` and sends `"page":"0"`; the API answers `current_page` 1 | API-08, API-09 | — |
-| D12 | Session longer than 300 seconds: `GET /users/refresh` → 500, `POST /invoices` → 422 | FR-AUTH-17, NFR-12 | Q21, Q37 |
-| D13 | Admin order details: the date field is labelled "Invoice Number" | FR-ADM-05 | — |
-| D14 | Change Password with empty fields shows "Your current password does not matches with the password." | FR-ACC-04 | Q47 |
-| D15 | The spec says forgot-password "actually sets the password to `welcome02`": anyone could reset any account to a known password | FR-AUTH-13 | Q5 |
-| D16 | Admin Add User shows the password field as plain text | FR-ADM-10, NFR-04 | Q47 |
-| D17 | Error bodies are not uniform: key `error` (login, other user's record) or `message` (others); two shapes of 422 body | API-18 | — |
-| D18 | Search "hammer" returns 6 products and not "Sledgehammer" | FR-CAT-03 | Q30 |
-| D19 | The registration form requires 12 fields, the API only 4 | FR-AUTH-02, API-03 | Q27 |
-| D20 | The spec lists no token for create and update of brands, categories and products | API-22 | Q44 |
+| # | Difference | Requirement | Class | Checked |
+| - | ----- | ----- | ----- | ----- |
+| D1 | Register: help text says 8 characters, error text says "minimal 6 characters", the API enforces 8 | FR-AUTH-03 | Possible defect | V06 |
+| D2 | `POST /users/register` accepts malformed emails (no "@", "@@", a space, no domain) with 201 | FR-AUTH-07 | Possible defect | V07 |
+| D3 | Contact: the UI needs 50 characters, the API accepts 49 | FR-CON-03, API-17 | Possible defect | A2 probe |
+| D4 | `POST /payment/check` with an empty body returns 200 "Payment was successful" | API-19 | Possible defect | V44 |
+| D5 | Forgot password tells a guest whether an email is registered (200 or 422) | NFR-07, FR-AUTH-13 | Possible defect | V10 |
+| D6 | Another user's record: 404 with an authorisation text, where 403 is the usual answer | API-15 | SRS gap | V49 |
+| D7 | Checkout billing: the postcode lookup replaces the profile's street, city and state | FR-CHK-04 | Explained by D33 | V37 |
+| D8 | The empty cart page shows no text and no button | FR-CART-08 | SRS gap | V34 |
+| D9 | An unknown URL redirects to the home page with no message | NFR-15 | SRS gap | V65 |
+| D10 | The brief's spec URL `/docs/api-docs.json` returns 404; the spec is at `/docs` | — (documentation) | Documentation | A2 |
+| D11 | The UI lists products with the method `QUERY` and sends `"page":"0"`; the API answers `current_page` 1 | API-08, API-09 | SRS gap | V67 |
+| D12 | Session longer than 300 seconds: `GET /users/refresh` → 500, `POST /invoices` → 422 | FR-AUTH-17, NFR-12 | Explained by D24, D33 and D50 | V13, V14, V38 |
+| D13 | Admin order details: the date field is labelled "Invoice Number" | FR-ADM-05 | Possible defect | A2 |
+| D14 | Change Password with empty fields shows "Your current password does not matches with the password." (API: 400) | FR-ACC-04 | Possible defect | V17 |
+| D15 | Forgot password for a registered email changes the password at once: the old password stops working and the spec says the new one is a fixed value | FR-AUTH-13 | Possible defect | V10 |
+| D16 | Admin Add User shows the password field as plain text | FR-ADM-10, NFR-04 | Possible defect | A2 |
+| D17 | Error bodies are not uniform: key `error` or `message`; two shapes of 422 body; two texts for an unknown cart | API-18 | SRS gap | V33 |
+| D18 | Search: "hammer" returns 7 products without "Sledgehammer"; "ham" and "mer" return it; "edge" returns nothing | FR-CAT-03, API-09 | Possible defect | V20 |
+| D19 | The registration form requires 12 fields, the API only 4 | FR-AUTH-02, API-03 | SRS gap | V04 |
+| D20 | The spec lists no token for create and update of brands, categories and products | API-22 | Possible defect (see D44) | V62 |
+| D21 | Age limit: 76 to 90 years are accepted although the message says "younger than 75"; refused at 95 | FR-AUTH-05 | Possible defect | V03 |
+| D22 | A customer who is exactly 18 years old today is refused; accepted from 18 years and 1 day | FR-AUTH-05 | Possible defect | V02 |
+| D23 | Registration without `dob` → 201: the age rule is skipped | FR-AUTH-05, API-03 | Possible defect | V04 |
+| D24 | `GET /users/refresh` with no token or a malformed token → 500 "Server Error" | API-06, API-18, NFR-12 | Possible defect | V13 |
+| D25 | Profile update with another account's email → 403 with the raw database error (host, database name, SQL statement) instead of 409 | FR-ACC-03, API-18 | Possible defect | V48 |
+| D26 | A token issued before a password change keeps working until it expires | FR-ACC-05 | SRS gap | V18 |
+| D27 | `by_category=<parent ID>` returns 0 products; the UI sends the sub-category IDs instead | FR-CAT-08, API-09 | SRS gap | V21 |
+| D28 | An unknown `sort` value or a non-numeric `page` → 200 with the default list, not 422 | API-09 | SRS gap | V25 |
+| D29 | An unknown product URL shows an empty details page with only "Related products" | FR-PROD-07 | Possible defect | V27 |
+| D30 | Cart API: 99 and then 1 of the same product → quantity 100 is stored (a single 100 → 422) | API-12 | Possible defect | V31 |
+| D31 | Cart API accepts an out-of-stock product (200) | API-12, FR-PROD-04 | Possible defect | V32 |
+| D32 | Cart page: a typed 0 or −1 is changed to 1 and saved | FR-CART-05 | SRS gap | V30 |
+| D33 | `POST /invoices` accepts only the city and state that `GET /postcode-lookup` returns; real addresses (Dhaka, Amsterdam, New York) → 422 | FR-CHK-04, API-13 | SRS gap | V38 |
+| D34 | `POST /invoices` without `billing_postal_code` or without `billing_state` → 201 | API-13, FR-CHK-03 | Possible defect | V39 |
+| D35 | `POST /invoices` with an empty cart → 201: invoice with 0 lines and total 0 | API-13 | Possible defect | V40 |
+| D36 | Refused orders leave invoices behind: unknown cart → 404, credit card with empty details → 500, and each time an invoice without payment exists afterwards | API-13, NFR-12 | Possible defect | V41 |
+| D37 | The same cart can be ordered twice: API 201 and 201; UI 2 clicks on "Confirm" → 2 invoices | FR-CHK-09, API-13 | Possible defect | V42 |
+| D38 | Payment check accepts an unknown method and 0, 1, 7 or 13 installments (200) | API-19 | Possible defect | V44 |
+| D39 | Credit Card with empty fields: "Check payment" is enabled; after a successful check the method can be changed and "Confirm" stays | FR-CHK-06, FR-CHK-08 | Possible defect | V43, V45 |
+| D40 | Any customer can change the status of any order, also of their own (`PUT /invoices/{id}/status` → 200) | API-22, NFR-06 | Possible defect | V52 |
+| D41 | Any customer can download another customer's invoice PDF by its number (200, `application/pdf`); the PDF status call has no owner check either | API-14, NFR-06 | Possible defect | V51 |
+| D42 | Another customer's favourite can be read by ID (200); `DELETE` answers 204 although nothing is deleted | API-16, NFR-06 | Possible defect | V53 |
+| D43 | Any customer can change the status of, and reply to, another customer's message (200, 201) | API-17, API-22, NFR-06 | Possible defect | V54 |
+| D44 | Brands and categories can be created and renamed with no token (201, 200); product writes with no token answer 422 or 404, not 401 | API-22 | Possible defect | V62 |
+| D45 | A guest contact message without `email` → 200 (the spec requires it when not signed in) | API-17 | Possible defect | V56 |
+| D46 | Contact form with 251 characters: Send does nothing, no message, no request | FR-CON-03, NFR-14 | Possible defect | V56 |
+| D47 | `http://practicesoftwaretesting.com` answers 200 over plain HTTP; the API redirects (301); no HSTS header on the API | NFR-03 | Possible defect | V64 |
+| D48 | An order's status changes by itself to AWAITING_SHIPMENT and its PDF becomes ready within about 6 minutes | FR-ACC-09, FR-ADM-02, FR-ADM-05 | SRS gap | V47 |
+| D49 | Registration through the form ends on `/auth/login` with no confirmation message | FR-AUTH-01 | SRS gap | V01 |
+| D50 | After 320 idle seconds "Confirm" fails with 401 and the page shows no error | FR-AUTH-17, NFR-14 | Possible defect | V14 |
+| D51 | Other users of the shared demo change the data: a 51st product appeared within 2 hours | Section 2.2 | SRS gap (environment) | V70 |
+
+Totals: 51 differences: 34 possible defect, 14 srs gap, 2 explained, 1 documentation. (D20 and D44 describe the same defect from the spec side and the live side.)
 
 ### 7.2 Between the spec and the live API
 
@@ -360,8 +385,17 @@ The live value is used in the requirements above.
 | `POST /users/login` | Example `expires_in` 120, `token_type` "Bearer" | `expires_in` 300, `token_type` "bearer" | API-01 |
 | `POST /favorites` | 200 | 201 | API-16 |
 | `POST /invoices` | 200 | 201 | API-13 |
-| `POST /payment/check` | Only 200 listed | 422 for invalid card details | API-19 |
+| `POST /invoices/guest` | 200 | 201 | API-21 |
+| `POST /payment/check` | Only 200 listed | 422 for invalid details | API-19 |
 | `PUT /carts/{cartId}/product/quantity` | Body key `success` | Body `{"result":"item added or updated"}` | API-11 |
 | `GET /products` | No `eco_friendly` parameter, no `co2_rating` sort | The UI sends both and the list changes | FR-CAT-11, FR-CAT-15 |
 | `GET /users/{userId}` for another user | 401, 404, 405 listed | 404 `{"error":"You are not authorized to view this user."}` | API-15 |
-| `POST /users/register` | `email` has `format: email` | Any string is accepted | FR-AUTH-07 |
+| `POST /users/register` | `email` has `format: email`; `dob` "between 18 and 75 years ago" | Any string is accepted as email; ages from 18 years and 1 day to 90 years are accepted; `dob` may be left out | FR-AUTH-05, FR-AUTH-07 |
+| `PUT /users/{userId}` | `password` is required | Works without `password` | API-15 |
+| `PUT /users/{userId}` with a duplicate email | 409 | 403 with a database error text | FR-ACC-03 |
+| `POST /users/change-password` with a wrong current password | Not listed | 400 `{"success":false,"message":"…"}` | FR-ACC-04 |
+| `GET /users/refresh` with no token | 200, 400, 401 listed | 500 | API-06 |
+| `GET /invoices/{invoice_number}/download-pdf-status` | 200, 401, 404 | 400 `{"status":"NOT_INITIATED"}` until the PDF job starts, also for a number that does not exist | FR-ACC-09 |
+| `POST /brands`, `POST /categories`, `PUT` on both | No security listed | No token needed | API-22 |
+| `POST /messages` as a guest | `email` required when not signed in | Accepted without `email` | API-17 |
+| `POST /carts/{id}` for an unknown cart | 404 | 404 `{"message":"Cart not found"}` (other 404 answers: "Requested item not found") | API-12 |

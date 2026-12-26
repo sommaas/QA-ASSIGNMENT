@@ -1,0 +1,14 @@
+# Invoices of the project account after the A7 runs (GET /invoices and GET /invoices/{id})
+Date: 2026-12-26T11:57:58.138Z  total: 11
+number | created | status | subtotal | total | billing_state | billing_postal_code | lines | payment method | PDF status call
+INV-2026000022 | 2026-12-26 11:56:26 | AWAITING_FULFILLMENT | 14.15 | 14.15 | "New Hampshire" | "1207" | 1 | (no payment record) | 200 {"status":"INITIATED"}
+INV-2026000021 | 2026-12-26 11:56:25 | AWAITING_FULFILLMENT | 14.15 | 14.15 | null | "1207" | 1 | cash-on-delivery | 200 {"status":"INITIATED"}
+INV-2026000020 | 2026-12-26 11:56:23 | AWAITING_FULFILLMENT | 0 | 0 | "New Hampshire" | "1207" | 0 | cash-on-delivery | 200 {"status":"INITIATED"}
+INV-2026000019 | 2026-12-26 11:56:21 | AWAITING_FULFILLMENT |  |  | "New Hampshire" | "1207" | 0 | (no payment record) | 200 {"status":"INITIATED"}
+INV-2026000017 | 2026-12-26 11:49:34 | AWAITING_SHIPMENT | 28.3 | 28.3 | "New Hampshire" | "1207" | 1 | cash-on-delivery | 200 {"status":"COMPLETED"}
+INV-2026000016 | 2026-12-26 11:49:33 | AWAITING_SHIPMENT | 28.3 | 28.3 | "New Hampshire" | "1207" | 1 | cash-on-delivery | 200 {"status":"COMPLETED"}
+INV-2026000015 | 2026-12-26 11:49:32 | AWAITING_SHIPMENT | 28.3 | 28.3 | "New Hampshire" | "1207" | 1 | cash-on-delivery | 200 {"status":"COMPLETED"}
+INV-2026000014 | 2026-12-26 11:48:34 | AWAITING_SHIPMENT | 14.15 | 14.15 | "New Hampshire" | "1207" | 1 | cash-on-delivery | 200 {"status":"COMPLETED"}
+INV-2026000013 | 2026-12-26 11:48:34 | SHIPPED | 14.15 | 14.15 | "New Hampshire" | "1207" | 1 | cash-on-delivery | 200 {"status":"COMPLETED"}
+INV-2026000012 | 2026-12-26 11:43:39 | AWAITING_SHIPMENT | 28.3 | 28.3 | "Dhaka" | null | 1 | cash-on-delivery | 200 {"status":"COMPLETED"}
+INV-2026000009 | 2026-12-26 11:14:21 | COMPLETED | 14.15 | 14.15 | "New Hampshire" | "1207" | 1 | cash-on-delivery | 200 {"status":"COMPLETED"}

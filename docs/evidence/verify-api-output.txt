@@ -1,0 +1,420 @@
+# A7 verification through the API
+Target: https://api.practicesoftwaretesting.com
+Date: 2026-12-26T11:42:43.905Z
+
+=== Setup / Q26 — accounts and database reset marker
+  admin login: POST /users/login body={"email":"admin@practicesoftwaretesting.com","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  RESULT: admin created_at = 2026-12-26 11:00:17 (changes when the demo database is reset)
+  project account login: POST /users/login body={"email":"<USER_EMAIL>","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  RESULT: project account created_at = 2026-12-26 11:01:33
+
+=== Q2 / FR-AUTH-05 — age limits at registration
+  exactly 18 years old today: POST /users/register body={"first_name":"Verify","last_name":"Probea18","email":"qa-verify-1798285363905-a18@example.com","password":"<redacted>","dob":"2008-12-26","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"dob":["Customer must be 18 years old."]}
+  18 years minus 1 day (still 17): POST /users/register body={"first_name":"Verify","last_name":"Probea17","email":"qa-verify-1798285363905-a17@example.com","password":"<redacted>","dob":"2008-12-27","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"dob":["Customer must be 18 years old."]}
+  exactly 75 years old: POST /users/register body={"first_name":"Verify","last_name":"Probea75","email":"qa-verify-1798285363905-a75@example.com","password":"<redacted>","dob":"1951-12-26","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probea75","email":"qa-verify-1798285363905-a75@example.com","dob":"1951-12-26","phone":"0123456789","id":"01mas2j7c46r5qbnmm0k9zv18h","created_at":"2026-12-26 11:42:48","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  75 years plus 1 day: POST /users/register body={"first_name":"Verify","last_name":"Probea75p","email":"qa-verify-1798285363905-a75p@example.com","password":"<redacted>","dob":"1951-12-25","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probea75p","email":"qa-verify-1798285363905-a75p@example.com","dob":"1951-12-25","phone":"0123456789","id":"01mas2j868mv2jrdbdyp5mnqtk","created_at":"2026-12-26 11:42:49","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  76 years old: POST /users/register body={"first_name":"Verify","last_name":"Probea76","email":"qa-verify-1798285363905-a76@example.com","password":"<redacted>","dob":"1950-12-26","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probea76","email":"qa-verify-1798285363905-a76@example.com","dob":"1950-12-26","phone":"0123456789","id":"01mas2j90bnmyskp15dvj4d15t","created_at":"2026-12-26 11:42:50","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  100 years old: POST /users/register body={"first_name":"Verify","last_name":"Probea100","email":"qa-verify-1798285363905-a100@example.com","password":"<redacted>","dob":"1926-12-26","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"dob":["Customer must be younger than 75 years old."]}
+  date in the future: POST /users/register body={"first_name":"Verify","last_name":"Probefut","email":"qa-verify-1798285363905-fut@example.com","password":"<redacted>","dob":"2027-12-26","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"dob":["Customer must be 18 years old."]}
+  not a date (31-12-1990): POST /users/register body={"first_name":"Verify","last_name":"Probenad","email":"qa-verify-1798285363905-nad@example.com","password":"<redacted>","dob":"31-12-1990","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"dob":["The dob field must match the format Y-m-d."]}
+
+=== Q27 / API-03 — registration with only the 4 required fields
+  no dob, no phone, no address: POST /users/register body={"first_name":"Verify","last_name":"Probemin","email":"qa-verify-1798285363905-min@example.com","password":"<redacted>"}
+     -> 201 {"first_name":"Verify","last_name":"Probemin","email":"qa-verify-1798285363905-min@example.com","id":"01mas2jcm2j7y9w93khw4vefd5","created_at":"2026-12-26 11:42:54","address":{"street":null,"house_number":null,"city":null,"state":null,"country":null,"postal_code":null}}
+
+=== Q28 / FR-AUTH-03 — password rules (each value is described, not printed)
+  password 8 characters without a digit: POST /users/register body={"first_name":"Verify","last_name":"Probepw1","email":"qa-verify-1798285363905-pw1@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"password":["The password field must contain at least one number."]}
+  password 8 characters without a lowercase letter: POST /users/register body={"first_name":"Verify","last_name":"Probepw2","email":"qa-verify-1798285363905-pw2@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"password":["The password field must contain at least one uppercase and one lowercase letter."]}
+  password 8 characters without an uppercase letter: POST /users/register body={"first_name":"Verify","last_name":"Probepw3","email":"qa-verify-1798285363905-pw3@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"password":["The password field must contain at least one uppercase and one lowercase letter."]}
+  password 8 characters without a symbol: POST /users/register body={"first_name":"Verify","last_name":"Probepw4","email":"qa-verify-1798285363905-pw4@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"password":["The password field must contain at least one symbol."]}
+  password 7 characters with all 4 classes: POST /users/register body={"first_name":"Verify","last_name":"Probepw5","email":"qa-verify-1798285363905-pw5@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"password":["The password field must be at least 8 characters."]}
+  password exactly 8 characters with all 4 classes: POST /users/register body={"first_name":"Verify","last_name":"Probepw6","email":"qa-verify-1798285363905-pw6@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probepw6","email":"qa-verify-1798285363905-pw6@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2jg5zbdknngb6ary5dv11","created_at":"2026-12-26 11:42:57","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+
+=== Q3 / FR-AUTH-07 — email format at registration
+  email "no-at-sign-1798285363905": POST /users/register body={"first_name":"Verify","last_name":"Probee1","email":"no-at-sign-1798285363905","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probee1","email":"no-at-sign-1798285363905","dob":"1990-01-01","phone":"0123456789","id":"01mas2jgwpytgbg75ajj8bq4kc","created_at":"2026-12-26 11:42:58","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  email "two@@at-1798285363905.example.com": POST /users/register body={"first_name":"Verify","last_name":"Probee2","email":"two@@at-1798285363905.example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probee2","email":"two@@at-1798285363905.example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2jhkwbyjq0x3nn3yrqpzv","created_at":"2026-12-26 11:42:59","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  email "space in-1798285363905@example.com": POST /users/register body={"first_name":"Verify","last_name":"Probee3","email":"space in-1798285363905@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probee3","email":"space in-1798285363905@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2jjbsrxx9js0g7zgdep34","created_at":"2026-12-26 11:42:59","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  email "nodomain-1798285363905@": POST /users/register body={"first_name":"Verify","last_name":"Probee4","email":"nodomain-1798285363905@","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probee4","email":"nodomain-1798285363905@","dob":"1990-01-01","phone":"0123456789","id":"01mas2jk3ww47xvtry580fe64e","created_at":"2026-12-26 11:43:00","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+
+=== Q45 / FR-ACC-03 / API-15 / I1 — profile update on a throwaway user
+  create throwaway user: POST /users/register body={"first_name":"Verify","last_name":"Probeupd","email":"qa-verify-1798285363905-upd@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probeupd","email":"qa-verify-1798285363905-upd@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2jktqhgmxn620hp93wvzx","created_at":"2026-12-26 11:43:01","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  login: POST /users/login body={"email":"qa-verify-1798285363905-upd@example.com","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  update without a password field (I1): PUT /users/01mas2jktqhgmxn620hp93wvzx body={"first_name":"Changed","last_name":"Probeupd","email":"qa-verify-1798285363905-upd@example.com","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 200 {"success":true}
+  RESULT: first name after the update: "Changed"
+  first name empty: PUT /users/01mas2jktqhgmxn620hp93wvzx body={"first_name":"","last_name":"Probeupd","email":"qa-verify-1798285363905-upd@example.com","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"first_name":["The first name field is required."]}
+  first name 41 characters: PUT /users/01mas2jktqhgmxn620hp93wvzx body={"first_name":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","last_name":"Probeupd","email":"qa-verify-1798285363905-upd@example.com","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"first_name":["The first name field must not be greater than 40 characters."]}
+  last name 21 characters: PUT /users/01mas2jktqhgmxn620hp93wvzx body={"first_name":"Verify","last_name":"BBBBBBBBBBBBBBBBBBBBB","email":"qa-verify-1798285363905-upd@example.com","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"last_name":["The last name field must not be greater than 20 characters."]}
+  phone 25 characters: PUT /users/01mas2jktqhgmxn620hp93wvzx body={"first_name":"Verify","last_name":"Probeupd","email":"qa-verify-1798285363905-upd@example.com","dob":"1990-01-01","phone":"1111111111111111111111111","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"phone":["The phone field must not be greater than 24 characters.","Phone number may only contain digits, spaces and the characters ( ) + - ."]}
+  create a second throwaway user: POST /users/register body={"first_name":"Verify","last_name":"Probedup","email":"qa-verify-1798285363905-dup@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probedup","email":"qa-verify-1798285363905-dup@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2jrmnf6anzr7t0g1dzp93","created_at":"2026-12-26 11:43:06","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  email of another existing (throwaway) account: PUT /users/01mas2jktqhgmxn620hp93wvzx body={"first_name":"Verify","last_name":"Probeupd","email":"qa-verify-1798285363905-dup@example.com","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 403 {"error":"SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'qa-verify-1798285363905-dup@example.com' for key 'users.users_email_unique' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: toolshop, SQL: update `users` set `first_name` = Verify, `email` = qa-verify-1798285363905-dup@example.c
+  update without a token: PUT /users/01mas2jktqhgmxn620hp93wvzx body={"first_name":"Verify","last_name":"Probeupd","email":"qa-verify-1798285363905-upd@example.com","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 401 {"message":"Unauthorized"}
+
+=== Q4 / FR-AUTH-11 — account lock after failed logins (throwaway user)
+  create throwaway user: POST /users/register body={"first_name":"Verify","last_name":"Probelock","email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probelock","email":"qa-verify-1798285363905-lock@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2jthzdeg5xb1sy2yfrm2n","created_at":"2026-12-26 11:43:08","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  wrong password attempt 1: POST /users/login body={"email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>"}
+     -> 401 {"error":"Unauthorized"}
+     admin view: failed_login_attempts=1 enabled=true
+  wrong password attempt 2: POST /users/login body={"email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>"}
+     -> 401 {"error":"Unauthorized"}
+     admin view: failed_login_attempts=2 enabled=true
+  wrong password attempt 3: POST /users/login body={"email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>"}
+     -> 401 {"error":"Unauthorized"}
+     admin view: failed_login_attempts=3 enabled=true
+  wrong password attempt 4: POST /users/login body={"email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>"}
+     -> 423 {"error":"Account locked, too many failed attempts. Please contact the administrator."}
+     admin view: failed_login_attempts=3 enabled=true
+  wrong password attempt 5: POST /users/login body={"email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>"}
+     -> 423 {"error":"Account locked, too many failed attempts. Please contact the administrator."}
+     admin view: failed_login_attempts=3 enabled=true
+  wrong password attempt 6: POST /users/login body={"email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>"}
+     -> 423 {"error":"Account locked, too many failed attempts. Please contact the administrator."}
+     admin view: failed_login_attempts=3 enabled=true
+  correct password after the failed attempts: POST /users/login body={"email":"qa-verify-1798285363905-lock@example.com","password":"<redacted>"}
+     -> 423 {"error":"Account locked, too many failed attempts. Please contact the administrator."}
+  RESULT: first 423 at attempt 4; correct password afterwards -> 423
+
+=== Q35 / FR-AUTH-16 — disabled account (throwaway user, disabled by the admin)
+  create throwaway user: POST /users/register body={"first_name":"Verify","last_name":"Probedis","email":"qa-verify-1798285363905-dis@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probedis","email":"qa-verify-1798285363905-dis@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2k2gwxh2bj7t9ehvg548t","created_at":"2026-12-26 11:43:16","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  admin sets enabled=false (PATCH): PATCH /users/01mas2k2gwxh2bj7t9ehvg548t body={"enabled":false}
+     -> 200 {"success":true}
+     admin view: enabled=false
+  login of the disabled user: POST /users/login body={"email":"qa-verify-1798285363905-dis@example.com","password":"<redacted>"}
+     -> 403 {"error":"Account disabled"}
+
+=== Q5 / FR-AUTH-13 / NFR-07 — forgot password (throwaway user and unknown address only)
+  create throwaway user: POST /users/register body={"first_name":"Verify","last_name":"Probefp","email":"qa-verify-1798285363905-fp@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probefp","email":"qa-verify-1798285363905-fp@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2k51dr149crkt9613kxsa","created_at":"2026-12-26 11:43:19","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  forgot password, registered email: POST /users/forgot-password body={"email":"qa-verify-1798285363905-fp@example.com"}
+     -> 200 {"success":true}
+  forgot password, unknown email: POST /users/forgot-password body={"email":"unknown-1798285363905@example.com"}
+     -> 422 {"message":"The selected email is invalid.","errors":{"email":["The selected email is invalid."]}}
+  old password after forgot-password: POST /users/login body={"email":"qa-verify-1798285363905-fp@example.com","password":"<redacted>"}
+     -> 401 {"error":"Unauthorized"}
+  RESULT: old password still logs in: false
+
+=== Q16 / FR-ACC-05 / I2 — change password (throwaway user)
+  create throwaway user: POST /users/register body={"first_name":"Verify","last_name":"Probecp","email":"qa-verify-1798285363905-cp@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probecp","email":"qa-verify-1798285363905-cp@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2k7mpd2g1csjmrzq6qgns","created_at":"2026-12-26 11:43:21","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  login: POST /users/login body={"email":"qa-verify-1798285363905-cp@example.com","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  wrong current password: POST /users/change-password body={"current_password":"<redacted>","new_password":"<redacted>","new_password_confirmation":"<redacted>"}
+     -> 400 {"success":false,"message":"Your current password does not matches with the password."}
+  confirmation differs: POST /users/change-password body={"current_password":"<redacted>","new_password":"<redacted>","new_password_confirmation":"<redacted>"}
+     -> 422 {"message":"The new password field confirmation does not match.","errors":{"new_password":["The new password field confirmation does not match."]}}
+  weak new password (3 letters): POST /users/change-password body={"current_password":"<redacted>","new_password":"<redacted>","new_password_confirmation":"<redacted>"}
+     -> 422 {"message":"The new password field must be at least 8 characters. (and 3 more errors)","errors":{"new_password":["The new password field must be at least 8 characters.","The new password field must contain at least one uppercase and one lowercase letter.","The new password field must contain at least one symbol.","The 
+  empty body: POST /users/change-password body={}
+     -> 400 {"success":false,"message":"Your current password does not matches with the password."}
+  valid change: POST /users/change-password body={"current_password":"<redacted>","new_password":"<redacted>","new_password_confirmation":"<redacted>"}
+     -> 200 {"success":true}
+  login with the old password: POST /users/login body={"email":"qa-verify-1798285363905-cp@example.com","password":"<redacted>"}
+     -> 401 {"error":"Unauthorized"}
+  login with the new password: POST /users/login body={"email":"qa-verify-1798285363905-cp@example.com","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  RESULT: old password -> 401, new password -> 200, token issued before the change -> 200
+
+=== Q8 / Q38 / FR-CART-05 / API-12 / I3 — cart quantity limits
+  create cart: POST /carts
+     -> 201 {"id":"01mas2kecm8qwgfdcxwrppdxvm"}
+  add quantity 99: POST /carts/01mas2kecm8qwgfdcxwrppdxvm body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":99}
+     -> 200 {"result":"item added or updated"}
+  add 1 more of the same product: POST /carts/01mas2kecm8qwgfdcxwrppdxvm body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+     -> 200 {"result":"item added or updated"}
+  set quantity 100: PUT /carts/01mas2kecm8qwgfdcxwrppdxvm/product/quantity body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":100}
+     -> 422 {"message":"The quantity field must not be greater than 99.","errors":{"quantity":["The quantity field must not be greater than 99."]}}
+  set quantity 1000000: PUT /carts/01mas2kecm8qwgfdcxwrppdxvm/product/quantity body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1000000}
+     -> 422 {"message":"The quantity field must not be greater than 99.","errors":{"quantity":["The quantity field must not be greater than 99."]}}
+  set quantity 1.5: PUT /carts/01mas2kecm8qwgfdcxwrppdxvm/product/quantity body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1.5}
+     -> 422 {"message":"The quantity field must be an integer.","errors":{"quantity":["The quantity field must be an integer."]}}
+  set quantity "abc": PUT /carts/01mas2kecm8qwgfdcxwrppdxvm/product/quantity body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":"abc"}
+     -> 422 {"message":"The quantity field must be an integer.","errors":{"quantity":["The quantity field must be an integer."]}}
+  RESULT: quantity stored after the attempts: 100
+  add an out-of-stock product (Long Nose Pliers): POST /carts/01mas2kecm8qwgfdcxwrppdxvm body={"product_id":"01MAS04BQKKXN3VPPYTXX59CMD","quantity":1}
+     -> 200 {"result":"item added or updated"}
+  add to an unknown cart (I3): POST /carts/does-not-exist body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+     -> 404 {"message":"Cart not found"}
+  delete cart: DELETE /carts/01mas2kecm8qwgfdcxwrppdxvm
+     -> 204 
+
+=== Q42 / Q15 / API-13 — order validation (project account, own cart)
+  create cart: POST /carts
+     -> 201 {"id":"01mas2kmqxtrp53mafxktbdxpb"}
+  add 2 items: POST /carts/01mas2kmqxtrp53mafxktbdxpb body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":2}
+     -> 200 {"result":"item added or updated"}
+  order without a token: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 401 {"message":"Unauthorized"}
+  order without billing_street: POST /invoices body={"billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"billing_street":["The billing street field is required."],"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  order without billing_city: POST /invoices body={"billing_street":"Test Street 1","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"billing_city":["The billing city field is required."],"billing_country":["The billing_country does not match the entered address. The state does not belong to the selected country."]}
+  order without billing_state: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  order without billing_country: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"billing_country":["The billing country field is required."]}
+  order without billing_postal_code: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 201 {"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","user_id":"01mas06p0b72yc5e4fagcd2ejt","invoice_date":"2026-12-26T11:43:39.160612Z","invoice_number":"INV-2026000012","id":"01mas2krmxbnwq66t308dg4855","created_at":"2026-12-26T11:43:39.000000Z","subtotal":28.3,"tota
+  order without payment_method: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"payment_method":["The payment method field is required."],"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  order with payment_method "bitcoin": POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"bitcoin","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"payment_method":["The selected payment method is invalid."],"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  order with an unknown cart: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"does-not-exist"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  create empty cart: POST /carts
+     -> 201 {"id":"01mas2kv4r343rhqwp01jk4rr9"}
+  order with an empty cart: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kv4r343rhqwp01jk4rr9"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  delete the empty cart: DELETE /carts/01mas2kv4r343rhqwp01jk4rr9
+     -> 204 
+  valid order: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+  RESULT: status=422 invoice_number=undefined total=undefined expected=28.30 matches INV-\d{10}: false
+  cart after the order (Q15): GET /carts/01mas2kmqxtrp53mafxktbdxpb
+     -> 200 {"id":"01mas2kmqxtrp53mafxktbdxpb","additional_discount_percentage":null,"lat":null,"lng":null,"cart_items":[{"id":"01mas2knbq221vms74skhwh1qr","quantity":2,"discount_percentage":null,"cart_id":"01mas2kmqxtrp53mafxktbdxpb","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","product":{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Co
+  same cart ordered a second time: POST /invoices body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2kmqxtrp53mafxktbdxpb"}
+     -> 422 {"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}
+
+=== Q22 / API-14 / API-15 / API-16 / NFR-06 — data isolation between customers
+  create second customer (attacker): POST /users/register body={"first_name":"Verify","last_name":"Probeiso","email":"qa-verify-1798285363905-iso@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probeiso","email":"qa-verify-1798285363905-iso@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2kywe965wy6jw10yx7c23","created_at":"2026-12-26 11:43:45","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  second customer login: POST /users/login body={"email":"qa-verify-1798285363905-iso@example.com","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  create third customer (victim, throwaway): POST /users/register body={"first_name":"Verify","last_name":"Probevic","email":"qa-verify-1798285363905-vic@example.com","password":"<redacted>","dob":"1990-01-01","phone":"0123456789","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 201 {"first_name":"Verify","last_name":"Probevic","email":"qa-verify-1798285363905-vic@example.com","dob":"1990-01-01","phone":"0123456789","id":"01mas2m0a42rt377ahb4qnzqv3","created_at":"2026-12-26 11:43:47","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+  victim login: POST /users/login body={"email":"qa-verify-1798285363905-vic@example.com","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  RESULT: second customer sees 0 invoices (expected 0)
+  second customer reads the victim user record: GET /users/01mas2m0a42rt377ahb4qnzqv3
+     -> 404 {"error":"You are not authorized to view this user."}
+  second customer updates the victim user record: PUT /users/01mas2m0a42rt377ahb4qnzqv3 body={"first_name":"Changed","last_name":"ByOther","email":"qa-verify-1798285363905-vic@example.com","dob":"1990-01-01","phone":"1","address":{"street":"S 1","house_number":"1","city":"C","state":"S","country":"NL","postal_code":"1234AA"}}
+     -> 422 {"phone":["Phone number may only contain digits, spaces and the characters ( ) + - ."]}
+  second customer deletes the victim user record: DELETE /users/01mas2m0a42rt377ahb4qnzqv3
+     -> 403 {"message":"Forbidden"}
+  RESULT: victim afterwards: status=200 first_name="Verify" (expected 200 and "Verify")
+  second customer lists all users: GET /users
+     -> 403 {"message":"Forbidden"}
+  victim adds a favourite: POST /favorites body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC"}
+     -> 201 {"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","user_id":"01mas2m0a42rt377ahb4qnzqv3","id":"01mas2m4tybj2kjnt9ejp8zcq9"}
+  second customer reads the victim favourite: GET /favorites/01mas2m4tybj2kjnt9ejp8zcq9
+     -> 200 {"id":"01mas2m4tybj2kjnt9ejp8zcq9","user_id":"01mas2m0a42rt377ahb4qnzqv3","product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC"}
+  second customer deletes the victim favourite: DELETE /favorites/01mas2m4tybj2kjnt9ejp8zcq9
+     -> 204 
+  RESULT: victim favourite still exists: true (expected true)
+  victim adds the same favourite again: POST /favorites body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC"}
+     -> 409 {"message":"Duplicate Entry"}
+  favourite for an unknown product: POST /favorites body={"product_id":"does-not-exist"}
+     -> 422 {"product_id":["The selected product id is invalid."]}
+  victim deletes the favourite: DELETE /favorites/01mas2m4tybj2kjnt9ejp8zcq9
+     -> 204 
+
+=== Q19 / Q22 / Q44 / FR-CON-03 / API-17 — contact messages
+  message 251 characters: POST /messages body={"name":"Verify Probe","email":"qa-verify-1798285363905@example.com","subject":"webmaster","message":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+     -> 422 {"message":["The message field must not be greater than 250 characters."]}
+  subject 121 characters: POST /messages body={"name":"Verify Probe","email":"qa-verify-1798285363905@example.com","subject":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy","message":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+     -> 422 {"subject":["The subject field must not be greater than 120 characters."]}
+  guest message without email: POST /messages body={"name":"Verify Probe","subject":"webmaster","message":"QA check: guest message without an email address. Safe to ignore."}
+     -> 200 {"name":"Verify Probe","subject":"webmaster","message":"QA check: guest message without an email address. Safe to ignore.","status":"NEW","id":"01mas2ma12t08qraae6y0chqgv","created_at":"2026-12-26 11:43:56"}
+  valid message sent with my token: POST /messages body={"subject":"webmaster","message":"QA check: a valid message of the project account. Safe to ignore."}
+     -> 200 {"subject":"webmaster","message":"QA check: a valid message of the project account. Safe to ignore.","user_id":"01mas06p0b72yc5e4fagcd2ejt","status":"NEW","id":"01mas2mak61250ykc1ynhqwxf1","created_at":"2026-12-26 11:43:57"}
+  second customer reads my message: GET /messages/01mas2mak61250ykc1ynhqwxf1
+     -> 200 []
+  guest reads my message: GET /messages/01mas2mak61250ykc1ynhqwxf1
+     -> 401 {"message":"Unauthorized"}
+  RESULT: second customer sees 0 messages (expected 0)
+  RESULT: I see 1 messages; keys of one row: id,user_id,name,email,subject,message,status,created_at
+  I change the status of my own message with a customer token (Q44): PUT /messages/01mas2mak61250ykc1ynhqwxf1/status body={"status":"RESOLVED"}
+     -> 200 {"success":true}
+  second customer changes the status of my message (Q44): PUT /messages/01mas2mak61250ykc1ynhqwxf1/status body={"status":"RESOLVED"}
+     -> 200 {"success":true}
+  RESULT: my message status afterwards: "RESOLVED" (keys: id,user_id,name,email,subject,message,status,created_at,user,replies)
+
+=== Q23 / API-19 / I4 — payment check
+  empty body: POST /payment/check body={}
+     -> 200 {"message":"Payment was successful"}
+  unknown method: POST /payment/check body={"payment_method":"bitcoin","payment_details":{}}
+     -> 200 {"message":"Payment was successful"}
+  credit card, no details: POST /payment/check body={"payment_method":"credit-card","payment_details":{}}
+     -> 422 {"message":"The payment details.credit card number field is required. (and 3 more errors)","errors":{"payment_details.credit_card_number":["The payment details.credit card number field is required."],"payment_details.expiration_date":["The payment details.expiration date field is required."],"payment_details.cvv":["The
+  credit card, 1111-2222-3333-4444, 12/2030, CVV 3 digits: POST /payment/check body={"payment_method":"credit-card","payment_details":{"credit_card_number":"1111-2222-3333-4444","expiration_date":"12/2030","cvv":"123","card_holder_name":"Test User"}}
+     -> 200 {"message":"Payment was successful"}
+  credit card, 16 digits without dashes: POST /payment/check body={"payment_method":"credit-card","payment_details":{"credit_card_number":"1111222233334444","expiration_date":"12/2030","cvv":"123","card_holder_name":"Test User"}}
+     -> 422 {"message":"The payment details.credit card number field format is invalid.","errors":{"payment_details.credit_card_number":["The payment details.credit card number field format is invalid."]}}
+  credit card, CVV 2 digits: POST /payment/check body={"payment_method":"credit-card","payment_details":{"credit_card_number":"1111-2222-3333-4444","expiration_date":"12/2030","cvv":"12","card_holder_name":"Test User"}}
+     -> 422 {"message":"The payment details.cvv field format is invalid.","errors":{"payment_details.cvv":["The payment details.cvv field format is invalid."]}}
+  credit card, CVV 4 digits: POST /payment/check body={"payment_method":"credit-card","payment_details":{"credit_card_number":"1111-2222-3333-4444","expiration_date":"12/2030","cvv":"1234","card_holder_name":"Test User"}}
+     -> 200 {"message":"Payment was successful"}
+  credit card, CVV 5 digits: POST /payment/check body={"payment_method":"credit-card","payment_details":{"credit_card_number":"1111-2222-3333-4444","expiration_date":"12/2030","cvv":"12345","card_holder_name":"Test User"}}
+     -> 422 {"message":"The payment details.cvv field format is invalid.","errors":{"payment_details.cvv":["The payment details.cvv field format is invalid."]}}
+  credit card, expired 01/2020: POST /payment/check body={"payment_method":"credit-card","payment_details":{"credit_card_number":"1111-2222-3333-4444","expiration_date":"01/2020","cvv":"123","card_holder_name":"Test User"}}
+     -> 422 {"message":"The payment details.expiration date field must be a date after today.","errors":{"payment_details.expiration_date":["The payment details.expiration date field must be a date after today."]}}
+  credit card, holder name with a digit: POST /payment/check body={"payment_method":"credit-card","payment_details":{"credit_card_number":"1111-2222-3333-4444","expiration_date":"12/2030","cvv":"123","card_holder_name":"Test User 2"}}
+     -> 422 {"message":"The payment details.card holder name field format is invalid.","errors":{"payment_details.card_holder_name":["The payment details.card holder name field format is invalid."]}}
+  bank transfer, no details: POST /payment/check body={"payment_method":"bank-transfer","payment_details":{}}
+     -> 422 {"message":"The payment details.bank name field is required. (and 2 more errors)","errors":{"payment_details.bank_name":["The payment details.bank name field is required."],"payment_details.account_name":["The payment details.account name field is required."],"payment_details.account_number":["The payment details.accou
+  bank transfer, valid shape: POST /payment/check body={"payment_method":"bank-transfer","payment_details":{"bank_name":"Test Bank","account_name":"Test User","account_number":"12345678"}}
+     -> 200 {"message":"Payment was successful"}
+  bank transfer, account number with letters: POST /payment/check body={"payment_method":"bank-transfer","payment_details":{"bank_name":"Test Bank","account_name":"Test User","account_number":"ABC12345"}}
+     -> 422 {"message":"The payment details.account number field format is invalid.","errors":{"payment_details.account_number":["The payment details.account number field format is invalid."]}}
+  gift card, no details: POST /payment/check body={"payment_method":"gift-card","payment_details":{}}
+     -> 422 {"message":"The payment details.gift card number field is required. (and 1 more error)","errors":{"payment_details.gift_card_number":["The payment details.gift card number field is required."],"payment_details.validation_code":["The payment details.validation code field is required."]}}
+  gift card, valid shape: POST /payment/check body={"payment_method":"gift-card","payment_details":{"gift_card_number":"ABC123456","validation_code":"XYZ1"}}
+     -> 422 {"message":"The payment details.gift card number field format is invalid.","errors":{"payment_details.gift_card_number":["The payment details.gift card number field format is invalid."]}}
+  buy now pay later, no details: POST /payment/check body={"payment_method":"buy-now-pay-later","payment_details":{}}
+     -> 422 {"message":"The payment details.monthly installments field is required.","errors":{"payment_details.monthly_installments":["The payment details.monthly installments field is required."]}}
+  buy now pay later, 3 installments: POST /payment/check body={"payment_method":"buy-now-pay-later","payment_details":{"monthly_installments":"3"}}
+     -> 200 {"message":"Payment was successful"}
+  buy now pay later, 7 installments: POST /payment/check body={"payment_method":"buy-now-pay-later","payment_details":{"monthly_installments":"7"}}
+     -> 200 {"message":"Payment was successful"}
+
+=== Q24 / Q44 / API-20 / API-22 / I6 — who may create, change and delete catalog records
+  create brand, no token, empty body: POST /brands body={}
+     -> 422 {"name":["The name field is required."],"slug":["The slug field is required."]}
+  create category, no token, empty body: POST /categories body={}
+     -> 422 {"name":["The name field is required."],"slug":["The slug field is required."]}
+  create product, no token, empty body: POST /products body={}
+     -> 422 {"name":["The name field is required."],"price":["The price field is required."],"category_id":["The category id field is required."],"brand_id":["The brand id field is required."],"is_location_offer":["The is location offer field is required."],"is_rental":["The is rental field is required."],"product_image_id":["The 
+  create brand WITHOUT a token: POST /brands body={"name":"QA Verify Brand 1798285363905","slug":"qa-verify-brand-1798285363905"}
+     -> 201 {"name":"QA Verify Brand 1798285363905","slug":"qa-verify-brand-1798285363905","id":"01mas2mtjtt68cr34rhmbjaspm"}
+  RESULT: brand created with: no token
+  duplicate slug: POST /brands body={"name":"QA Verify Brand 1798285363905","slug":"qa-verify-brand-1798285363905"}
+     -> 409 {"slug":["A brand already exists with this slug."]}
+  rename brand WITHOUT a token: PUT /brands/01mas2mtjtt68cr34rhmbjaspm body={"name":"QA Verify Brand 1798285363905 renamed","slug":"qa-verify-brand-1798285363905"}
+     -> 200 {"success":true}
+  read brand: GET /brands/01mas2mtjtt68cr34rhmbjaspm
+     -> 200 {"id":"01mas2mtjtt68cr34rhmbjaspm","name":"QA Verify Brand 1798285363905 renamed","slug":"qa-verify-brand-1798285363905"}
+  delete brand without a token: DELETE /brands/01mas2mtjtt68cr34rhmbjaspm
+     -> 401 {"message":"Unauthorized"}
+  delete brand with a customer token: DELETE /brands/01mas2mtjtt68cr34rhmbjaspm
+     -> 403 {"message":"Forbidden"}
+  delete brand with the admin token: DELETE /brands/01mas2mtjtt68cr34rhmbjaspm
+     -> 204 
+  read brand after the delete: GET /brands/01mas2mtjtt68cr34rhmbjaspm
+     -> 404 {"message":"Requested item not found"}
+  (not executed: deleting the in-use demo brand "ForgeFlex Tools" to see 409 would risk shared data; left as an open question)
+  delete a product with a customer token (unknown id): DELETE /products/does-not-exist
+     -> 403 {"message":"Forbidden"}
+  delete a product without a token (unknown id): DELETE /products/does-not-exist
+     -> 401 {"message":"Unauthorized"}
+  delete a user with a customer token (unknown id): DELETE /users/does-not-exist
+     -> 403 {"message":"Forbidden"}
+  reports with a customer token: GET /reports/total-sales-of-years?years=1
+     -> 403 {"message":"Forbidden"}
+  reports without a token: GET /reports/total-sales-of-years?years=1
+     -> 401 {"message":"Unauthorized"}
+
+=== Q43 / API-21 / I9 — guest checkout
+  create cart: POST /carts
+     -> 201 {"id":"01mas2n29h1sbzyym0wqwc7z4q"}
+  add 1 item: POST /carts/01mas2n29h1sbzyym0wqwc7z4q body={"product_id":"01MAS04BQC4XSCRW5ZF7W2VGVC","quantity":1}
+     -> 200 {"result":"item added or updated"}
+  guest order without guest_email: POST /invoices/guest body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2n29h1sbzyym0wqwc7z4q","guest_first_name":"Verify","guest_last_name":"Guest"}
+     -> 422 {"message":"The billing_country does not match the entered address. The city does not belong to the selected country. (and 1 more error)","errors":{"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."],"guest_email":["The guest email field is req
+  guest order: POST /invoices/guest body={"billing_street":"Test Street 1","billing_city":"Dhaka","billing_state":"Dhaka","billing_country":"BD","billing_postal_code":"1207","payment_method":"cash-on-delivery","payment_details":{},"cart_id":"01mas2n29h1sbzyym0wqwc7z4q","guest_email":"qa-verify-1798285363905@example.com","guest_first_name":
+     -> 422 {"message":"The billing_country does not match the entered address. The city does not belong to the selected country.","errors":{"billing_country":["The billing_country does not match the entered address. The city does not belong to the selected country."]}}
+  delete cart: DELETE /carts/01mas2n29h1sbzyym0wqwc7z4q
+     -> 204 
+
+=== Q30 / FR-CAT-03 / API-09 — search rule (read only)
+  q="hammer" -> 200 total=7 names=Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="Hammer" -> 200 total=7 names=Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="HAMMER" -> 200 total=7 names=Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="ham" -> 200 total=8 names=Claw Hammer with Shock Reduction Grip | Hammer | Claw Hammer | Thor Hammer | Sledgehammer | Claw Hammer with Fiberglass Handle | Court Hammer | QA Test Hammer Retry
+  q="sledge" -> 200 total=1 names=Sledgehammer
+  q="ledge" -> 200 total=0 names=
+  q="claw hammer" -> 200 total=3 names=Claw Hammer with Shock Reduction Grip | Claw Hammer | Claw Hammer with Fiberglass Handle
+  q="pliers" -> 200 total=4 names=Combination Pliers | Pliers | Long Nose Pliers | Slip Joint Pliers
+  q="plier" -> 200 total=4 names=Combination Pliers | Pliers | Long Nose Pliers | Slip Joint Pliers
+  q="zzzznotfound" -> 200 total=0 names=
+  q="" -> 200 total=0 names=
+  no q parameter -> 200 {"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}
+
+=== Q7 / Q31 / Q32 / FR-CAT-06 / FR-CAT-08 / FR-CAT-10 — filters and sorting (read only)
+  RESULT: sort=name,asc over 6 pages: 51 products (total says 51); order equals a case-insensitive A-Z sort: true; unique ids: 51
+  RESULT: sort=price,asc over all pages is non-decreasing: true (min 3.55, max 178.2)
+  RESULT: between=price,48.41,48.41 (the price of "Bolt Cutters") -> total 1, contains it: true
+  RESULT: between=price,48,54 -> total 1; products with 48 <= price <= 54 in the full list: 1
+  RESULT: category "Hand Tools": by_category=<parent id> -> 0 products; sum over its 7 sub-categories -> 26
+  RESULT: category "Power Tools": by_category=<parent id> -> 0 products; sum over its 4 sub-categories -> 8
+  RESULT: category "Other": by_category=<parent id> -> 0 products; sum over its 5 sub-categories -> 17
+  RESULT: is_rental=true -> total 3; all returned have is_rental true: true; default list total 51; default list contains a rental: false
+  RESULT: by_brand="ForgeFlex Tools" -> total 41; all returned have that brand: true
+  RESULT: page 7 (one beyond the last) -> data length 0, from=null
+  page=0 -> 200 current_page=1 first="Combination Pliers"
+  page=abc -> 200 {"current_page":1,"data":[{"id":"01MAS04BQC4XSCRW5ZF7W2VGVC","name":"Combination Pliers","description":"Versatile combin
+  sort=name,sideways -> 200 {"current_page":1,"data":[{"id":"01MAS04BR2KJA5F3M91KD9RV0F","name":"Adjustable Wrench","description":"Chrome vanadium steel adjustable wrench with a smooth-act
+  unknown product id -> 404 {"message":"Requested item not found"}
+  RESULT: related products of "Combination Pliers": 4; contains the product itself: false; all in the same category: true
+
+=== Q25 / NFR-03 — plain HTTP
+  UI over http: GET /
+     -> 200 <!-- Copyright (c) 2024-2026 Testsmith. All rights reserved. See LICENSE for details. -->
+
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head *transloco="let t">
+  <meta charset="utf-8">
+  <title>Practice Software Testing - Toolshop - v5.0</title>
+  <base href="/">
+  <meta name="viewport" content="width=dev
+  API over http: GET /products
+     -> 301 <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>301 Moved Permanently</title>
+</head><body>
+<h1>Moved Permanently</h1>
+<p>The document has moved <a href="https://api.practicesoftwaretesting.com/products">here</a>.</p>
+<hr>
+<address>Apache/2.4.52 (Ubuntu) Server at api.practicesoftwaretesting.com  location=https://api.practicesoftwaretesting.com/products
+  API headers: strict-transport-security=null | x-content-type-options=null | access-control-allow-origin=* | x-ratelimit-limit=null
+
+=== NFR-01 — response time of GET /products (30 requests, one at a time)
+  RESULT: n=30 min=505 ms median=541 ms p95=701 ms max=807 ms (measured from one client in Bangladesh; includes network time)
+
+=== Cleanup — remove everything this script created
+  admin login: POST /users/login body={"email":"admin@practicesoftwaretesting.com","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  RESULT: throwaway users created: 17, deleted: 17, not deleted: none
+  RESULT: users still matching this run's marker: 0
+
+=== Q21 / API-06 / NFR-05 — token lifetime (waits 310 seconds)
+  fresh login: POST /users/login body={"email":"<USER_EMAIL>","password":"<redacted>"}
+     -> 200 {"access_token":"<redacted-token>
+  at 0 s -> 200
+  at 290 s -> 200
+  at 310 s: GET /users/me
+     -> 401 {"message":"Unauthorized"}
+  refresh with the expired token: GET /users/refresh
+     -> 200 {"access_token":"<redacted-token>
+
+# End of run
