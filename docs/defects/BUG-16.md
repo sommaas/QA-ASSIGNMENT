@@ -7,7 +7,7 @@
 | Found in | Buggy version (task B9), by scripted exploration with Playwright |
 | SRS ID | FR-AUTH-08 |
 | Severity | Minor |
-| Status | Open. GitHub Issue: to be created from this file when the repository is on GitHub |
+| Status | Open. GitHub Issue: [#16](https://github.com/sommaas/QA-ASSIGNMENT/issues/16) |
 
 ## Title
 

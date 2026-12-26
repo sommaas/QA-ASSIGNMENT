@@ -1,8 +1,8 @@
-# Toolshop — Test summary report v1.2
+# Toolshop — Test summary report v1.3
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-26 |
 | Task | B11 of the brief: results, coverage, open defects, risks, go or no-go, reflection |
 | Version under test | Normal version: https://practicesoftwaretesting.com (v2.5) and https://api.practicesoftwaretesting.com. Buggy version (defect hunting only): https://with-bugs.practicesoftwaretesting.com |
@@ -16,6 +16,7 @@
 | 1.0 | 2026-12-26 | First version | Task B11, `docs/prompts/21-test-summary.md` |
 | 1.1 | 2026-12-26 | Open point 8 closed: the Git identity of the commits is mine | My instruction |
 | 1.2 | 2026-12-26 | The first runs on GitHub Actions: the API tests are green on CI, the UI tests cannot run there (sections 2, 3.3, 4, 6, 9) | `docs/11-execution-report.md` v1.1, section 10 |
+| 1.3 | 2026-12-27 | The 16 defects of the buggy version have GitHub Issues #1 to #16 (sections 1, 4, 5.2, 9) | `docs/12-defect-summary.md` v1.1 |
 
 ## 1. Summary
 
@@ -28,7 +29,7 @@
 | Open defects of the normal version | 36 possible defects (SRS section 7.1); 6 of them are reproduced by 7 automated tests in every run |
 | Defects of the buggy version | 16 reported: 3 critical, 10 major, 3 minor (`docs/12-defect-summary.md`) |
 | Recommendation | Normal version: **no-go**, draft, because of D40 and D44 (section 7). Buggy version: no-go |
-| What still needs me | My confirmation of the review decisions and of the possible defects, the GitHub repository with its secrets and the first CI run, the 16 GitHub Issues, the video (section 9) |
+| What still needs me | My confirmation of the review decisions and of the possible defects, the video (section 9) |
 
 ## 2. Results
 
@@ -113,7 +114,7 @@ Level: 198 API cases, 160 UI cases. Technique: 140 equivalence partitioning, 56 
 | X9 | At least 5 defects of the buggy version reported | 16, each with SRS ID, severity, steps, expected and actual result and evidence | Yes |
 | X10 | Run time on CI at most 15 minutes | CI (API tests only): 59 seconds for the job. Full suite, local: 232 to 254 seconds without the run 1 timeouts | Yes for what runs on CI |
 | X11 | 0 secrets in the repository | The staged files of every commit since B4 were scanned for the 4 secret values of `.env` and for token-shaped text: 0 hits. The script `secret-scan.js` of the plan was not written; the CI workflow scans the tracked files. A scan of the whole Git history after B11: 0 hits for the email and password of the project account, 0 token-shaped strings; the public password of the demo admin is in `docs/evidence/openapi.json` 2 times, as the example value the vendor prints in its own spec (`docs/prompts/17-ci.md`, correction) | Yes for my own secrets, with another tool; the spec copy is for me to decide |
-| X12 | 0 confirmed critical defects without an issue | No issue exists yet (no repository). 3 critical defects of the buggy version have a report file | Open |
+| X12 | 0 confirmed critical defects without an issue | The 3 defects of the buggy version drafted as critical have the issues #1, #2 and #3. The possible defects of the normal version are not confirmed and have no issue | Yes for the buggy version |
 
 Entry criteria E7 and E8 (my decision on every possible defect and on every review finding) were not met when the 3 runs were recorded: the decisions are drafts of the AI.
 
@@ -147,7 +148,7 @@ The other 25 possible defects are in SRS section 7.1 with their evidence. Toolsh
 | Major | 10 | BUG-04 to BUG-13 |
 | Minor | 3 | BUG-14 to BUG-16 |
 
-All 16 are open. Each has a report in `docs/defects/BUG-nn.md` and evidence in `docs/defects/evidence/`. The GitHub Issues are created from these files when the repository exists.
+All 16 are open. Each has a report in `docs/defects/BUG-nn.md` and evidence in `docs/defects/evidence/`. Each has a GitHub Issue, #1 to #16, linked in `docs/12-defect-summary.md` section 2.
 
 ## 6. Risks that remain
 
@@ -219,7 +220,7 @@ What the tested part shows: registration, login, the catalog, the product page, 
 | 2 | Decide the class and severity of the 36 possible defects and of the 16 defects; confirm or change section 7 | Me |
 | 3 | Decide S-1, O-1, O-2, O-3 and the status "Proposed" of the 2 ADRs | Me |
 | 4 | Done on 2026-12-26: repository `sommaas/QA-ASSIGNMENT`, 6 secrets set, the workflow is green with the API tests | Closed |
-| 5 | Create the 16 GitHub Issues from `docs/defects/BUG-nn.md` and add the links to `docs/12-defect-summary.md` | Me |
+| 5 | Done on 2026-12-27: issues #1 to #16. The severities on them are still the draft (point 2) | Closed |
 | 6 | Record the 5-minute video and add the link to the README | Me |
 | 7 | X7: decide about run 1, or record 1 more run | Me |
 | 8 | Done on 2026-12-26: my Git name and email are set for this repository only (`git config --local`) and are the author of every commit (test plan, risk PR-07) | Me |

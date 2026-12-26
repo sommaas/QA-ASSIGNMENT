@@ -42,3 +42,5 @@ the API). Report also what you tried that was NOT a defect. Do not pad.
 | 3 | 2 sub-agents printed a short-lived login token into their own tool output (a throwaway customer of the buggy version; the demo admin of the normal version, valid 300 seconds). Nothing was written to a file | Both agents then masked tokens in their scripts; the files were scanned (check 2) |
 
 **For me to do**: decide the severities; create the 16 GitHub Issues from the report files and add the links to `docs/12-defect-summary.md`.
+
+**After the push (2026-12-27)**: on my instruction the AI created the 16 GitHub Issues (#1 to #16) from the report files, with the labels `bug` and `severity: critical`, `major` or `minor` (the drafted severity), and put the links into `docs/12-defect-summary.md` section 2 and into each report file. The severities stay a draft until I confirm them.
