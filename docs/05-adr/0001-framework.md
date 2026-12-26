@@ -2,7 +2,7 @@
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-26 |
 | Status | Proposed. Drafted by the AI; it becomes "Accepted" on the day I confirm it. Open point 2 (the statements about Cypress and Selenium) must be read first |
 | Decides | Which tool runs the UI tests, the API tests and the accessibility checks |
@@ -14,6 +14,7 @@
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First version | Task A8, `docs/prompts/08-adr.md` |
 | 1.1 | 2026-12-26 | Status "Proposed"; two context facts that had no source are marked as a plan; the engine check counts the 9 product cards and its script is saved; trace kept on failure; rules for the timing checks and for the token-lifetime tests | Review round DESIGN-R1, findings 31, 38 to 42 (`docs/00-ai-review-log.md`) |
+| 1.2 | 2026-12-26 | `json` reporter added; no trace and no video on CI, no screenshot for the tests that type a password and for the admin UI tests; tag `@chromium-only` kept out of `firefox` and `webkit`; no retry for tests tagged `@known-defect`; the target version is chosen by `TARGET` | Review round PLAN-R1, findings 11, 21, 24, 25, 30 |
 
 ## 1. Context
 
@@ -82,17 +83,17 @@ Reasons, in order of weight:
 | Setting | Value | Reason |
 | ----- | ----- | ----- |
 | `testIdAttribute` | `data-test` | The app's own attribute; first choice of locator (CLAUDE.md section 7) |
-| Projects | `setup`, `api`, `chromium`, `firefox`, `webkit`, `slow`, `timing` | `firefox` and `webkit` run the tests tagged `@P1`; `chromium` runs all UI tests; `slow` and `timing` are described below |
-| `baseURL` and API URL | From `.env` | No URL in the code (CLAUDE.md section 2) |
+| Projects | `setup`, `api`, `chromium`, `firefox`, `webkit`, `slow`, `timing` | `firefox` and `webkit` run the tests tagged `@P1` except those tagged `@chromium-only` (`grepInvert`): the 2 P1 tests that place an order without being the journey; `chromium` runs all UI tests; `slow` and `timing` are described below |
+| `baseURL` and API URL | From `.env`: `BASE_URL` and `API_URL`, or `BUGGY_BASE_URL` and `BUGGY_API_URL` when the run is started with `TARGET=buggy` (task B9) | No URL in the code (CLAUDE.md section 2) |
 | Viewport | 1366 × 900 pixels | SRS section 2.2 and NFR-10 |
 | Test timeout | 60 seconds | Well inside the 300-second token lifetime |
 | Assertion timeout | 10 seconds | Single API calls took up to 2 240 ms from this network (`feature-inventory.md`) |
-| Retries | 0 locally, 1 on CI | Consequence 3 |
+| Retries | 0 locally, 1 on CI; 0 everywhere for tests tagged `@known-defect` | Consequence 3. A known-defect test that leaves an order or a message would leave it twice when it is retried |
 | Workers | 4 at most | Consequence 4 |
-| Trace, screenshot, video | Trace kept on failure (`retain-on-failure`); screenshot on failure; video kept on failure | A failed test has its trace locally, where there is no retry, and on CI the trace of the failing attempt is kept (`docs/02-architecture.md`, T12) |
+| Trace, screenshot, video | Locally: trace kept on failure (`retain-on-failure`), screenshot on failure, video kept on failure. On CI: no trace and no video; screenshot on failure, except for the tests that type a password and the admin UI tests, which keep nothing | A trace stores the values a test types and the network traffic with its tokens `[verify in task B5 on the installed version]`, and admin pages show other users' names, emails and addresses; the CI report is uploaded from a public repository (ADR 0002, decision 2, step 8). A CI failure is reproduced locally, where the trace stays on the machine |
 | Token-lifetime tests (API-06, NFR-05, FR-AUTH-17) | Tag `@slow`, project `slow`, test timeout 420 seconds, Chromium only for the UI case. They wait by asking `GET /users/me` every 10 seconds until it answers 401 (`expect.poll`): a wait for a condition, not a fixed wait | Their criteria need 310 to 320 real seconds, more than the 60-second timeout of every other test. At most 3 tests; they run beside the other workers |
 | Timing checks (NFR-01, NFR-02) | Project `timing`, 1 worker, started after the other projects have finished | NFR-01 is measured with requests sent one after another and no parallel load |
-| Reporters | `list` and `html`; `github` added on CI | Task B7 |
+| Reporters | `list`, `html` and `json`; `github` added on CI | Task B7. The known-defect count (task B8) and the traceability matrix (task B10) read the JSON report |
 
 ## 7. Open points
 

@@ -1,17 +1,18 @@
-# Toolshop — Test plan v1.0
+# Toolshop — Test plan v1.1
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.0 — the AI's first draft, before its review (round PLAN-R1) |
+| Version | 1.1 — after review round PLAN-R1 (33 findings) |
 | Date | 2026-12-26 |
-| Based on | `docs/01-srs.md` v1.4, `docs/07-qa-strategy.md` v2.0, `docs/05-adr/0001-framework.md` v1.1, `docs/05-adr/0002-test-data-and-auth.md` v1.2, the brief (tasks B1 to B11) |
-| Status | Draft. Not yet reviewed, not yet confirmed by me |
+| Based on | `docs/01-srs.md` v1.4, `docs/07-qa-strategy.md` v2.1, `docs/05-adr/0001-framework.md` v1.2, `docs/05-adr/0002-test-data-and-auth.md` v1.3, `docs/10-test-cases.csv`, the brief (tasks B1 to B11) |
+| Status | Draft. Reviewed by the AI reviewer; the 33 decisions of PLAN-R1 were drafted by the AI and are not yet confirmed by me, so this version rests on drafted decisions (entry criterion E8) |
 
 ## Change history
 
 | Version | Date | Change | Source |
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First draft by the AI | Task B1, `docs/prompts/11-test-plan.md` |
+| 1.1 | 2026-12-26 | Review round PLAN-R1 applied: 33 findings (23 accepted, 10 changed, 0 rejected). The inventory is counted from the test cases by a script and split into 2 build waves; IDs only where a criterion is asserted; data budget per hour for all runs; shared records named as open decision O-3; start rule of a run tied to its measured time; where the recorded runs are made and the fallback; rules for CI evidence; buggy-version run; manual checks scheduled; estimates next to the hours of the brief; scored project risks; steps for a new possible defect | `docs/00-ai-review-log.md`, round PLAN-R1 |
 
 ## 1. Purpose and references
 
@@ -20,18 +21,21 @@ The QA strategy says what is tested and how deeply. This plan says which tests a
 | Reference | Used for |
 | ----- | ----- |
 | `docs/01-srs.md` v1.4 | 123 requirements: 42 P1, 50 P2, 16 P3, 15 NFR; 34 possible defects of the normal version (section 7.1) |
-| `docs/07-qa-strategy.md` v2.0 | Risks R-01 to R-25, test mix, techniques, known-defect rule, entry, suspension and exit criteria |
-| ADR 0001, ADR 0002 | Tool, projects, timeouts, accounts, session, test data |
+| `docs/07-qa-strategy.md` v2.1 | Risks R-01 to R-25, test mix, techniques, known-defect rule, entry, suspension and exit criteria |
+| ADR 0001 v1.2, ADR 0002 v1.3 | Tool, projects, timeouts, reporters, accounts, session, test data |
 | `docs/04-interfaces.md` v1.1 | Request and answer shapes for the API tests |
+| `docs/10-test-cases.csv` | The list of test cases. Every number of sections 5 and 6.1 is printed from it by `node docs/evidence/tools/trace-check.js --plan` |
 | The brief | Tasks B1 to B11 and their minimums |
 
 ## 2. Test items and scope
 
 | Test item | Version | Address |
 | ----- | ----- | ----- |
-| Toolshop web UI, normal version | "v5.0" in the page title on 2026-12-26 | `BASE_URL` |
-| Toolshop REST API, normal version | Spec saved in `docs/evidence/openapi.json` (88 operations) | `API_URL` |
+| Toolshop web UI, normal version | Page title "Practice Software Testing - Toolshop - v5.0"; footer "v2.5, Built 2026-12-22, Angular 20.0.5" (both read on 2026-12-26) | `BASE_URL` |
+| Toolshop REST API, normal version | Spec title "Toolshop API", version 5.0.0, saved in `docs/evidence/openapi.json` (88 operations) | `API_URL` |
 | Toolshop, buggy version (UI and API) | Not recorded yet `[verify in task B9]` | `BUGGY_BASE_URL`, `BUGGY_API_URL` |
+
+The setup project reads the page title and the footer at the start of every run and writes them into the report. A build that changes between two recorded runs is stated in the execution report.
 
 In scope and out of scope are those of strategy sections 2.1 and 2.2. This plan adds nothing to either list. Summary of what is **not** tested: everything SRS 1.2 excludes, load tests, forgot password on a real account, creating a product with no token, deleting a brand or category that still has products, mobile viewports.
 
@@ -39,164 +43,184 @@ In scope and out of scope are those of strategy sections 2.1 and 2.2. This plan 
 
 | Step | What happens | Input | Output | Task |
 | ----- | ----- | ----- | ----- | ----- |
-| 1 | Acceptance scenarios in Gherkin, 1 feature file per area, each scenario tagged with its SRS ID | SRS | `docs/09-acceptance/*.feature` | B2 |
-| 2 | Test cases derived from the scenarios with the techniques of strategy 4.1 | Scenarios | `docs/10-test-cases.csv` | B3 |
+| 1 | Acceptance scenarios in Gherkin: 1 feature file per area (8 files), `api.feature` for the API requirements and `non-functional.feature` for the NFRs; each scenario tagged with its SRS ID | SRS | `docs/09-acceptance/*.feature` | B2 |
+| 2 | Test cases derived from the scenarios with the techniques of strategy 4.1; `trace-check.js` measures E1 and E2 | Scenarios | `docs/10-test-cases.csv`, `docs/10-test-design.md` | B3 |
 | 3 | AI review of the test cases, my decisions | Test cases | Round TC-R1 in the review log | B4 |
 | 4 | Framework: configuration, page objects, API client, fixtures, auth setup | ADRs | `playwright.config.js`, `src/` | B5 |
-| 5 | Automated tests written from the test cases, P1 risks first, in the order of strategy 3.2 | Test cases | `tests/api/`, `tests/ui/` | B6 |
-| 6 | Each new test is shown to fail (strategy section 6) before it is committed | Test | Column "Shown to fail" of the CSV | B6 |
+| 5 | Automated tests written from the test cases: wave 1, then wave 2 (section 5.1) | Test cases | `tests/api/`, `tests/ui/` | B6 |
+| 6 | Each new test is shown to fail (strategy section 6) before it is trusted | Test | Column "Shown to fail" of the CSV | B6 |
 | 7 | CI workflow | Suite | `.github/workflows/tests.yml` | B7 |
 | 8 | 3 recorded full runs, flaky analysis | Suite | `docs/11-execution-report.md` | B8 |
-| 9 | 4 exploratory sessions on the buggy version, and the suite run against it | Charters of strategy section 4 | GitHub Issues, `docs/12-defect-summary.md` | B9 |
+| 8a | The 18 manual checks, each run once | Cases with "Manual" in the CSV | Column "Result" of the CSV | B8 |
+| 9 | The suite run against the buggy version, then exploratory sessions | Charters of strategy section 4 | GitHub Issues, `docs/12-defect-summary.md` | B9 |
 | 10 | Traceability matrix built by a script from the SRS, the feature files, the CSV and the JSON report | All of the above | `docs/13-traceability.md` | B10 |
 | 11 | Test summary with the go or no-go rule of strategy 8.4 | Reports | `docs/14-test-summary.md`, README | B11 |
 
 Rules that hold in every step:
 
-- The chain SRS ID → scenario → test case → automated test is kept by the IDs: a scenario carries the tag `@FR-AUTH-08`, a test case the column "SRS ID", a test title the form `TC-AUTH-001 FR-AUTH-08 <what> @P1 @smoke`.
-- The AI drafts; I read and decide. A test is committed only after I read it.
-- An assertion states what the SRS requires. Where the app is already known to differ, the test follows strategy section 5 (tag `@known-defect`, D-number).
-- A test that disagrees with the app in a way that is not on the list of 34 possible defects is not changed: it is reported to me as a new possible defect first.
+1. **IDs.** The chain SRS ID → scenario → test case → automated test is kept by the IDs: a scenario carries the tag `@FR-AUTH-08`, a test case the column "SRS ID", a test title the form `TC-AUTH-001 FR-AUTH-08 <what> @P1 @smoke`. A test case carries an SRS ID only when it asserts a criterion of that requirement; there are no ID ranges. 1 test case is 1 automated test with its own title, so a table of 5 endpoints is 5 cases.
+2. **Areas.** A test case takes the area of the screen or endpoint it exercises: an error-body case on `/products` is `TC-CAT`, an order case `TC-CHK`, an NFR case the area of the page it measures. No area code is added to `CLAUDE.md`.
+3. **The AI drafts; I read and decide.** The AI commits its draft of a task so that the first draft stays in Git. A deliverable is final only when I have read it and its decisions carry the status "confirmed by me" in the logs.
+4. **Known differences.** An assertion states what the SRS requires. Where the app is already known to differ, the test follows strategy section 5 (tag `@known-defect`, D-number).
+5. **A new difference** that is not among the 34 possible defects: (a) the test stays red and unchanged; (b) the AI drafts a row for SRS 7.1 with the evidence; (c) I confirm its class; (d) the SRS gets version + 0.1 and the row its D-number; (e) only then the test gets its mark, and the counts of section 5.3 and E7 are updated. Until (c) the run is red.
 
 ## 4. Test levels and types
 
+Spec files are named `<area>.<level>.spec.js`, with a topic where a file would grow past about 30 tests (`auth-register.api.spec.js`). The areas are `auth`, `catalog`, `product`, `cart`, `checkout`, `account`, `contact`, `admin`.
+
 | Level or type | Playwright project | Engines | Files | Strategy |
 | ----- | ----- | ----- | ----- | ----- |
-| API tests | `api` | None (HTTP only) | `tests/api/*.api.spec.js` | Section 4, row 1 |
-| UI functional tests | `chromium`; tests tagged `@P1` also `firefox`, `webkit` | Chromium, Firefox, WebKit at 1366 × 900 pixels | `tests/ui/*.ui.spec.js` | Rows 2 and 7 |
-| End-to-end journey | As UI | 3 engines | `tests/ui/journey.ui.spec.js` | Row 3 |
-| Data isolation | `api` | — | `tests/api/isolation.api.spec.js` | Section 4.2 |
-| Accessibility | `chromium` | Chromium | `tests/ui/accessibility.ui.spec.js` | Row 6 |
-| Long-running session tests | `slow` | Chromium | `tests/api/*.slow.spec.js`, `tests/ui/*.slow.spec.js` | Row 8 |
-| Timing checks | `timing` | Chromium | `tests/api/*.timing.spec.js`, `tests/ui/*.timing.spec.js` | Row 9 |
+| API tests | `api` | None (HTTP only) | `tests/api/<area>*.api.spec.js` | Section 4, row 1 |
+| UI functional tests | `chromium`; tests tagged `@P1` also `firefox`, `webkit`, except those tagged `@chromium-only` | Chromium, Firefox, WebKit at 1366 × 900 pixels | `tests/ui/<area>*.ui.spec.js` | Rows 2 and 7 |
+| End-to-end journey | As UI, tagged `@P1` | 3 engines | `tests/ui/checkout-journey.ui.spec.js` | Row 3 |
+| Data isolation (NFR-06) | `api`, tag `@isolation` | — | In `account.api`, `contact.api` and `admin.api` | Section 4.2 |
+| Transport (NFR-03) | `api`; 1 assertion in the journey | — | `tests/api/catalog.api.spec.js`, the journey | Row 5 |
+| Accessibility | `chromium`, tag `@a11y` | Chromium | `tests/ui/accessibility.ui.spec.js` (10 cases from 5 areas) | Row 6 |
+| Long-running session tests | `slow` | Chromium for the 2 UI cases | `tests/api/auth.slow.spec.js`, `tests/ui/auth.slow.spec.js` | Row 8 |
+| Timing checks | `timing` | Chromium for the UI case | `tests/api/catalog.timing.spec.js`, `tests/ui/catalog.timing.spec.js` | Row 9 |
 | Login once | `setup` | Chromium | `tests/ui/auth.setup.js` | ADR 0002, decision 2 |
-| Manual checks | — | Chromium | Rows of type "manual" in the CSV | Row 10 |
-| Exploratory sessions | — | Chromium | Notes in `docs/evidence/` | Row 11 |
+| Manual checks | — | Chromium; for API-21 a saved script in `docs/evidence/tools/` | Cases with "Manual" in the CSV | Row 10 |
+| Suite against the buggy version | `api` and `chromium`, started with `TARGET=buggy` | Chromium | The same files | Row 11 |
+| Exploratory sessions | — | Chromium | 1 note file per session in `docs/evidence/` | Row 11 |
 | Reviews | — | — | `docs/reviews/` | Row 12 |
+
+The run against the buggy version (task B9) starts only when the buggy URLs answer 200, the project account can be registered there and the admin login answers 200. It follows the same data rules. A test that passes on the last recorded run of the normal version and fails there is a defect candidate; a known-defect test that passes there is noted, not counted as a failure.
 
 ## 5. Test inventory
 
-This is the list that replaces the planning numbers of strategy 3.5 (strategy open point 6). The strategy counted a table-driven group as 1 test; this plan counts tests the way Playwright reports them, 1 per row of a table, so the numbers are higher. "Known defect" counts tests expected to fail on the normal version, with their D-numbers.
+The inventory is the file `docs/10-test-cases.csv`. The tables below are the output of `node docs/evidence/tools/trace-check.js --plan` on 2026-12-26; they replace the estimates of plan v1.0 and the planned amounts of strategy v2.0 (sections 3.5, 4 and 5). The test cases use the values of strategy 4.1; the 2 places where they leave a value out, and why, are in `docs/10-test-design.md`.
 
-### 5.1 API tests (project `api`)
+### 5.1 Build waves
 
-| # | File | SRS IDs | What the tests cover | Tests | Known defect |
-| - | ----- | ----- | ----- | ----- | ----- |
-| 1 | `login.api.spec.js` | API-01, API-02, API-04, API-07, FR-AUTH-11, FR-AUTH-16, NFR-05, NFR-07 | Valid login; wrong password, unknown email, empty body; no token and malformed token on 5 endpoints; logout; lock after 3 failures and reset by a success; disabled account | 10 | 0 |
-| 2 | `register.api.spec.js` | API-03, FR-AUTH-03, FR-AUTH-04, FR-AUTH-05, FR-AUTH-06, FR-AUTH-07, NFR-04 | Valid body; empty body; duplicate email; first name 40 and 41 characters; 5 password rows; leaked password; 6 age rows; malformed email | 18 | 4 (D2, D21, D22, D23) |
-| 3 | `password-reset.api.spec.js` | FR-AUTH-13, NFR-07 | Same answer for a registered and an unknown email; the old password still logs in after a request (throwaway user) | 2 | 2 (D5, D15) |
-| 4 | `products.api.spec.js` | API-08, API-09, API-10, FR-CAT-03, FR-CAT-10 | Paging fields, page 2, page beyond the last; product by ID, unknown ID; 6 search rows with the computed oracle, empty `q`; category, brand, inclusive price range, 2 sorts, unknown sort, `QUERY` method | 18 | 2 (D18) |
-| 5 | `carts.api.spec.js` | API-11, API-12, FR-CART-02 | Cart life cycle; same product twice; quantity 0, 1, 99, 100 and 1.5; unknown cart; 99 then 1; out-of-stock product | 11 | 2 (D30, D31) |
-| 6 | `orders.api.spec.js` | API-13, NFR-13 | Valid order with totals; no token; 6 missing fields; unknown payment method; address not from the lookup; unknown cart; no postal code, no state; empty cart; same cart twice; card with empty details | 16 | 6 (D34, D35, D36, D37) |
-| 7 | `payment.api.spec.js` | API-19 | Valid details for each of the 5 methods; invalid card number; expiry in the past; empty body; unknown method; 7 installments | 10 | 3 (D4, D38) |
-| 8 | `isolation.api.spec.js` | NFR-06, API-14, API-15, API-16, API-17, API-22 | The 6 groups of cross-user requests of strategy 4.2, 1 test per request that has its own expected answer | 9 | 6 (D40, D41, D42, D43) |
-| 9 | `access-control.api.spec.js` | API-05, API-15, API-20, API-22 | Customer token on 2 admin endpoints; brand and category writes with no token and with a customer token; delete of an own brand with no token, customer token, admin token; order status outside the list; status message of 4, 5, 50, 51 characters; own `role` change gives no admin rights | 15 | 3 (D44, D20) |
-| 10 | `errors.api.spec.js` | API-18, API-06, FR-ACC-03 | 404, 405, 401 and 403 bodies; refresh gives a new token and ends the old one; refresh with no token; profile update with an email that is taken | 7 | 2 (D24, D25) |
-| 11 | `transport.api.spec.js` | NFR-03 | `http://` on the API and on the UI → 301 or 308 | 2 | 1 (D47) |
-| 12 | `account.api.spec.js` | API-15, API-16, FR-ACC-03, FR-ACC-04, FR-ACC-05 | Own record read and update; first name 40, 41, last name 20, 21, phone 24, 25 characters, empty first name; favourite add, list, delete, duplicate; password change with a wrong current password, a valid change, a differing confirmation | 14 | 0 |
-| 13 | `contact.api.spec.js` | API-17 | Customer message of 50 characters; guest message of 250 characters with a subject of 120; missing subject, missing message; 49 and 251 characters; subject of 121; guest without email; own list; no token | 10 | 2 (D3, D45) |
-| | **Total** | | | **142** | **33** |
+| Wave | Content | Cases | API | UI |
+| ----- | ----- | ----- | ----- | ----- |
+| 1 | Every case of a P1 requirement, and every known-defect case whose D-number a P1 risk of strategy 3.2 cites | 178 | 120 | 58 |
+| 2 | The other cases to automate: P2 requirements and NFR measures | 156 | 72 | 84 |
+| — | Manual checks | 18 | 1 | 17 |
 
-### 5.2 UI tests (project `chromium`; `@P1` tests also on `firefox` and `webkit`)
+Wave 1 is written first, in the order of the risks of strategy 3.2, and is more than the minimum of the brief (30 API and 40 UI tests). Wave 2 follows in the order of the areas. When time runs out, cases are cut from wave 2 only; every cut case keeps "No" in the column "Automated" and is listed in the test summary with its requirement.
 
-| # | File | SRS IDs | What the tests cover | Tests | Of these `@P1` | Known defect |
-| - | ----- | ----- | ----- | ----- | ----- | ----- |
-| 1 | `register.ui.spec.js` | FR-AUTH-01, FR-AUTH-02, FR-AUTH-03, FR-AUTH-05, FR-AUTH-07 | Valid registration ends on `/auth/login` and the account logs in; 12 required-field messages; password message names 8 characters; under-age message; "Email format is invalid" | 5 | 3 | 1 (D1) |
-| 2 | `login.ui.spec.js` | FR-AUTH-08, FR-AUTH-09, FR-AUTH-10, FR-AUTH-12, FR-AUTH-13, FR-AUTH-14, FR-AUTH-15 | Form login; wrong password; unknown email; field validation; sign out; "Email is required" on forgot password; 6 guest redirects; admin lands on the dashboard | 8 | 6 | 0 |
-| 3 | `catalog.ui.spec.js` | FR-CAT-01 to FR-CAT-09, FR-CAT-12, FR-CAT-14 | 9 cards with name, price, badge; paging; search caption, count and names; search completeness; no match; reset; sort by name and by price; category and parent category; brand with category; category page; out-of-stock label | 13 | 6 | 1 (D18) |
-| 4 | `product.ui.spec.js` | FR-PROD-01, FR-PROD-02, FR-PROD-04, FR-PROD-05, FR-PROD-06 | Details equal the API; quantity buttons at 1 and 99; typed 100, 0; out-of-stock controls disabled; favourite as customer; favourite as guest | 6 | 2 | 0 |
-| 5 | `cart.ui.spec.js` | FR-CART-01, FR-CART-03 to FR-CART-07, NFR-13, NFR-14 | Add with message and badge; lines and totals with 2 decimals; quantity change; 100 becomes 99; 0 becomes 1; remove; reload keeps the cart | 7 | 4 | 0 |
-| 6 | `checkout.ui.spec.js` | FR-CHK-01 to FR-CHK-09, FR-CHK-11, NFR-14 | Guest logs in at step 2; signed-in text; billing fields required; address from profile and lookup; 5 methods; fields per method; card with empty fields; card messages; successful check; method change needs a new check; order with invoice number and empty cart; 2 clicks give 1 order | 12 | 8 (2 of them place an order and run on Chromium only) | 3 (D37, D39) |
-| 7 | `journey.ui.spec.js` | FR-AUTH-08, FR-CAT-03, FR-PROD-01, FR-CART-01, FR-CART-03, FR-CHK-01 to FR-CHK-10, FR-ACC-07, NFR-03, NFR-12 | The end-to-end journey with a user registered through the API; a second test, on Chromium with the project account, counts the answers with status ≥ 500 during the journey | 2 | 1 | 1 (D24) |
-| 8 | `account.ui.spec.js` | FR-ACC-01 to FR-ACC-08, NFR-14 | Overview links; profile equals `GET /users/me`; profile update; wrong current password; empty password form; favourites list and remove; invoice list; invoice details | 8 | 3 | 1 (D14) |
-| 9 | `contact.ui.spec.js` | FR-CON-01, FR-CON-02, FR-CON-03, FR-CON-05 | Guest message; 5 required-field messages; 49 characters; 251 characters; the message is in the admin list | 5 | 0 | 1 (D46) |
-| 10 | `admin.ui.spec.js` | FR-ADM-01 to FR-ADM-06, FR-ADM-10, NFR-04 | Guest and customer are sent to login, admin sees the page; dashboard table; brand add, rename, delete; empty brand form; product list; order status change; order details label; user list and search; Add User password field | 11 | 3 | 2 (D13, D16) |
-| 11 | `accessibility.ui.spec.js` | NFR-08, NFR-09 | axe on 5 pages; rule `label` on 5 form pages | 10 | 0 | Not known: not measured yet |
-| 12 | `secrets.ui.spec.js` | NFR-04 | Password inputs on Login, Register and Profile have `type="password"` | 1 | 0 | 0 |
-| | **Total** | | | **88** | **36** | **10** |
+### 5.2 Cases per area and level
 
-### 5.3 Other projects and manual checks
+| Area | Level | Cases to automate | Wave 1 | Wave 2 | Of these P1 | Known defect | Manual checks |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| AUTH | API | 49 | 37 | 12 | 28 | 11 | 0 |
+| AUTH | UI | 27 | 15 | 12 | 14 | 2 | 1 |
+| CAT | API | 27 | 14 | 13 | 13 | 5 | 0 |
+| CAT | UI | 22 | 9 | 13 | 9 | 1 | 6 |
+| PROD | API | 1 | 1 | 0 | 1 | 0 | 0 |
+| PROD | UI | 13 | 2 | 11 | 2 | 0 | 2 |
+| CART | API | 16 | 5 | 11 | 3 | 2 | 0 |
+| CART | UI | 11 | 5 | 6 | 5 | 0 | 1 |
+| CHK | API | 29 | 22 | 7 | 16 | 12 | 1 |
+| CHK | UI | 30 | 17 | 13 | 15 | 4 | 0 |
+| ACC | API | 26 | 13 | 13 | 10 | 5 | 0 |
+| ACC | UI | 13 | 3 | 10 | 3 | 1 | 2 |
+| CON | API | 15 | 5 | 10 | 5 | 4 | 0 |
+| CON | UI | 6 | 0 | 6 | 0 | 1 | 2 |
+| ADM | API | 29 | 23 | 6 | 23 | 8 | 0 |
+| ADM | UI | 20 | 7 | 13 | 7 | 2 | 3 |
+| **All** | API | 192 | 120 | 72 | 99 | 47 | 1 |
+| **All** | UI | 142 | 58 | 84 | 55 | 11 | 17 |
+| **All** | Both | 334 | 178 | 156 | 154 | 58 | 18 |
 
-| What | SRS IDs | Tests | Known defect |
-| ----- | ----- | ----- | ----- |
-| `slow`: token at 290 and 310 seconds and refresh with the expired token (API); "Confirm" after 320 idle seconds (UI) | API-06, NFR-05, FR-AUTH-17 | 2 | 1 (D50) |
-| `timing`: 30 `GET /products` requests; 10 home-page loads | NFR-01, NFR-02 | 2 | 0 |
-| Manual checks: the 16 P3 requirements, NFR-11, NFR-15 | FR-AUTH-18, FR-CAT-11, FR-CAT-13, FR-CAT-15, FR-CAT-16, FR-PROD-03, FR-PROD-07, FR-CART-08, FR-ACC-09, FR-ACC-10, FR-CON-04, FR-CON-06, FR-ADM-07, FR-ADM-08, FR-ADM-09, API-21, NFR-11, NFR-15 | 18 checks | 1 (D29) |
+What each case covers, its data and its expected result are in the CSV; the cases of one requirement are listed by `trace-check.js --counts`.
 
-### 5.4 Totals
+### 5.3 Totals
 
 | Measure | Planned | Minimum of the brief |
 | ----- | ----- | ----- |
-| API tests | 142 (plus 1 in `slow`, 1 in `timing`) | 30 |
-| UI tests | 88 (plus 1 in `slow`, 1 in `timing`) | 40 |
-| Test executions of one full run | 234 on `api`, `chromium`, `slow`, `timing`; 68 more on `firefox` and `webkit` (34 `@P1` UI tests on 2 engines) = 302 | — |
-| Known-defect tests | 44, covering 33 of the 34 possible defects; D29 is a manual check | — |
-| P1 requirements with at least 1 planned automated test | 42 of 42 | 100 percent |
-| P2 requirements with at least 1 planned automated test | 50 of 50 | — |
-| P3 requirements with a planned manual check | 16 of 16 | — |
-| NFR measures planned | 15 of 15 | — |
-| End-to-end journey, data-isolation tests, accessibility tests | 1 on 3 engines; 9; 10 | 1; 1; 1 |
-| Cross-browser (NFR-10) | 34 `@P1` UI tests on Chromium, Firefox and WebKit; the 2 `@P1` tests that place an order on Chromium only | P1 UI tests on 3 engines |
+| Test cases | 352: 334 to automate, 18 manual checks | 80 |
+| API tests | 192: 190 in `api`, 1 in `slow`, 1 in `timing` | 30 |
+| UI tests | 142: 139 in `chromium`, 2 in `slow`, 1 in `timing` | 40 |
+| Test executions of one full run | 190 `api` + 139 `chromium` + 53 `firefox` + 53 `webkit` + 3 `slow` + 2 `timing` = 440 | — |
+| Known-defect cases | 58 automated (47 API, 11 UI), covering 33 of the 34 possible defects; D29 is a manual check. Counted per execution of a full run: 66, because 4 of them are `@P1` UI tests that run on 3 engines | — |
+| P1 requirements with at least 1 case to automate | 42 of 42 (E2) | 100 percent |
+| P2 requirements with at least 1 case to automate | 50 of 50. For 2 of them the automated cases cover a part of the criteria only: FR-ADM-04 (the product list; adding a product would show in the shared catalog) and FR-ADM-10 (form fields, the mask, delete through the API; saving the Add User form was never tried, SRS Q20, and is 1 step of exploratory charter 4) | — |
+| P3 requirements with a manual check | 16 of 16 | — |
+| NFR measures planned | 15 of 15: 13 automated, NFR-11 and NFR-15 manual | — |
+| End-to-end journey; data-isolation cases; accessibility cases | 1 on 3 engines; 10; 10 (5 pages for NFR-08, 5 forms for NFR-09) | 1; 1; 1 |
+| Cross-browser (NFR-10) | 53 `@P1` UI cases on Chromium, Firefox and WebKit; 2 `@P1` cases that place an order (`@chromium-only`) on Chromium only | P1 UI tests on 3 engines |
 
-A number in this section may change when the test cases are written (task B3). A change of more than 10 tests in a file is a new version of this plan.
+Not covered by an automated case and not a manual check: moving the price slider of FR-CAT-10 (no locator of its handles is recorded; the default range and the API filter are covered).
+
+### 5.4 When this plan gets a new version
+
+A total of section 5.3 changes by more than 10 percent, or any number of the data table in section 6.1 changes. Review round TC-R1 (task B4) is expected to change single cases; the script output in the execution report is then the valid count.
 
 ## 6. Environments
 
 | Item | Local | CI |
 | ----- | ----- | ----- |
 | Machine | Windows 11 Pro | GitHub Actions, `ubuntu-latest` `[verify in task B7]` |
-| Node | 24.16.0 | 20 or newer, fixed in the workflow |
+| Node | 24.16.0 | 24, fixed in the workflow |
 | Playwright | 1.66.1 (from `package-lock.json`) | Same, by `npm ci` |
 | Engines | Chromium 161, Firefox 162, WebKit 27.2 | Installed by `npx playwright install --with-deps`; whether all 3 start on the runner is not known `[verify in task B7]` |
 | Viewport | 1366 × 900 pixels | Same |
 | Workers | At most 4 | At most 4 |
-| Retries | 0 | 1 |
+| Retries | 0 | 1; 0 for tests tagged `@known-defect` |
+| Failure evidence | Trace, screenshot and video kept on failure, on the machine only | Screenshot only; nothing for the admin UI tests and the tests that type a password (section 12) |
 | Configuration | `.env` (10 variables, see `.env.example`) | GitHub Secrets with the same 10 names |
+
+**The 3 recorded runs of task B8** are CI runs started by hand (`workflow_dispatch`), so that "passed only on a retry" (X7) and the run time on CI (X10) can be measured. Fallback when no repository exists or the runner is challenged by Cloudflare (strategy TR-06): 3 local runs with `--retries=1`, recorded as local runs in the execution report; the test summary then states that the brief's "CI pipeline is green on the last commit" is not shown.
 
 | Environment fact | Consequence for the plan |
 | ----- | ----- |
 | The application is a public demo shared with other users | Own data only; expected values are computed at run time |
-| The database is reset about every hour, shortly after the full hour (2 observations) | No run starts in the last 15 minutes of an hour; setup registers the project account again when its login answers 401 |
-| A token lives 300 seconds | A stored login is used for at most 200 seconds (ADR 0002) |
+| The database is reset about every hour, shortly after the full hour (seen at 17 and 19 seconds past the hour) | E9: a full run starts no later than 60 minutes minus its measured time minus 5 minutes after the full hour; until the time is measured, no later than minute 30. A single file starts no later than minute 55. Setup registers the project account again when its login answers 401 |
+| A token lives 300 seconds | A stored login is used for at most 200 seconds (ADR 0002, open decision O-1) |
 | Orders, messages and some users cannot be deleted | Data budget below |
 
 ### 6.1 Accounts and test data
 
 | Account | Used for | Created by |
 | ----- | ----- | ----- |
-| Project customer account (`USER_EMAIL`) | Form login; signed-in UI tests; owner in the isolation tests; owner of the orders of `orders.api.spec.js` | Setup, through `POST /users/register`, when it does not exist |
-| Throwaway customers (`qa…@example.com`) | Every test that can damage an account (wrong password, lock, disable, password change, forgot password, profile update), customer B, the journey | The test, through the API; deleted in teardown by the admin |
+| Project customer account (`USER_EMAIL`) | Form login; signed-in UI tests; owner in the isolation cases; owner of the orders of the order cases | Setup, through `POST /users/register`, when it does not exist |
+| Throwaway customers (`qa…@example.com`) | Every case that can damage an account (wrong password, lock, disable, password change, forgot password, profile update), customer B, the journey, senders of contact messages | The test, through the API; deleted in teardown by the admin |
 | Demo admin (`ADMIN_EMAIL`) | Admin UI tests on records the run created; teardown | Exists in the demo; never changed |
 
-Data left in the shared demo by 1 full run, against the budget of strategy 7.1:
+Rules for data that cannot be removed:
 
-| Left behind | Planned | Budget |
+1. **Budget per hour.** Between two resets all runs together (full runs and the single-file runs of task B6) leave at most 30 orders, 10 messages and 6 users. The fixtures count what they create in a file outside Git that is kept until the admin record's `created_at` changes. A run that would pass a budget stops before it writes (S5).
+2. **Shared record per file (open decision O-3).** A case that only reads an order or a message, or that reads its state right before it acts and asserts only its own change, uses 1 record made once for its test file. 17 cases share an order and 6 a message. This departs from "each test creates the data it needs" in `CLAUDE.md`; the reason is rule 1. No case depends on the result of another case.
+3. **Own record.** A case whose result would be changed by another case creates its own order. The column "Data left" of the CSV names what each case leaves.
+4. **Invoices of refused orders (D36).** The owner is the project account, which other workers use at the same time, so a count of its invoices proves nothing. Each of the 2 cases sends a billing street with its own unique marker and looks for that street in the owner's invoices. The invoices left in task A7 kept the state and postal code of the request (`verify-invoices-after.txt`); whether the street is kept is checked first `[verify in task B6]`. If it is not, both cases use 1 throwaway owner (1 more user that cannot be deleted).
+5. A customer who only sent a contact message can be deleted (204, `message-user-delete-check-output.txt`); the message stays.
+
+Data left in the shared demo by 1 full run plus the manual checks, from the column "Data left":
+
+| Left behind | Planned | Budget per hour |
 | ----- | ----- | ----- |
-| Orders | 21: `orders.api` 8; checkout UI 3; journey 3; journey with the 5xx count 1; 1 order of the project account per worker that needs one for the invoice, isolation and admin tests, at most 6 | 30 |
-| Contact messages | 7: `contact.api` 4; isolation 1; contact UI 2 | 10 |
-| Users that cannot be deleted | 4: customer B after the reply test 1; the journey user on 3 engines 3 | 6 |
-| About 40 throwaway users, carts, favourites, brands, categories | 0: deleted in teardown | 0 |
+| Orders | 25: wave 1 16; wave 2 1; manual checks 2; shared orders 6 (1 each for `account.api`, `admin.api`, `admin.ui`, and 1 per engine for `account.ui`, whose `@P1` case runs on 3 engines) | 30 |
+| Contact messages | 7: wave 2 6; 1 shared message for `contact.api` | 10 |
+| Users that cannot be deleted | 5: the journey user on 3 engines 3; the user of the 409 case 1; customer B after the reply case 1 | 6 |
+| Throwaway users, carts, favourites, brands, categories | 0: deleted in teardown | 0 |
+
+A worker that Playwright starts again after an unexpected failure makes its file's shared record again: each such failure can add 1 order. With 5 orders of room, a run with more than 5 unexpected failures in those files reaches the budget and stops, which is also the point where the run should be read before it is repeated.
 
 ## 7. Schedule
 
-The deadline is set by the instructor and is not known to the AI `[verify: date from the class group]`. The schedule is therefore given in working days after the start of Part B; the hours are those of the brief.
+The deadline is set by the instructor and is not known to the AI `[verify: date from the class group]`. The schedule is given in working days after the start of Part B. "Hours of the brief" are the brief's numbers, which are written for 70 tests. "Estimate" is the AI's estimate for this plan's inventory and is not measured: the limit is my reading time and the run time against the shared demo (at most 2 full runs per hour), not the time to type.
 
-| Day | Task | Hours | Needs | Done when |
-| ----- | ----- | ----- | ----- | ----- |
-| 1 | B1 Test plan and its review | 2 | Strategy v2.0 | Plan v1.1 committed, round PLAN-R1 in the log |
-| 1 | B2 Acceptance scenarios | 2 | SRS v1.4 | At least 30 scenarios; every P1 and P2 requirement has one |
-| 2 | B3 Test cases | 3 | B2 | At least 80 cases; all 4 techniques; every P1 requirement has one (E2) |
-| 2 | B4 Review TC-R1 | 1 | B3 | At least 10 findings decided |
-| 2 | B5 Framework | 2 | ADRs | The 3 smoke tests pass (E6) |
-| 3 | B6 Automated tests | 5 | B3, B5 | The tests of section 5 exist; each has its "Shown to fail" entry |
-| 4 | B7 CI | 1 | B6, a GitHub repository | The workflow runs on a push and uploads the HTML report |
-| 4 | B8 3 recorded runs and flaky analysis | 1.5 | B6, E1 to E9 | Execution report with 3 valid runs |
-| 4 | B9 Defects from the buggy version | 1.5 | B6, a GitHub repository | At least 5 issues, defect summary |
-| 5 | B10 Traceability matrix | 1 | B8 | 100 percent of P1 covered |
-| 5 | B11 Test summary, README, video | 2 | B8 to B10 | Go or no-go by strategy 8.4; video link in the README |
-| | **Total** | **22** | | |
+| Day | Task | Hours of the brief | Estimate (hours) | Needs | Done when |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| 1 | B1 Test plan and its review | 2 | 3 | Strategy | Plan v1.1 committed; every finding of PLAN-R1 has my decision in the log (decision status "confirmed by me") |
+| 1 | B2 Acceptance scenarios | 2 | 2 | SRS v1.4 | 92 of 92 P1 and P2 requirements have a scenario; `feature-check.js` passes |
+| 2 | B3 Test cases | 3 | 4 | B2 | 1 case per planned test and per manual check; all 4 techniques; E1 and E2 hold; `trace-check.js` passes |
+| 2 | B4 Review TC-R1 | 1 | 2 | B3 | Every finding has my decision in the log; the CSV is changed and the check passes |
+| 2 | B5 Framework | 2 | 3 | ADRs; O-1, O-2, O-3 and S-1 decided, or the framework follows the proposed wording and says so | The 3 smoke tests pass (E6) |
+| 3 and 4 | B6 Automated tests, wave 1 | 5 | 6 | B3, B5 | The 178 cases of wave 1 have "Yes" in "Automated" and an entry in "Shown to fail" |
+| 4 and 5 | B6 Automated tests, wave 2 | — | 5 | Wave 1 | The 156 cases of wave 2 are automated, or the cut cases are listed |
+| 5 | B7 CI | 1 | 1 | B6, a GitHub repository | A run on a push is green; the 10 secrets are set; the HTML and JSON reports are uploaded; `secret-scan.js` reports 0 hits (X11) |
+| 5 | My confirmations: 140 review findings, 34 possible defects, O-1 to O-3, S-1 | — | 3 | — | E7 and E8 hold |
+| 6 | B8 3 recorded runs and flaky analysis | 1.5 | 2.5 | B6, B7 or the fallback of section 6, E1 to E9 | Execution report with 3 valid runs; run time measured against X10 |
+| 6 | Manual checks (step 8a) | — | 1.5 | The normal version | 18 of 18 cases have a result and a date in the CSV |
+| 6 | B9 Defects from the buggy version | 1.5 | 3 | B6, a GitHub repository or `docs/defects/` | At least 5 defects reported with evidence; defect summary |
+| 7 | B10 Traceability matrix | 1 | 1 | B8 | X1 to X4 computed by the script; 100 percent of P1 |
+| 7 | B11 Test summary, README, video | 2 | 2 | B8 to B10 | Go or no-go by strategy 8.4; reflection with at least 5 examples where the AI was wrong; video link in the README |
+| | **Total** | **22** | **39** | | |
 
-Milestones: M1 test design done (B4, end of day 2); M2 suite complete (B6, end of day 3); M3 execution recorded (B8, day 4); M4 submission (B11, day 5).
+Milestones: M1 test design done (B4, end of day 2); M2 wave 1 complete (day 4); M3 execution recorded (B8, day 6); M4 submission (B11, day 7). If the deadline allows fewer days, wave 2 is cut first (section 5.1), then the exploratory sessions of charters 3 and 4.
 
 ## 8. Roles
 
@@ -204,8 +228,8 @@ This is an individual project.
 
 | Role | Who | Does | Does not |
 | ----- | ----- | ----- | ----- |
-| Test manager, test analyst, automation engineer | I, the author | Decide every review finding and every possible defect; read every AI output before it is committed; run the manual checks and the exploratory sessions; create the GitHub repository, its secrets and the issues; record the video | — |
-| AI assistant | Claude Code, model `claude-fable-5-2` | Drafts documents, scenarios, test cases and test code; runs the scripts and the suite; proposes decisions with reasons | Decide a finding; change the demo accounts; put a secret in a file |
+| Test manager, test analyst, automation engineer | I, the author | Decide every review finding and every possible defect; read every AI output and confirm it; repeat every manual check and every defect of the buggy version by hand before it counts; create the GitHub repository, its secrets and the issues; record the video | — |
+| AI assistant | Claude Code, model `claude-fable-5-2` | Drafts documents, scenarios, test cases and test code; runs the scripts, the suite and the first pass of the manual checks and sessions, and records the evidence; proposes decisions with reasons | Decide a finding; change the demo accounts; put a secret in a file |
 | AI reviewer | `qa-reviewer` agent in a fresh context | Reviews an artefact and saves numbered findings | Edit an artefact; decide |
 | Instructor | — | Sets the deadline; grades | — |
 
@@ -215,62 +239,76 @@ The criteria are those of strategy section 8. This plan adds when each set appli
 
 | Activity | May start when | Stops when |
 | ----- | ----- | ----- |
-| Test design (B2 to B4) | Strategy v2.0 exists | Exit: E2 holds and TC-R1 is decided |
-| Test development runs (B5, B6): single files, for writing and proving tests | E3, E4, E5 and E9 hold | Suspension S1 to S5 |
-| Recorded test execution (B8): the 3 full runs that count | E1 to E9 hold, including my decisions (E7, E8) | Suspension S1 to S5; exit X1 to X12 |
-| Defect hunting on the buggy version (B9) | The suite exists; the buggy URLs answer 200 | 4 sessions of 45 minutes are done and at least 5 defects are reported |
+| Test design (B2 to B4) | The strategy exists | Exit: E1 and E2 hold (`trace-check.js`) and every finding of TC-R1 has my decision |
+| Test development runs (B5, B6): single files, for writing and proving tests | E3, E4, E5 and E9 hold; the hourly budget of section 6.1 has room | Suspension S1 to S5 |
+| Recorded test execution (B8): the 3 full runs that count | E1 to E9 hold, including my decisions (E7, and E8 for all 5 review rounds) | Suspension S1 to S5; exit X1 to X12 |
+| Manual checks (step 8a) | E3 and E4 hold | 18 of 18 results recorded |
+| Suite against the buggy version, then exploratory sessions (B9) | The suite exists; the entry checks of section 4 hold on the buggy URLs | The suite run is read and 2 sessions of 45 minutes (charters 1 and 2) are done. With fewer than 5 confirmed defects, charter 3 and then charter 4 follow; with fewer than 5 after all 4, this is reported as it is |
 
-Decision S-1 (how known failures are marked) is open. The framework is built for option A (`test.fail()` with the separate count). Changing to option B later means removing the marks, 1 line per known-defect test.
+**Decision S-1** (how known failures are marked) is mine and is due before task B5 (strategy section 12). The framework does not depend on it: a known defect is marked through 1 helper in `src/fixtures/`, and the option is 1 setting. Until I decide, the setting is option A (`test.fail()` plus the separate count). What option B (plain red tests) would cost in this plan: on CI every known-defect test would be retried, which repeats what these tests leave behind (9 more orders, 2 more messages, 1 more user by the reviewer's count), so retries are 0 for tests tagged `@known-defect` under either option; the run would be red on every commit, against the brief's "green on the last commit".
 
 ## 10. Risks of the project and responses
 
-The risks to the testing itself (environment, data, AI errors) are TR-01 to TR-10 in strategy section 10. This plan adds the risks to the schedule and the deliverables.
+The risks to the testing itself (environment, data, AI errors) are TR-01 to TR-10 in strategy section 10. This plan adds the risks to the schedule and the deliverables. Scale: likelihood 1 (not expected), 2 (possible), 3 (seen or certain); effect 1 (a task takes longer), 2 (a deliverable is weaker), 3 (a deliverable or a minimum of the brief is missed). Ordered by score.
 
-| ID | Risk | Likelihood | Effect | Response |
-| ----- | ----- | ----- | ----- | ----- |
-| PR-01 | The deadline is not known to the AI, so the 5 days may not fit | Not known | Tasks at the end are cut | Order of work: P1 risks first; the minimum of the brief (40 UI, 30 API tests) is reached before the P2 tests of section 5 are written |
-| PR-02 | My confirmations are behind: 107 review findings, 34 possible defects and S-1 wait for me (E7, E8) | Seen | The recorded execution (B8) cannot start | One list of everything that waits for me, kept in the usage log; development runs do not wait |
-| PR-03 | No GitHub repository exists yet | Seen | B7 (CI), B9 (issues) and the "green on the last commit" check cannot be done | The workflow file is written and checked for syntax locally; issues are drafted as files in `docs/defects/` and created when the repository exists |
-| PR-04 | 302 test executions take longer than the 15 minutes of X10, or load the shared demo | Not measured | A run crosses the hourly reset, or other users are disturbed | Measure after B6; then reduce the engines for the P2 UI tests, or split the run by project; at most 2 full runs per hour |
-| PR-05 | The buggy version is reset, changed or not reachable during B9 | Not known | Fewer than 5 defects | Sessions early on day 4; every defect is saved with a trace or screenshot at once |
-| PR-06 | One person: nobody else reads the work | Certain | Mistakes of the author and of the AI stay | The AI reviewer in a fresh context; the "Shown to fail" proof; the checks by script |
-| PR-07 | The commits carry the Git identity of the machine, not my name | Seen | The repository history does not show me as the author | I set `user.name` and `user.email` before the next commit, or state it in the README |
-| PR-08 | The AI loses its context between sessions | Certain | Rules or facts are forgotten or invented | `CLAUDE.md`, the saved prompts, the logs and the evidence files carry the state |
+| ID | Risk | Likelihood | Effect | Score | Response |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| PR-02 | My confirmations are behind: 140 review findings, 34 possible defects, O-1 to O-3 and S-1 wait for me (E7, E8) | 3 (seen: every round has the status "drafted by the AI") | 3 (the recorded execution cannot start by its own entry criteria) | 9 | A schedule row of 3 hours; one list of what waits for me at the end of the usage log; development runs do not wait |
+| PR-03 | No GitHub repository exists yet | 3 (seen) | 3 (B7, the issues of B9 and "green on the last commit" cannot be shown) | 9 | The workflow file is written and checked for syntax locally; issues are drafted as files in `docs/defects/`; the fallback of section 6 for B8 |
+| PR-01 | The deadline is not known to the AI, so the 7 days may not fit | 2 | 3 | 6 | Wave 1 first; cuts from wave 2 only, then charters 3 and 4 |
+| PR-09 | New possible defects appear while the tests are written (accessibility is not measured; admin functions were never tried, R-17, R-18) | 3 (expected by the strategy) | 2 (time in B6 and B8; SRS, E7 and the counts change) | 6 | The steps of section 3, rule 5; the time is inside the estimates of B6 |
+| PR-06 | One person: nobody else reads the work | 3 (certain) | 2 | 6 | The AI reviewer in a fresh context; the "Shown to fail" proof; the checks by script |
+| PR-08 | The AI loses its context between sessions | 3 (certain) | 2 (rules or facts are forgotten or invented) | 6 | `CLAUDE.md`, the saved prompts, the logs, the evidence files and the check scripts carry the state |
+| PR-04 | 440 test executions take longer than X10 allows, or load the shared demo | 2 (not measured) | 2 (a run crosses the reset, or other users are disturbed) | 4 | Measured in B6 after wave 1; then, in this order: 3 workers instead of 4; the `@P1` known-defect UI tests on Chromium only; wave 2 UI cases cut. At most 2 full runs per hour |
+| PR-05 | The buggy version is reset, changed or not reachable during B9, or shows fewer than 5 defects | 2 | 2 | 4 | The suite run comes first and saves its report; every defect is saved with a masked screenshot at once; the stop rule of section 9 |
+| PR-07 | The commits carry the Git identity of the machine, not my name (`git log --format=%an`) | 3 (seen) | 1 | 3 | I set `user.name` and `user.email` before the next commit, or state it in the README |
 
 ## 11. Deliverables
 
 | Task | Deliverable | State |
 | ----- | ----- | ----- |
-| B1 | `docs/08-test-plan.md` | This file |
-| B2 | `docs/09-acceptance/*.feature` | Planned |
-| B3 | `docs/10-test-cases.csv` | Planned |
+| B1 | `docs/08-test-plan.md`; round PLAN-R1 | This file |
+| B2 | `docs/09-acceptance/*.feature`; `docs/evidence/tools/feature-check.js` | Committed |
+| B3 | `docs/10-test-cases.csv`; `docs/10-test-design.md`; `docs/evidence/tools/trace-check.js` (E1, E2, the numbers of this plan) | In work |
 | B4 | Round TC-R1 in `docs/00-ai-review-log.md` | Planned |
-| B5 | `playwright.config.js`, `src/pages/`, `src/api/`, `src/fixtures/`, `tests/ui/auth.setup.js` | Planned |
+| B5 | `playwright.config.js` (7 projects, `TARGET` switch, `json` reporter, CI evidence rule); `src/pages/`, `src/api/`, `src/fixtures/` (known-defect helper, data budget counter, counter of 5xx answers and challenge pages for S1); `tests/ui/auth.setup.js` | Planned |
 | B6 | `tests/api/`, `tests/ui/` | Planned |
-| B7 | `.github/workflows/tests.yml` | Planned |
-| B8 | `docs/11-execution-report.md`; `docs/evidence/tools/known-defects-report.js` | Planned |
-| B9 | GitHub Issues `BUG-nn`; `docs/12-defect-summary.md` | Planned |
-| B10 | `docs/13-traceability.md`; `docs/evidence/tools/trace-check.js` | Planned |
+| B7 | `.github/workflows/tests.yml` (HTML and JSON report as artifacts); `docs/evidence/tools/secret-scan.js` (commits and the report folder) | Planned |
+| B8 | `docs/11-execution-report.md`; `docs/evidence/tools/known-defects-report.js`; results of the manual checks in the CSV | Planned |
+| B9 | GitHub Issues `BUG-nn`, or `docs/defects/BUG-nn.md` until a repository exists; `docs/12-defect-summary.md`; 1 note file per session | Planned |
+| B10 | `docs/13-traceability.md`; `trace-check.js` extended to the JSON report | Planned |
 | B11 | `docs/14-test-summary.md`; `README.md`; a video of 5 minutes | Planned |
-| Every task | A row in `docs/00-ai-usage-log.md`; the prompt in `docs/prompts/`; 1 commit | Ongoing |
+| Every task | A row in `docs/00-ai-usage-log.md`, which ends with the list of what waits for me; the prompt in `docs/prompts/`; 1 commit | Ongoing |
 
 ## 12. Reporting
 
 | Report | When | Content |
 | ----- | ----- | ----- |
-| Playwright HTML and JSON report | Every run | Result per test and project; trace, screenshot and video of a failure |
-| Known-defect count | Every recorded run | Tests "failed, known defect" with their D-numbers, from the JSON report |
-| Execution report | After the 3 recorded runs | Result per SRS ID; flaky tests; run time; data left in the demo |
+| Playwright HTML and JSON report | Every run | Result per test and project; the build read from the page title and the footer |
+| Known-defect count | Every recorded run | Tests "failed, known defect" with their D-numbers, from the JSON report: per test case and per execution |
+| Execution report | After the 3 recorded runs | Result per SRS ID; flaky tests; run time; data left in the demo; where the runs were made |
 | Defect summary | After B9 | Defects with severity, SRS ID and issue link |
-| Test summary | End | Coverage, results, open defects, risks, go or no-go |
+| Test summary | End | Coverage, results, open defects, cut cases, risks, go or no-go |
+
+Rules for failure evidence that leaves the machine (CI artifacts, issue attachments):
+
+- No trace and no video on CI. A trace stores the values a test types and the network traffic with its tokens `[verify in task B5 on the installed version]`.
+- Screenshots on failure, but none for the tests that type a password and none for the admin UI tests, whose pages show other users' names, emails and addresses.
+- `secret-scan.js` reads the report folder before the upload; the upload step is skipped when it has a hit.
+- A screenshot attached to an issue is masked as in task A2 (emails, names of other users).
 
 ## 13. Open points
 
 | # | Point | Closed in |
 | - | ----- | ----- |
 | 1 | The deadline, and with it the calendar dates of section 7 | By me |
-| 2 | Decision S-1 and my confirmations (E7, E8) | Before task B8 |
-| 3 | The GitHub repository | Before tasks B7 and B9 |
-| 4 | Run time of the full suite against X10 | Task B8 |
-| 5 | Whether the 3 engines start on the CI runner | Task B7 |
-| 6 | The number of accessibility violations is not known, so the result of the 10 accessibility tests is open | Task B6 |
+| 2 | Decision S-1; O-1 (stored login of at most 200 seconds), O-2 (the lock-out test locks its own throwaway user), O-3 (shared order or message per file): departures from `CLAUDE.md`, ADR 0002 section 6 | By me, before task B5; until then the framework follows the proposed wording |
+| 3 | My confirmations (E7: 34 possible defects; E8: 5 review rounds) | Before task B8 |
+| 4 | The GitHub repository | Before tasks B7 and B9 |
+| 5 | Run time of the full suite against X10, and with it the start minute of E9 | Task B6, after wave 1 |
+| 6 | Whether the runner is `ubuntu-latest`, whether the 3 engines start on it, and whether Cloudflare challenges it (strategy open point 3) | Task B7 |
+| 7 | The version of the buggy app | Task B9 |
+| 8 | Whether the reset runs every hour on every day (strategy open point 5) | Execution report, task B8 |
+| 9 | The number of accessibility violations is not known, so the result of the 10 accessibility cases is open | Task B6 |
+| 10 | Whether the invoice left by a refused order keeps the billing street (section 6.1, rule 4) | Task B6 |
+| 11 | What a trace of the installed Playwright version stores (section 12) | Task B5 |

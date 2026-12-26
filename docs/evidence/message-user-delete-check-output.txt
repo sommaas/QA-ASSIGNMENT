@@ -1,0 +1,9 @@
+# Delete a throwaway customer who sent 1 contact message
+Target: https://api.practicesoftwaretesting.com
+Date: 2026-12-26T13:32:19.935Z
+register a throwaway customer -> 201
+POST /messages as that customer (message of 50 characters) -> 200; id present: true
+GET /messages as that customer -> 200; rows: 1
+admin deletes the throwaway customer -> 204 
+login as the throwaway customer afterwards -> 401
+admin reads the message afterwards: GET /messages/{id} -> 200

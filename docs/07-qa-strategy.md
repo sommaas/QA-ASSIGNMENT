@@ -1,8 +1,8 @@
-# Toolshop — QA strategy v2.0
+# Toolshop — QA strategy v2.1
 
 | Item | Value |
 | ----- | ----- |
-| Version | 2.0 — after review round STRATEGY-R1 (33 findings) |
+| Version | 2.1 — v2.0 (after review round STRATEGY-R1) with the changes of review round PLAN-R1 |
 | Date | 2026-12-26 |
 | Based on | `docs/01-srs.md` v1.4, `docs/evidence/a7-verification.md`, `docs/05-adr/0001-framework.md` v1.1, `docs/05-adr/0002-test-data-and-auth.md` v1.2, `docs/06-compliance-review.md` |
 | Status | The decisions on the 33 findings were drafted by the AI and are in `docs/00-ai-review-log.md`. **To be read and confirmed by me.** Decision S-1 (section 5) is open |
@@ -13,6 +13,7 @@
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First draft by the AI | Task A10, `docs/prompts/10-qa-strategy.md` |
 | 2.0 | 2026-12-26 | Review round STRATEGY-R1 applied: 33 findings. Risks reworded as breaches of a requirement and re-scored one event at a time (25 risks, 13 of them P1); one meaning for "P1"; all 15 NFRs in scope with an exit criterion; planned tests per risk; boundary values at the limits; search partitions that reach D18; a rule and a mechanism for known-defect tests; data budget; entry, suspension, resumption and exit criteria that a script or a count can check; a go or no-go rule | Round STRATEGY-R1 (`docs/reviews/STRATEGY-R1-raw.md`, `docs/00-ai-review-log.md`) |
+| 2.1 | 2026-12-26 | Planned amounts of section 4 and the "32" of section 5 replaced by a pointer to the test plan, section 5; exploratory sessions: 2 first, 2 more only while fewer than 5 defects are confirmed; email partitions follow FR-AUTH-07; the data budget holds per hour for all runs; E9 depends on the measured run time; E8 names PLAN-R1 and TC-R1 | Review round PLAN-R1, findings 5, 13, 15, 20, 26, 33 |
 
 ## 1. Purpose
 
@@ -175,18 +176,18 @@ The brief asks for at least 40 UI tests and 30 API tests. The API number is abov
 
 | Level or type | What it checks | Planned amount | Tool | Risks | Task | Record |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| API tests | Status, body, validation, access control | 46 tests | Playwright Test, `request` | R-01 to R-16, R-21, R-23 | B6 | HTML and JSON report |
-| UI functional tests | Screen rules, messages, navigation, state after an action | 42 tests | Playwright Test, page objects | R-03 to R-07, R-10 to R-19, R-23 to R-25 | B6 | HTML and JSON report |
+| API tests | Status, body, validation, access control | Test plan, section 5 | Playwright Test, `request` | R-01 to R-16, R-21, R-23 | B6 | HTML and JSON report |
+| UI functional tests | Screen rules, messages, navigation, state after an action | Test plan, section 5 | Playwright Test, page objects | R-03 to R-07, R-10 to R-19, R-23 to R-25 | B6 | HTML and JSON report |
 | End-to-end journey | Register through the API, log in, search, add to cart, check out, find the invoice; counts answers ≥ 500 (NFR-12) | 1 test on 3 engines, counted in the UI tests | Playwright Test | R-10, R-08 | B6 | Report |
-| Data-isolation tests | The cross-user requests of section 4.2 | 6 tests, counted in the API tests | Playwright Test, project account as owner, 1 throwaway user | R-01 | B6 | Report |
-| Transport checks | `http://` on the UI and the API → redirect; no `http://` request during the journey | 1 API test; 1 check inside the journey | Playwright Test | R-09 | B6 | Report |
-| Accessibility | axe on 5 pages (NFR-08) and the `label` rule on 5 form pages (NFR-09): 8 different pages | 2 tests, counted in the UI tests | `@axe-core/playwright` | R-17 | B6 | Report with the violated rules |
+| Data-isolation tests | The cross-user requests of section 4.2 | 1 test per request of section 4.2, counted in the API tests | Playwright Test, project account as owner, 1 throwaway user | R-01 | B6 | Report |
+| Transport checks | `http://` on the UI and the API → redirect; no `http://` request during the journey | 2 API tests; 1 check inside the journey | Playwright Test | R-09 | B6 | Report |
+| Accessibility | axe on 5 pages (NFR-08) and the `label` rule on 5 form pages (NFR-09): 8 different pages | 1 test per page, counted in the UI tests | `@axe-core/playwright` | R-17 | B6 | Report with the violated rules |
 | Cross-browser | The UI tests tagged `@P1` | On 3 engines | Playwright projects | R-10 and the UI tests of every P1 requirement | B6, B8 | Report per project |
-| Long-running session tests | Token at 290 and 310 seconds; "Confirm" after 320 idle seconds | 2 tests, tag `@slow`, timeout 420 seconds, Chromium only, waiting by polling `GET /users/me` until 401 | Playwright Test, project `slow` | R-07 | B6 | Report |
+| Long-running session tests | Token at 290 and 310 seconds; "Confirm" after 320 idle seconds | 3 tests, tag `@slow`, timeout 420 seconds, Chromium only, waiting by polling `GET /users/me` until 401 | Playwright Test, project `slow` | R-07 | B6 | Report |
 | Timing checks | NFR-01 (30 requests) and NFR-02 (10 home-page loads on Chromium) | 2 tests, project `timing`, 1 worker, after the other projects | Playwright Test | R-21 | B6, B8 | Numbers in the execution report |
 | Manual checks | The 16 P3 requirements, NFR-11, NFR-15 | 18 checks, once | Browser | R-20, R-22 | B8 | Column "Result" of `docs/10-test-cases.csv` |
-| Exploratory sessions on the buggy version | Compare the buggy version with the normal one | 4 sessions of 45 minutes (charters below) | Browser, DevTools, the suite pointed at the buggy URLs | All | B9 | 1 note file per session in `docs/evidence/`; defects in `docs/12-defect-summary.md` |
-| Reviews (static testing) | An AI reviewer in a fresh context; I decide each finding | 5 rounds: SRS-R1, DESIGN-R1, STRATEGY-R1, the test plan review, TC-R1 | `qa-reviewer` agent | All | A3, A9, A10, B1, B4 | `docs/00-ai-review-log.md` |
+| Exploratory sessions on the buggy version | Compare the buggy version with the normal one | 2 sessions of 45 minutes (charters 1 and 2), after the suite was run against the buggy version; charters 3 and 4 only while fewer than 5 defects are confirmed | Browser, DevTools, the suite pointed at the buggy URLs | All | B9 | 1 note file per session in `docs/evidence/`; defects in `docs/12-defect-summary.md` |
+| Reviews (static testing) | An AI reviewer in a fresh context; I decide each finding | 5 rounds: SRS-R1, DESIGN-R1, STRATEGY-R1, PLAN-R1, TC-R1 | `qa-reviewer` agent | All | A3, A9, A10, B1, B4 | `docs/00-ai-review-log.md` |
 
 The brief sets a minimum for the reviews (40 findings, 8 rejected). That is a minimum for grading, not a target of this strategy: a finding is rejected only when the evidence does not support it.
 
@@ -213,7 +214,7 @@ Charters of the exploratory sessions:
 | | Token age (API-06) | 290 seconds (200) and 310 seconds (401): the two points the SRS fixes; the clock is the test's own, started at the login answer |
 | | Not covered | Gift card number and code lengths (API-19): only the accepted format was checked in A7, so the limits are open; the registration field lengths other than first name (SRS Q45) |
 | Equivalence partitioning | Search term (FR-CAT-03) | By position in a product name: a whole word, the start of a word, the end of a word, the inside of a word, no name; each in lower and upper case. Oracle: the expected list is computed from all products read through `GET /products`, and every product whose name contains the term must be returned. The class "end of a word" ("hammer" in "Sledgehammer") is where D18 lies |
-| | Email (FR-AUTH-07) | Valid; no `@`; no domain; two dots; duplicate |
+| | Email (FR-AUTH-07) | Valid; the 4 malformed forms of the criterion (no `@`, `@@`, a space, no domain); duplicate |
 | | Payment method (API-19) | Each of the 5 listed methods; 1 unknown method |
 | | Caller (NFR-06) | No token, owner, another customer, admin |
 | Decision table | Access control | Rules of section 4.2: caller × resource × action, 1 row per rule |
@@ -256,7 +257,7 @@ SRS 7.1 records 34 possible defects in the normal version. The rule for them:
 
 | Option | For | Against |
 | ----- | ----- | ----- |
-| A. `test.fail()` as above, plus the separate count (recommended by the draft) | A new failure is visible at once; the brief asks for a CI pipeline that is green on the last commit | Needs the report script, or the 32 known failures look like passes in the HTML report |
+| A. `test.fail()` as above, plus the separate count (recommended by the draft) | A new failure is visible at once; the brief asks for a CI pipeline that is green on the last commit | Needs the report script, or the known failures (their number is in the test plan, section 5) look like passes in the HTML report |
 | B. Plain red tests | Nothing can be mistaken for a pass | The pipeline is never green; a new failure hides among 32 red tests |
 
 ## 6. Proof that the tests can fail
@@ -276,7 +277,7 @@ SRS 7.1 records 34 possible defects in the normal version. The rule for them:
 | Accounts | Own customer account for positive flows and as the owner in isolation tests; throwaway users for anything that can damage an account; demo admin only on records the run created | ADR 0002, decision 1 |
 | Session | One form login in the setup project; a stored login is used for at most 200 seconds | ADR 0002, decision 2 |
 | Test data | Made through the API, removed in teardown, unique names, no fixed seeded IDs or counts | ADR 0002, decision 3 |
-| Reset | The demo database is reset about every hour, shortly after the full hour (2 observations). No run starts in the last 15 minutes of an hour | `reset-observed.txt`; ADR 0002 |
+| Reset | The demo database is reset about every hour, shortly after the full hour (2 observations). A full run starts only when it can end 5 minutes before the full hour (E9) | `reset-observed.txt`; ADR 0002 |
 | Configuration | URLs and credentials from `.env`; secrets in CI secrets | CLAUDE.md, rule 3 |
 | CI | GitHub Actions, HTML report as an artifact | Task B7 |
 
@@ -291,7 +292,7 @@ What a run leaves in the shared demo until the next reset. The execution report 
 | Users that cannot be deleted | Customer B after the reply test (1 per run); a throwaway user of a UI test that had to place its own order | At most 6 |
 | Carts, favourites, brands, categories, other throwaway users | — | 0: removed in teardown |
 
-At most 2 full runs are started per hour. For comparison: all users of the demo together placed 20 orders in the 42 minutes after a reset (`reset-observed.txt`).
+The budget holds per hour, between two resets, for all runs together (full runs and the single-file runs of task B6); the fixtures count it in a file that is kept until the admin record's `created_at` changes. At most 2 full runs are started per hour. For comparison: all users of the demo together placed 20 orders in the 42 minutes after a reset (`reset-observed.txt`).
 
 ## 8. Entry, suspension and exit criteria
 
@@ -306,8 +307,8 @@ At most 2 full runs are started per hour. For comparison: all users of the demo 
 | E5 | All 10 variables of `.env.example` are set | Setup project stops and names the missing variable |
 | E6 | The 3 smoke tests pass on Chromium: login (FR-AUTH-08), home page list (FR-CAT-01), `GET /products` (API-08), tagged `@smoke`; their TC IDs are fixed in task B3 | `npm run test:smoke` |
 | E7 | Each of the 34 possible defects has my decision (confirmed, or changed to another class) | A table in `docs/00-ai-review-log.md` with 34 rows and no empty decision |
-| E8 | Strategy v2 is confirmed, S-1 is decided, and no finding of SRS-R1, DESIGN-R1 or STRATEGY-R1 is without my confirmation | `docs/00-ai-review-log.md`: the "Decision status" of each round |
-| E9 | The run does not start in the last 15 minutes of an hour | Setup project reads the clock |
+| E8 | Strategy v2 is confirmed, S-1 is decided, and no finding of SRS-R1, DESIGN-R1, STRATEGY-R1, PLAN-R1 or TC-R1 is without my confirmation | `docs/00-ai-review-log.md`: the "Decision status" of each round |
+| E9 | A full run starts no later than 60 minutes minus the measured time of a full run minus 5 minutes after the full hour; until that time is measured, no later than minute 30. A single file starts no later than minute 55 | Setup project reads the clock |
 
 ### 8.2 Suspension and resumption
 
