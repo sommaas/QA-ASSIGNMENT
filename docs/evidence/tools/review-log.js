@@ -1,6 +1,7 @@
 // Builds one round of docs/00-ai-review-log.md from two files:
 //   docs/reviews/<ROUND>-raw.md        the reviewer's findings table, unchanged
-//   docs/reviews/<ROUND>-decisions.json  decision, reason and "applied in" per finding number
+//   docs/reviews/<ROUND>-decisions.json  decision, reason and "applied in" per finding number;
+//                                        optional "reviewer": how the reviewer was really started
 // so that reviewer text is never retyped. Also refreshes the totals table.
 // Usage: node docs/evidence/tools/review-log.js SRS-R1
 const fs = require('fs');
@@ -39,7 +40,7 @@ const section = [
   '| ----- | ----- |',
   `| Artefact | ${dec.artefact} |`,
   `| Date | ${dec.date} |`,
-  '| Reviewer | `qa-reviewer` agent, fresh context, read-only |',
+  `| Reviewer | ${dec.reviewer || '`qa-reviewer` agent, fresh context, read-only'} |`,
   `| Raw reviewer output | \`docs/reviews/${round}-raw.md\` (with the reviewer's evidence and suggested fix per finding) |`,
   `| Findings | ${findings.length} (${sevCount}) |`,
   `| Decisions | ${count.Accepted} accepted, ${count.Changed} changed, ${count.Rejected} rejected |`,

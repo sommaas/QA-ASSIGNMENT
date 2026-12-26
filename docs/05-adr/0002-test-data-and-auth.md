@@ -2,7 +2,7 @@
 
 | Item | Value |
 | ----- | ----- |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-26 |
 | Status | Proposed. Drafted by the AI; it becomes "Accepted" on the day I confirm it. Section 6 lists 2 points where it departs from `CLAUDE.md` and that I must decide |
 | Decides | Which accounts the tests use, how a test gets a session, how test data is made and removed |
@@ -14,6 +14,7 @@
 | ----- | ----- | ----- | ----- |
 | 1.0 | 2026-12-26 | First version | Task A8, `docs/prompts/08-adr.md` |
 | 1.1 | 2026-12-26 | Status "Proposed"; the hourly reset as an observed fact; both cart keys; rules for per-user data in parallel runs, for users that cannot be deleted, for a failed admin login, for the admin session and for the run marker; one rule for replaced API answers; the two departures from `CLAUDE.md` named | Review round DESIGN-R1, findings 27 to 37 (`docs/00-ai-review-log.md`) |
+| 1.2 | 2026-12-26 | The data target per full run is the budget of QA strategy v2.0, section 7.1 (30 orders, 10 messages, 6 users instead of 15, 5 and 3, which the planned tests exceed); at most 2 full runs per hour; the run stops when the budget is reached | Review round STRATEGY-R1, finding 30 |
 
 ## 1. Context
 
@@ -91,7 +92,7 @@ How option C works:
 | A test makes what it needs through the API | Cart: `POST /carts`, `POST /carts/{id}`, then `cart_id` and `cart_quantity` are put into `sessionStorage` for a UI test. Favourite, message, order, brand, category, user: their `POST` endpoints | C5 |
 | A test removes what it made | In a fixture teardown, so it also runs when the test fails: carts by their ID; favourites with the owner's token; throwaway users, brands and categories with the admin token | C13 |
 | A teardown that is refused does not fail the test | A 409 on deleting a user is recorded in the run log with the user's marker; any other teardown error is reported as a warning of the run | C12 |
-| What cannot be removed is kept small and marked | Orders, messages, and users who placed an order or wrote a reply stay until the hourly reset. Target per full run: at most 15 orders, 5 messages and 3 left-over users | C8, C12 |
+| What cannot be removed is kept small and marked | Orders, messages, and users who placed an order or wrote a reply stay until the hourly reset. Budget per full run: at most 30 orders, 10 messages and 6 left-over users, counted by the fixtures; a run that reaches a budget stops (QA strategy 7.1 and 8.2, S5). At most 2 full runs are started per hour | C8, C12 |
 | Names are unique | The run marker is `qa` + the start time of the run in base 36 (8 characters) + the worker number (1 or 2 digits) + 4 random characters: at most 16 characters. It goes into the email (`<marker>@example.com`), the slug and the name of a brand or category, and the first name of a throwaway user (`Qa` + marker, at most 18 characters). The last name is the fixed word `Throwaway` (9 characters) | C15; `CLAUDE.md` section 7 |
 | No fixed IDs, names or counts from the seeded data | A test asks the API for "an in-stock product", "an out-of-stock product", "a sub-category with products" and compares the UI with that answer | C9 |
 | The order builder asks the postcode lookup first | City and state come from `GET /postcode-lookup` for the test's country and postal code; the street is free | C10 |
@@ -114,7 +115,7 @@ Options considered:
 
 | # | Consequence | What is done about it |
 | - | ----- | ----- |
-| 1 | Each full run leaves up to 15 orders, 5 messages and 3 users in the shared demo | Stated in the test plan; they carry the run marker; the hourly reset removes them; the execution report gives the real numbers per run |
+| 1 | Each full run leaves up to 30 orders, 10 messages and 6 users in the shared demo | Stated in the test plan; they carry the run marker; the hourly reset removes them; the execution report gives the real numbers per run |
 | 2 | The suite needs the admin password to clean up | It is a secret in `.env` and in the CI secrets; a missing value stops the run in the setup project with a message that names the variable, not its value |
 | 3 | The admin login can fail for a reason outside the project (C9) | Rule 2 of decision 1: the run stops before any data is created |
 | 4 | Tests discover their data, so a run can meet a catalog with no out-of-stock product | Such a test is skipped with a reason that says which data was missing. A skip is reported as "not verified", never as a pass, and a skipped P1 test makes the run incomplete |

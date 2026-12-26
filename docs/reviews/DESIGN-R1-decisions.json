@@ -2,6 +2,7 @@
   "round": "DESIGN-R1",
   "artefact": "docs/02-architecture.md, docs/03-data-model.md, docs/04-interfaces.md v1.0 → v1.1; docs/05-adr/0001 and 0002 v1.0 → v1.1; docs/01-srs.md v1.2 → v1.3",
   "date": "2026-12-26",
+  "reviewer": "A general-purpose agent in a fresh context that was told to read and follow `.claude/agents/qa-reviewer.md` (the `qa-reviewer` agent type was not loaded in that session); read-only",
   "decisions": {
     "1": ["Accepted", "Checked V38 and the T10 row: T10 said \"overwrite the fields in the test\" and IF-12 said \"never assert on street, city or state\", while V38 shows that only the lookup's city and state are accepted (422 otherwise). A test built from v1.0 would have placed no order. T10 now carries the rule of ADR 0002, IF-12 has a row \"Use by other interfaces\", IF-14 lists the 422 text.", "02 T10, S1; 04 IF-12, IF-14"],
     "2": ["Accepted", "V21 and API-09 say a parent ID alone returns 0 products; the request body in verify-ui-output.txt (line 232) shows 8 IDs separated by commas. Test idea 12 is now the UI rule only, the API rule is the new idea 19, and IF-06 describes the comma-separated form as seen.", "03 test ideas 12 and 19; 04 IF-06"],
