@@ -27,18 +27,31 @@ class CheckoutPage {
     return { row, quantity: row.getByTestId('product-quantity'), price: row.getByTestId('product-price'), linePrice: row.getByTestId('line-price'), remove: row.locator('a') };
   }
 
-  /** Types country, postal code and house number; the app looks the street, city and state up. */
+  /**
+   * Types country, postal code and house number; the app then looks the street, city and state up.
+   * Seen live: (1) the app sends 2 lookup requests for 1 typed address; (2) when the profile of the customer
+   * arrives after the typing, the app empties the typed fields and sends no lookup. So the method waits until
+   * every lookup that was sent is answered, for at most 5 seconds, and types again when the fields were emptied.
+   */
   async fillBilling(address) {
-    // Seen live: when the profile of the customer arrives after the typing, the app empties the 3 typed fields.
-    // The typing is then done once more; the lookup answer is the signal that the app has handled the input.
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      const lookup = this.page.waitForResponse((r) => r.url().includes('/postcode-lookup') && r.status() === 200);
-      await this.country.selectOption(address.country);
-      await this.postalCode.fill(address.postcode);
-      await this.houseNumber.fill(address.house_number);
-      await this.houseNumber.blur();
-      await lookup;
-      if (await this.postalCode.inputValue() === address.postcode && await this.houseNumber.inputValue() === address.house_number) return;
+    const isLookup = (r) => r.url().includes('/postcode-lookup');
+    let sent = 0;
+    let answered = 0;
+    const count = (request) => { if (isLookup(request)) sent++; };
+    this.page.on('request', count);
+    try {
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        const allAnswered = this.page.waitForResponse((r) => isLookup(r) && ++answered >= sent, { timeout: 5000 }).catch(() => null);
+        await this.country.selectOption(address.country);
+        await this.postalCode.fill(address.postcode);
+        await this.houseNumber.fill(address.house_number);
+        await this.houseNumber.blur();
+        await allAnswered;
+        const kept = await this.postalCode.inputValue() === address.postcode && await this.houseNumber.inputValue() === address.house_number;
+        if (kept && await this.state.inputValue() !== '') return;
+      }
+    } finally {
+      this.page.off('request', count);
     }
   }
   /** From the cart (step 1) to step 3 as a signed-in customer. */

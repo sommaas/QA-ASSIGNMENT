@@ -48,6 +48,8 @@ test('TC-CHK-008 FR-CHK-03 the billing address needs the field State @P1 @negati
   await expect(checkout.proceed3).toBeEnabled(); // positive control: the complete address is accepted
   await checkout.state.fill('');
   await expect(checkout.proceed3).toBeDisabled();
+  await expect(checkout.state).toHaveValue(''); // the button is judged with State still empty, not refilled by a late lookup answer
+  await expect(checkout.proceed3).toBeDisabled();
 });
 
 test('TC-CHK-012 FR-CHK-05 the payment step offers 5 methods @P1', async ({ userPage, api }) => {
